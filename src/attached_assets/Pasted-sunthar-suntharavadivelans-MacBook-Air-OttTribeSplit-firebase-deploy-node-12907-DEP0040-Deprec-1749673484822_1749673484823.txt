@@ -1,0 +1,104 @@
+sunthar@suntharavadivelans-MacBook-Air OttTribeSplit % firebase deploy
+(node:12907) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+=== Deploying to 'sttribe-85b3b'...
+
+i  deploying hosting
+i  hosting[sttribe-85b3b]: beginning deploy...
+i  hosting[sttribe-85b3b]: found 107 files in dist/sttribe-ui
+✔  hosting[sttribe-85b3b]: file upload complete
+i  hosting[sttribe-85b3b]: finalizing version...
+✔  hosting[sttribe-85b3b]: version finalized
+i  hosting[sttribe-85b3b]: releasing new version...
+✔  hosting[sttribe-85b3b]: release complete
+
+✔  Deploy complete!
+
+Project Console: https://console.firebase.google.com/project/sttribe-85b3b/overview
+Hosting URL: https://sttribe-85b3b.web.app
+sunthar@suntharavadivelans-MacBook-Air OttTribeSplit % firebase deploy
+(node:13318) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+=== Deploying to 'sttribe-85b3b'...
+
+i  deploying hosting
+i  hosting[sttribe-85b3b]: beginning deploy...
+
+Error: Directory 'dist/sttribe-ui' for Hosting does not exist.
+sunthar@suntharavadivelans-MacBook-Air OttTribeSplit % npm run build  
+
+> rest-express@1.0.0 build
+> vite build && esbuild server/index.ts --platform=node --packages=external --bundle --format=esm --outdir=dist
+
+vite v5.4.14 building for production...
+transforming (1) index.htmlBrowserslist: browsers data (caniuse-lite) is 8 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+✓ 2426 modules transformed.
+[plugin:vite:reporter] [plugin vite:reporter] 
+(!) /Users/sunthar/Downloads/OttTribeSplit/node_modules/firebase/app/dist/esm/index.esm.js is dynamically imported by /Users/sunthar/Downloads/OttTribeSplit/client/src/lib/firebase.ts but also statically imported by /Users/sunthar/Downloads/OttTribeSplit/client/src/lib/firebase.ts, dynamic import will not move module into another chunk.
+
+../dist/public/index.html                                           1.35 kB │ gzip:   0.75 kB
+../dist/public/assets/2543_090525_Sttribe_HP-PNG-01-Bkds-OOd.png  144.21 kB
+../dist/public/assets/index-C0bY84EA.css                          115.44 kB │ gzip:  18.14 kB
+../dist/public/assets/index-CZkEUQf3.js                           931.88 kB │ gzip: 256.31 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 2.69s
+
+  dist/index.js  182.7kb
+
+⚡ Done in 12ms
+sunthar@suntharavadivelans-MacBook-Air OttTribeSplit % firebase deploy
+(node:13570) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+=== Deploying to 'sttribe-85b3b'...
+
+i  deploying hosting
+i  hosting[sttribe-85b3b]: beginning deploy...
+
+Error: Directory 'dist/sttribe-ui' for Hosting does not exist.
+
+Having trouble? Try firebase [command] --help
+sunthar@suntharavadivelans-MacBook-Air OttTribeSplit % firebase deploy
+(node:13751) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+=== Deploying to 'sttribe-85b3b'...
+
+i  deploying hosting
+i  hosting[sttribe-85b3b]: beginning deploy...
+i  hosting[sttribe-85b3b]: found 5 files in dist
+✔  hosting[sttribe-85b3b]: file upload complete
+i  hosting[sttribe-85b3b]: finalizing version...
+✔  hosting[sttribe-85b3b]: version finalized
+i  hosting[sttribe-85b3b]: releasing new version...
+✔  hosting[sttribe-85b3b]: release complete
+
+✔  Deploy complete!
+
+Project Console: https://console.firebase.google.com/project/sttribe-85b3b/overview
+Hosting URL: https://sttribe-85b3b.web.app
+sunthar@suntharavadivelans-MacBook-Air OttTribeSplit % npm start
+
+> rest-express@1.0.0 start
+> NODE_ENV=production node dist/index.js
+
+file:///Users/sunthar/Downloads/OttTribeSplit/dist/index.js:404
+  throw new Error(
+        ^
+
+Error: DATABASE_URL must be set. Did you forget to provision a database?
+    at file:///Users/sunthar/Downloads/OttTribeSplit/dist/index.js:404:9
+    at ModuleJob.run (node:internal/modules/esm/module_job:268:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:543:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:116:5)
+
+Node.js v22.11.0
+sunthar@suntharavadivelans-MacBook-Air OttTribeSplit % 

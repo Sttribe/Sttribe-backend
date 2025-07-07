@@ -1,0 +1,18 @@
+curl 'https://4afc0e4f-2c3e-4de8-b982-374be6910090-00-31hiqvk057ky4.janeway.replit.dev/api/razorpay/verify-payment' \
+  -H 'Accept: */*' \
+  -H 'Accept-Language: en-US,en;q=0.7' \
+  -H 'Authorization: Bearer eyJhbGciOiJSUzI1NiIsImtpZCI6IjZlODk1YzQ3YTA0YzVmNmRlMzExMmFmZjE2ODFhMzUwNzdkMWNjZDQiLCJ0eXAiOiJKV1QifQ.eyJuYW1lIjoic3VudGhhciIsInBpY3R1cmUiOiJodHRwczovL2xoMy5nb29nbGV1c2VyY29udGVudC5jb20vYS9BQ2c4b2NKZ1FPX3luYVBlNVppV0otOUZNaXBneDZPVE5XSEMzMTR5QWNwYzZXZ3hmUVdRR1o4PXM5Ni1jIiwiaXNzIjoiaHR0cHM6Ly9zZWN1cmV0b2tlbi5nb29nbGUuY29tL3N0dHJpYmUtODViM2IiLCJhdWQiOiJzdHRyaWJlLTg1YjNiIiwiYXV0aF90aW1lIjoxNzQ4ODgzMzAwLCJ1c2VyX2lkIjoiWEp4YXFkOFJ0YWF2Y3VsazJqOE5qZkNLWm41MyIsInN1YiI6IlhKeGFxZDhSdGFhdmN1bGsyajhOamZDS1puNTMiLCJpYXQiOjE3NDg5NjczNDUsImV4cCI6MTc0ODk3MDk0NSwiZW1haWwiOiJtYW5qaW5pdmVsYW5rQGdtYWlsLmNvbSIsImVtYWlsX3ZlcmlmaWVkIjp0cnVlLCJmaXJlYmFzZSI6eyJpZGVudGl0aWVzIjp7Imdvb2dsZS5jb20iOlsiMTE0ODk3MDQ3NDU5MzgxODk2MzQ5Il0sImVtYWlsIjpbIm1hbmppbml2ZWxhbmtAZ21haWwuY29tIl19LCJzaWduX2luX3Byb3ZpZGVyIjoiZ29vZ2xlLmNvbSJ9fQ.XhyL7ZIfp-AeCIsBfw5vhyjowZHoamEAZcSRj3FCmlFL4ddlKPhN9uoz89epKRprqhVYD2uAoYiyYDJya_-uZtTaVLW_p1RQEFeymHoy035d0BzHa1CuTybfZLP5zv2lAP454pT9dWnKxYZbRlg-ReqwkgU75bXzz35UpFX1Uq9KZctDwFanHoyAJrkc3FAL2OrWNA3Ix8H-83F5VrT99CG2QmQHp6bJ7AFVKceaZxKtO3-KZRkvdCqTzYka262NnxQLBRL4W3sqhmv0dr14exYxTjeoKIRnT9SnL6RyRtOTf-BdTJLscZYe9paY5R_kWQEVgodRxV3dJ2pKxVtfrA' \
+  -H 'Connection: keep-alive' \
+  -H 'Content-Type: application/json' \
+  -H 'Cookie: __stripe_mid=44b8e503-d27e-4a4a-8b0a-5b77a6bfb7853f5074' \
+  -H 'Origin: https://4afc0e4f-2c3e-4de8-b982-374be6910090-00-31hiqvk057ky4.janeway.replit.dev' \
+  -H 'Referer: https://4afc0e4f-2c3e-4de8-b982-374be6910090-00-31hiqvk057ky4.janeway.replit.dev/checkout?amount=248.5&paymentIds=%5B%226wmRoK99YoIlurAhu0bP%22%2C%22DvuICCfr0uVYevQnhlTx%22%2C%22HrocfZ7HpqK1WKf3XzXG%22%5D' \
+  -H 'Sec-Fetch-Dest: empty' \
+  -H 'Sec-Fetch-Mode: cors' \
+  -H 'Sec-Fetch-Site: same-origin' \
+  -H 'Sec-GPC: 1' \
+  -H 'User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36' \
+  -H 'sec-ch-ua: "Brave";v="131", "Chromium";v="131", "Not_A Brand";v="24"' \
+  -H 'sec-ch-ua-mobile: ?0' \
+  -H 'sec-ch-ua-platform: "macOS"' \
+  --data-raw '{"razorpay_order_id":"order_QcmsPhBWzJSIXx","razorpay_payment_id":"pay_QcmsZpjA7iyQNh","razorpay_signature":"6a8c544fb1838cc1ba90b8261ac70c2f4c4508ec8ec0b59d3b97804080cf84e7","paymentIds":["[\"6wmRoK99YoIlurAhu0bP\"","\"DvuICCfr0uVYevQnhlTx\"","\"HrocfZ7HpqK1WKf3XzXG\"]"]}'

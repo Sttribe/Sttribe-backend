@@ -1,0 +1,77 @@
+Hi Replit AI, please help me fix the following issues for the Sttribe app. Read carefully — these changes are very specific and important.
+
+---
+
+### 🔗 1. LINK TRIBE & SUBSCRIPTIONS BIDIRECTIONALLY
+
+- Currently, when a subscription is created on the **Tribe page**, it does not reflect on the **My Subscriptions** page, and vice versa.
+- Fix this by making sure:
+  - Every subscription created (from either Tribe or Subscription flow) is stored in MongoDB with a `tribeId` and `userId`.
+  - Each Tribe document should store the associated subscription ID under `subscriptions: []`
+  - Each subscription should be fetched for both Tribe view and My Subscriptions using `tribeId` and `userId`.
+
+---
+
+### 👥 2. SHOW PAYMENT OPTIONS + CREDENTIALS TO MEMBERS
+
+- When a member is added to a Tribe and a subscription is created:
+  - Members should see their **amount to pay** (including 9% platform fee)
+  - Members should see a **"Pay Now"** button if they haven't paid yet
+  - After payment, show **OTT credentials** (email & password entered by admin)
+
+> This should be conditional — only show credentials to members after successful payment
+
+---
+
+### 🔒 3. CONTROL GROUP LEAVING PERMISSION
+
+- Only Admin should have the right to **remove members**
+- Members should **NOT** be able to leave a Tribe on their own
+- Instead, show a message like:
+  - _“To leave this tribe, please contact Sttribe Support”_
+
+---
+
+### 📲 4. ADD MEMBER INVITE VIA MOBILE NUMBER (Not just email)
+
+- Update the Add Member flow to allow:
+  - Invite by **mobile number**
+  - Once added, the invited user should receive:
+    - An **SMS** and **Email** invite using Firebase (same service as OTP)
+    - Content: “You've been invited to join the tribe ‘XYZ’ on Sttribe. Tap to join.”
+
+---
+
+### 🧹 5. CLEAN UP TEST DATA
+
+- Remove all dummy test data across the platform:
+  - Subscriptions
+  - Tribes
+  - Users (if test only)
+
+> This includes any entries made during development or test flow.
+
+---
+
+### 🔄 6. INTERLINK DASHBOARD + REAL-TIME DATA
+
+- Ensure Tribe page, Dashboard, and Subscription page all show accurate & synced data in real-time.
+  - Dashboard should reflect:
+    - Active Tribes
+    - Total Paid
+    - Total Due
+    - Total Saved
+    - Linked Subscription counts
+  - Tribe view should:
+    - Reflect subscription history
+    - Payment summaries
+    - Member status (Paid / Pending)
+
+---
+
+📌 **Important Notes**:
+- Only make these specific changes
+- Do not alter any working payment functionality
+- Make sure everything works seamlessly across Admin and Member views
+
+Let me know if any schema changes or context is needed. Thank you!

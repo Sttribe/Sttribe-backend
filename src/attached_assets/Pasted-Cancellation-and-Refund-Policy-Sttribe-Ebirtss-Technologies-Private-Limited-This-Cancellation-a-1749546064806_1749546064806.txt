@@ -1,0 +1,33 @@
+Cancellation and Refund Policy – Sttribe [Ebirtss Technologies Private Limited]
+
+This Cancellation and Refund Policy outlines how you can cancel or seek a refund for a subscription, service, or digital access product that you have purchased through the Sttribe platform.
+
+1. Cancellations
+	•	Cancellations will only be considered if the request is made within 24 hours of placing the order, and before any credentials or OTT access has been shared with the user.
+	•	Cancellation requests will not be entertained if the OTT subscription has already been purchased, credentials have been issued, or the Tribe has been created and activated.
+	•	If you have selected a flexible access plan (e.g., 7-day access), cancellations are not permitted once the payment is processed.
+
+2. Refunds
+	•	Refunds may be initiated only if:
+	•	The user receives invalid or non-working OTT credentials.
+	•	The OTT platform access is not activated within the committed timeline (typically 24 hours).
+	•	The subscription plan purchased is no longer available or cannot be fulfilled.
+	•	In case of any such issues, please raise a support ticket at support@sttribe.com within 48 hours of the transaction.
+	•	All refund requests are subject to verification by our backend team. A final decision will be communicated within 3–5 working days.
+	•	Approved refunds will be processed within 7 working days to the original mode of payment.
+
+3. Replacements and Errors
+	•	In case of incorrect login credentials or invalid OTT access, we offer a one-time replacement at no extra charge within 48 hours of the initial access.
+	•	If the user continues to experience issues, a refund or replacement decision will be made after internal verification.
+
+4. Disclaimers
+	•	Sttribe acts as a facilitator between users and OTT providers via licensed methods (coupons, backend activations, etc.).
+	•	We are not responsible for limitations imposed by OTT platforms (device limits, geo-restrictions, content restrictions).
+	•	Refunds are not provided for dissatisfaction due to content library or OTT platform policies.
+
+5. Contact Us
+
+If you have any questions or concerns related to cancellations or refunds, please contact:
+📧 Email: support@sttribe.com
+
+By purchasing on Sttribe, you agree to abide by this Cancellation and Refund Policy.

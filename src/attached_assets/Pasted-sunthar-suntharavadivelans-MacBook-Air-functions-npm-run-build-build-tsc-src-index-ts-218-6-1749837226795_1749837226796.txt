@@ -1,0 +1,1005 @@
+sunthar@suntharavadivelans-MacBook-Air functions % npm run build 
+
+> build
+> tsc
+
+src/index.ts:218:61 - error TS7030: Not all code paths return a value.
+
+218 app.get('/api/users/:userId/settings', verifyFirebaseToken, async (req: any, res) => {
+                                                                ~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+src/index.ts:238:61 - error TS7030: Not all code paths return a value.
+
+238 app.put('/api/users/:userId/settings', verifyFirebaseToken, async (req: any, res) => {
+                                                                ~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+src/index.ts:254:55 - error TS7030: Not all code paths return a value.
+
+254 app.delete('/api/users/:userId', verifyFirebaseToken, async (req: any, res) => {
+                                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+src/server/db.ts:4:25 - error TS2307: Cannot find module '@shared/schema' or its corresponding type declarations.
+
+4 import * as schema from "@shared/schema";
+                          ~~~~~~~~~~~~~~~~
+
+src/server/firebaseAuth.ts:6:52 - error TS7030: Not all code paths return a value.
+
+6 export const verifyFirebaseToken: RequestHandler = async (req: any, res, next) => {
+                                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+src/server/firebaseConfig.ts:22:72 - error TS18046: 'error' is of type 'unknown'.
+
+22   console.warn("Firebase initialization failed, using fallback mode:", error.message);
+                                                                          ~~~~~
+
+src/server/firestoreStorage.ts:2:3 - error TS2305: Module '"firebase-admin/firestore"' has no exported member 'collection'.
+
+2   collection,
+    ~~~~~~~~~~
+
+src/server/firestoreStorage.ts:3:3 - error TS2305: Module '"firebase-admin/firestore"' has no exported member 'doc'.
+
+3   doc,
+    ~~~
+
+src/server/firestoreStorage.ts:4:3 - error TS2305: Module '"firebase-admin/firestore"' has no exported member 'addDoc'.
+
+4   addDoc,
+    ~~~~~~
+
+src/server/firestoreStorage.ts:5:3 - error TS2305: Module '"firebase-admin/firestore"' has no exported member 'getDoc'.
+
+5   getDoc,
+    ~~~~~~
+
+src/server/firestoreStorage.ts:6:3 - error TS2305: Module '"firebase-admin/firestore"' has no exported member 'getDocs'.
+
+6   getDocs,
+    ~~~~~~~
+
+src/server/firestoreStorage.ts:7:3 - error TS2305: Module '"firebase-admin/firestore"' has no exported member 'updateDoc'.
+
+7   updateDoc,
+    ~~~~~~~~~
+
+src/server/firestoreStorage.ts:8:3 - error TS2305: Module '"firebase-admin/firestore"' has no exported member 'deleteDoc'.
+
+8   deleteDoc,
+    ~~~~~~~~~
+
+src/server/firestoreStorage.ts:9:3 - error TS2724: '"firebase-admin/firestore"' has no exported member named 'query'. Did you mean 'Query'?
+
+9   query,
+    ~~~~~
+
+src/server/firestoreStorage.ts:10:3 - error TS2305: Module '"firebase-admin/firestore"' has no exported member 'where'.
+
+10   where,
+     ~~~~~
+
+src/server/firestoreStorage.ts:11:3 - error TS2305: Module '"firebase-admin/firestore"' has no exported member 'orderBy'.
+
+11   orderBy,
+     ~~~~~~~
+
+src/server/firestoreStorage.ts:12:3 - error TS2305: Module '"firebase-admin/firestore"' has no exported member 'limit'.
+
+12   limit,
+     ~~~~~
+
+src/server/firestoreStorage.ts:14:3 - error TS6133: 'DocumentReference' is declared but its value is never read.
+
+14   DocumentReference
+     ~~~~~~~~~~~~~~~~~
+
+src/server/firestoreStorage.ts:16:10 - error TS2614: Module '"./firebase"' has no exported member 'db'. Did you mean to use 'import db from "./firebase"' instead?
+
+16 import { db } from "./firebase";
+            ~~
+
+src/server/firestoreStorage.ts:46:3 - error TS6196: 'InsertUserSubscription' is declared but never used.
+
+46   InsertUserSubscription,
+     ~~~~~~~~~~~~~~~~~~~~~~
+
+src/server/firestoreStorage.ts:51:8 - error TS2307: Cannot find module '@shared/schema' or its corresponding type declarations.
+
+51 } from "@shared/schema";
+          ~~~~~~~~~~~~~~~~
+
+src/server/firestoreStorage.ts:53:14 - error TS2420: Class 'FirestoreStorage' incorrectly implements interface 'IStorage'.
+  Type 'FirestoreStorage' is missing the following properties from type 'IStorage': updateMemberRole, createTribeInvitation, getTribeInvitation, updateInvitationStatus, and 2 more.
+
+53 export class FirestoreStorage implements IStorage {
+                ~~~~~~~~~~~~~~~~
+
+src/server/firestoreStorage.ts:320:37 - error TS7006: Parameter 'doc' implicitly has an 'any' type.
+
+320       return querySnapshot.docs.map(doc => ({
+                                        ~~~
+
+src/server/firestoreStorage.ts:386:50 - error TS7006: Parameter 'doc' implicitly has an 'any' type.
+
+386       const userTribes = memberSnapshot.docs.map(doc => doc.data().tribeId);
+                                                     ~~~
+
+src/server/firestoreStorage.ts:420:52 - error TS7006: Parameter 'doc' implicitly has an 'any' type.
+
+420           const members = membersSnapshot.docs.map(doc => ({
+                                                       ~~~
+
+src/server/firestoreStorage.ts:438:52 - error TS7006: Parameter 'doc' implicitly has an 'any' type.
+
+438         const payments = paymentsSnapshot.docs.map(doc => ({
+                                                       ~~~
+
+src/server/firestoreStorage.ts:444:26 - error TS7006: Parameter 'payment' implicitly has an 'any' type.
+
+444         payments.forEach(payment => {
+                             ~~~~~~~
+
+src/server/firestoreStorage.ts:482:50 - error TS7006: Parameter 'doc' implicitly has an 'any' type.
+
+482       const payments = paymentsSnapshot.docs.map(doc => ({
+                                                     ~~~
+
+src/server/firestoreStorage.ts:545:37 - error TS7006: Parameter 'doc' implicitly has an 'any' type.
+
+545       return querySnapshot.docs.map(doc => ({
+                                        ~~~
+
+src/server/firestoreStorage.ts:634:37 - error TS7006: Parameter 'doc' implicitly has an 'any' type.
+
+634       return querySnapshot.docs.map(doc => ({
+                                        ~~~
+
+src/server/firestoreStorage.ts:654:37 - error TS7006: Parameter 'doc' implicitly has an 'any' type.
+
+654       return querySnapshot.docs.map(doc => ({
+                                        ~~~
+
+src/server/replitAuth.ts:2:47 - error TS2307: Cannot find module 'openid-client/passport' or its corresponding type declarations.
+  There are types at '/Users/sunthar/Downloads/OttTribeSplit 3/node_modules/openid-client/build/passport.d.ts', but this result could not be resolved under your current 'moduleResolution' setting. Consider updating to 'node16', 'nodenext', or 'bundler'.
+
+2 import { Strategy, type VerifyFunction } from "openid-client/passport";
+                                                ~~~~~~~~~~~~~~~~~~~~~~~~
+
+src/server/routes.ts:6:54 - error TS6133: 'fetchPaymentDetails' is declared but its value is never read.
+
+6 import { createRazorpayOrder, verifyRazorpayPayment, fetchPaymentDetails } from "./razorpay";
+                                                       ~~~~~~~~~~~~~~~~~~~
+
+src/server/routes.ts:12:3 - error TS6133: 'insertOttServiceSchema' is declared but its value is never read.
+
+12   insertOttServiceSchema,
+     ~~~~~~~~~~~~~~~~~~~~~~
+
+src/server/routes.ts:13:3 - error TS6133: 'insertPaymentSchema' is declared but its value is never read.
+
+13   insertPaymentSchema,
+     ~~~~~~~~~~~~~~~~~~~
+
+src/server/routes.ts:14:3 - error TS6133: 'insertActivitySchema' is declared but its value is never read.
+
+14   insertActivitySchema,
+     ~~~~~~~~~~~~~~~~~~~~
+
+src/server/routes.ts:16:8 - error TS2307: Cannot find module '@shared/schema' or its corresponding type declarations.
+
+16 } from "@shared/schema";
+          ~~~~~~~~~~~~~~~~
+
+src/server/routes.ts:104:54 - error TS7030: Not all code paths return a value.
+
+104   app.get('/api/auth/profile', optionalFirebaseAuth, async (req: any, res) => {
+                                                         ~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+src/server/routes.ts:197:78 - error TS18046: 'error' is of type 'unknown'.
+
+197     console.warn("Failed to seed OTT services, continuing without seeding:", error.message);
+                                                                                 ~~~~~
+
+src/server/routes.ts:330:48 - error TS7030: Not all code paths return a value.
+
+330   app.post('/api/tribes', verifyFirebaseToken, async (req: any, res) => {
+                                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+src/server/routes.ts:356:13 - error TS6133: 'inviterName' is declared but its value is never read.
+
+356       const inviterName = currentUser?.firstName || "Someone";
+                ~~~~~~~~~~~
+
+src/server/routes.ts:421:51 - error TS7030: Not all code paths return a value.
+
+421   app.get('/api/tribes/:id', verifyFirebaseToken, async (req: any, res) => {
+                                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+src/server/routes.ts:462:74 - error TS7030: Not all code paths return a value.
+
+462   app.post('/api/invitations/:invitationId/accept', verifyFirebaseToken, async (req: any, res) => {
+                                                                             ~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+src/server/routes.ts:477:22 - error TS2339: Property 'status' does not exist on type '{ id: string; }'.
+
+477       if (invitation.status !== "pending") {
+                         ~~~~~~
+
+src/server/routes.ts:481:44 - error TS2339: Property 'expiresAt' does not exist on type '{ id: string; }'.
+
+481       if (new Date() > new Date(invitation.expiresAt)) {
+                                               ~~~~~~~~~
+
+src/server/routes.ts:486:22 - error TS2339: Property 'invitedEmail' does not exist on type '{ id: string; }'.
+
+486       if (invitation.invitedEmail !== userEmail) {
+                         ~~~~~~~~~~~~
+
+src/server/routes.ts:492:29 - error TS2339: Property 'tribeId' does not exist on type '{ id: string; }'.
+
+492         tribeId: invitation.tribeId,
+                                ~~~~~~~
+
+src/server/routes.ts:502:29 - error TS2339: Property 'tribeId' does not exist on type '{ id: string; }'.
+
+502         tribeId: invitation.tribeId,
+                                ~~~~~~~
+
+src/server/routes.ts:516:38 - error TS7030: Not all code paths return a value.
+
+516   app.get('/api/invitations/:token', async (req, res) => {
+                                         ~~~~~~~~~~~~~~~~~~~~~
+
+src/server/routes.ts:548:67 - error TS7030: Not all code paths return a value.
+
+548   app.post('/api/invitations/:token/accept', verifyFirebaseToken, async (req: any, res) => {
+                                                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+src/server/routes.ts:604:47 - error TS7030: Not all code paths return a value.
+
+604   app.post('/api/invitations/:token/decline', async (req, res) => {
+                                                  ~~~~~~~~~~~~~~~~~~~~~
+
+src/server/routes.ts:631:39 - error TS7030: Not all code paths return a value.
+
+631   app.post('/api/tribes/:id/members', async (req: any, res) => {
+                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+src/server/routes.ts:656:42 - error TS7006: Parameter 'member' implicitly has an 'any' type.
+
+656       const isAdmin = tribe.members.some(member =>
+                                             ~~~~~~
+
+src/server/routes.ts:701:56 - error TS7006: Parameter 'member' implicitly has an 'any' type.
+
+701             const isAlreadyMember = tribe.members.some(member => member.userId === user.id);
+                                                           ~~~~~~
+
+src/server/routes.ts:735:71 - error TS7030: Not all code paths return a value.
+
+735   app.put("/api/tribes/:tribeId/transfer-admin", verifyFirebaseToken, async (req: any, res) => {
+                                                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+src/server/routes.ts:770:67 - error TS7030: Not all code paths return a value.
+
+770   app.delete("/api/tribes/:tribeId/members", verifyFirebaseToken, async (req: any, res) => {
+                                                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+src/server/routes.ts:988:64 - error TS7030: Not all code paths return a value.
+
+988   app.put('/api/subscriptions/:id/split', verifyFirebaseToken, async (req: any, res) => {
+                                                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+src/server/routes.ts:1057:70 - error TS7030: Not all code paths return a value.
+
+1057   app.get('/api/subscriptions/:id/credentials', verifyFirebaseToken, async (req: any, res) => {
+                                                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+src/server/routes.ts:1067:54 - error TS7006: Parameter 'p' implicitly has an 'any' type.
+
+1067       const userPayment = subscription.payments.find(p =>
+                                                          ~
+
+src/server/routes.ts:1099:64 - error TS7006: Parameter 'p' implicitly has an 'any' type.
+
+1099           const memberPendingPayments = currentPayments.filter(p =>
+                                                                    ~
+
+src/server/routes.ts:1101:19 - error TS7006: Parameter 'a' implicitly has an 'any' type.
+
+1101           ).sort((a, b) => new Date(b.createdAt || 0).getTime() - new Date(a.createdAt || 0).getTime());
+                       ~
+
+src/server/routes.ts:1101:22 - error TS7006: Parameter 'b' implicitly has an 'any' type.
+
+1101           ).sort((a, b) => new Date(b.createdAt || 0).getTime() - new Date(a.createdAt || 0).getTime());
+                          ~
+
+src/server/routes.ts:1124:56 - error TS7006: Parameter 'member' implicitly has an 'any' type.
+
+1124         const membersWithPaidPayments = members.filter(member => {
+                                                            ~~~~~~
+
+src/server/routes.ts:1125:39 - error TS7006: Parameter 'p' implicitly has an 'any' type.
+
+1125           return currentPayments.some(p => p.userId === member.userId && p.status === 'paid');
+                                           ~
+
+src/server/routes.ts:1129:59 - error TS7006: Parameter 'member' implicitly has an 'any' type.
+
+1129         const membersWithPendingPayments = members.filter(member => {
+                                                               ~~~~~~
+
+src/server/routes.ts:1130:39 - error TS7006: Parameter 'p' implicitly has an 'any' type.
+
+1130           return currentPayments.some(p => p.userId === member.userId && p.status === 'pending');
+                                           ~
+
+src/server/routes.ts:1156:60 - error TS7006: Parameter 'p' implicitly has an 'any' type.
+
+1156             const hasPendingPayment = currentPayments.some(p =>
+                                                                ~
+
+src/server/routes.ts:1268:65 - error TS7030: Not all code paths return a value.
+
+1268   app.post('/api/subscriptions/:id/split', verifyFirebaseToken, async (req: any, res) => {
+                                                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+src/server/routes.ts:1272:15 - error TS6133: 'method' is declared but its value is never read.
+
+1272       const { method, amounts, percentages } = req.body;
+                   ~~~~~~
+
+src/server/routes.ts:1272:32 - error TS6133: 'percentages' is declared but its value is never read.
+
+1272       const { method, amounts, percentages } = req.body;
+                                    ~~~~~~~~~~~
+
+src/server/routes.ts:1310:77 - error TS7030: Not all code paths return a value.
+
+1310   app.post('/api/subscriptions/:id/member-preference', verifyFirebaseToken, async (req: any, res) => {
+                                                                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+src/server/routes.ts:1327:44 - error TS7006: Parameter 'm' implicitly has an 'any' type.
+
+1327       const isMember = tribe.members?.some(m => m.userId === userId);
+                                                ~
+
+src/server/routes.ts:1391:56 - error TS7030: Not all code paths return a value.
+
+1391   app.post('/api/auto-pay/setup', verifyFirebaseToken, async (req: any, res) => {
+                                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+src/server/routes.ts:1445:74 - error TS7030: Not all code paths return a value.
+
+1445   app.post('/api/tribes/:id/whatsapp-notification', verifyFirebaseToken, async (req: any, res) => {
+                                                                              ~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+src/server/routes.ts:1503:13 - error TS6133: 'user' is declared but its value is never read.
+
+1503       const user = await storage.getUser(userId);
+                 ~~~~
+
+src/server/routes.ts:1526:64 - error TS7030: Not all code paths return a value.
+
+1526   app.post('/api/payment-methods/verify', verifyFirebaseToken, async (req: any, res) => {
+                                                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+src/server/routes.ts:1552:13 - error TS6133: 'userId' is declared but its value is never read.
+
+1552       const userId = req.user.uid;
+                 ~~~~~~
+
+src/server/routes.ts:1650:71 - error TS7030: Not all code paths return a value.
+
+1650   app.post('/api/tribes/:tribeId/remove-member', verifyFirebaseToken, async (req: any, res) => {
+                                                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+src/server/routes.ts:1745:73 - error TS7030: Not all code paths return a value.
+
+1745   app.post("/api/subscriptions/complete-purchase", verifyFirebaseToken, async (req: any, res) => {
+                                                                             ~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+src/server/routes.ts:1807:36 - error TS2304: Cannot find name 'paymentIntentId'.
+
+1807             stripePaymentIntentId: paymentIntentId
+                                        ~~~~~~~~~~~~~~~
+
+src/server/routes.ts:1819:21 - error TS2304: Cannot find name 'paymentIntent'.
+
+1819             amount: paymentIntent.amount / 100,
+                         ~~~~~~~~~~~~~
+
+src/server/routes.ts:1847:64 - error TS7030: Not all code paths return a value.
+
+1847   app.post("/api/subscriptions/purchase", verifyFirebaseToken, async (req, res) => {
+                                                                    ~~~~~~~~~~~~~~~~~~~~~
+
+src/server/routes.ts:1850:32 - error TS2339: Property 'claims' does not exist on type 'User'.
+
+1850       const userId = req.user?.claims?.sub;
+                                    ~~~~~~
+
+src/server/routes.ts:1938:73 - error TS7030: Not all code paths return a value.
+
+1938   app.post("/api/purchase-multiple-subscriptions", verifyFirebaseToken, async (req: any, res) => {
+                                                                             ~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+src/server/routes.ts:1941:13 - error TS6133: 'userId' is declared but its value is never read.
+
+1941       const userId = req.user.uid;
+                 ~~~~~~
+
+src/server/routes.ts:1978:65 - error TS7030: Not all code paths return a value.
+
+1978   app.post("/api/razorpay/verify-payment", verifyFirebaseToken, async (req: any, res) => {
+                                                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+src/server/routes.ts:1986:13 - error TS6133: 'userId' is declared but its value is never read.
+
+1986       const userId = req.user.uid;
+                 ~~~~~~
+
+src/server/routes.ts:2034:57 - error TS7030: Not all code paths return a value.
+
+2034   app.post("/api/confirm-payment", verifyFirebaseToken, async (req: any, res) => {
+                                                             ~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+src/server/routes.ts:2041:40 - error TS2304: Cannot find name 'subscriptionsJson'.
+
+2041       const subscriptions = JSON.parse(subscriptionsJson);
+                                            ~~~~~~~~~~~~~~~~~
+
+src/server/routes.ts:2044:44 - error TS2304: Cannot find name 'tribeId'.
+
+2044       const tribe = await storage.getTribe(tribeId);
+                                                ~~~~~~~
+
+src/server/routes.ts:2070:22 - error TS2304: Cannot find name 'tribeId'.
+
+2070             tribeId: tribeId,
+                          ~~~~~~~
+
+src/server/routes.ts:2086:22 - error TS2304: Cannot find name 'tribeId'.
+
+2086             tribeId: tribeId,
+                          ~~~~~~~
+
+src/server/routes.ts:2106:18 - error TS2304: Cannot find name 'tribeId'.
+
+2106         tribeId: tribeId,
+                      ~~~~~~~
+
+src/server/routes.ts:2116:70 - error TS7030: Not all code paths return a value.
+
+2116   app.post("/api/purchase-subscription-bundle", verifyFirebaseToken, async (req: any, res) => {
+                                                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+src/server/routes.ts:2118:30 - error TS6133: 'notes' is declared but its value is never read.
+
+2118       const { subscriptions, notes } = req.body;
+                                  ~~~~~
+
+src/server/routes.ts:2161:18 - error TS2304: Cannot find name 'email'.
+
+2161           email: email,
+                      ~~~~~
+
+src/server/routes.ts:2162:21 - error TS2304: Cannot find name 'password'.
+
+2162           password: password,
+                         ~~~~~~~~
+
+src/server/routes.ts:2202:70 - error TS7030: Not all code paths return a value.
+
+2202   app.post('/api/share-multiple-subscriptions', verifyFirebaseToken, async (req, res) => {
+                                                                          ~~~~~~~~~~~~~~~~~~~~~
+
+src/server/routes.ts:2208:32 - error TS2339: Property 'uid' does not exist on type 'User'.
+
+2208       const userId = req.user?.uid || req.user?.claims?.sub;
+                                    ~~~
+
+src/server/routes.ts:2208:49 - error TS2339: Property 'claims' does not exist on type 'User'.
+
+2208       const userId = req.user?.uid || req.user?.claims?.sub;
+                                                     ~~~~~~
+
+src/server/routes.ts:2209:30 - error TS6133: 'notes' is declared but its value is never read.
+
+2209       const { subscriptions, notes, tribeId, sendPaymentNotifications, splitMethod, splitConfiguration } = req.body;
+                                  ~~~~~
+
+src/server/routes.ts:2230:41 - error TS7006: Parameter 'm' implicitly has an 'any' type.
+
+2230         tribeMembers: tribe.members.map(m => ({ userId: m.userId, id: m.id })),
+                                             ~
+
+src/server/routes.ts:2235:43 - error TS7006: Parameter 'member' implicitly has an 'any' type.
+
+2235       const isMember = tribe.members.some(member =>
+                                               ~~~~~~
+
+src/server/routes.ts:2237:37 - error TS2339: Property 'uid' does not exist on type 'User'.
+
+2237         member.userId === req.user?.uid ||
+                                         ~~~
+
+src/server/routes.ts:2239:33 - error TS2339: Property 'uid' does not exist on type 'User'.
+
+2239         member.id === req.user?.uid
+                                     ~~~
+
+src/server/routes.ts:2356:117 - error TS2339: Property 'claims' does not exist on type 'User'.
+
+2356                   description: `Payment request for ${subscription.platformName} subscription shared by ${req.user?.claims?.first_name || 'member'}`,
+                                                                                                                         ~~~~~~
+
+src/server/routes.ts:2387:30 - error TS2339: Property 'firstName' does not exist on type 'User'.
+
+2387                 `${req.user?.firstName || 'A member'} has shared ${platformNames} subscriptions with ${tribe.name}.\n\n` +
+                                  ~~~~~~~~~
+
+src/server/routes.ts:2462:61 - error TS7030: Not all code paths return a value.
+
+2462   app.delete('/api/subscriptions/:id', verifyFirebaseToken, async (req: any, res) => {
+                                                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+src/server/routes.ts:2505:68 - error TS7030: Not all code paths return a value.
+
+2505   app.post('/api/send-whatsapp-notification', verifyFirebaseToken, async (req, res) => {
+                                                                        ~~~~~~~~~~~~~~~~~~~~~
+
+src/server/routes.ts:2508:32 - error TS2339: Property 'uid' does not exist on type 'User'.
+
+2508       const userId = req.user?.uid;
+                                    ~~~
+
+src/server/routes.ts:2533:28 - error TS2339: Property 'firstName' does not exist on type 'User'.
+
+2533               `${req.user?.firstName || 'A member'} has shared ${platformName} subscription with ${tribe.name}.\n\n` +
+                                ~~~~~~~~~
+
+src/server/routes.ts:2577:32 - error TS2339: Property 'uid' does not exist on type 'User'.
+
+2577       const userId = req.user?.uid;
+                                    ~~~
+
+src/server/routes.ts:2606:55 - error TS7030: Not all code paths return a value.
+
+2606   app.post('/api/purchase-test', verifyFirebaseToken, async (req, res) => {
+                                                           ~~~~~~~~~~~~~~~~~~~~~
+
+src/server/routes.ts:2609:32 - error TS2339: Property 'uid' does not exist on type 'User'.
+
+2609       const userId = req.user?.uid;
+                                    ~~~
+
+src/server/routes.ts:2683:55 - error TS7030: Not all code paths return a value.
+
+2683   app.get('/api/content/search', verifyFirebaseToken, async (req, res) => {
+                                                           ~~~~~~~~~~~~~~~~~~~~~
+
+src/server/routes.ts:2762:63 - error TS7030: Not all code paths return a value.
+
+2762   app.post('/api/activate-subscription', verifyFirebaseToken, async (req, res) => {
+                                                                   ~~~~~~~~~~~~~~~~~~~~~
+
+src/server/routes.ts:2765:32 - error TS2339: Property 'claims' does not exist on type 'User'.
+
+2765       const userId = req.user?.claims?.sub;
+                                    ~~~~~~
+
+src/server/routes.ts:2810:26 - error TS6133: 'genres' is declared but its value is never read.
+
+2810       const { platforms, genres } = req.query;
+                              ~~~~~~
+
+src/server/routes.ts:2811:32 - error TS2339: Property 'claims' does not exist on type 'User'.
+
+2811       const userId = req.user?.claims?.sub;
+                                    ~~~~~~
+
+src/server/routes.ts:2820:62 - error TS7006: Parameter 'sub' implicitly has an 'any' type.
+
+2820           const tribeHasPlatforms = tribe.subscriptions.some(sub =>
+                                                                  ~~~
+
+src/server/routes.ts:2846:37 - error TS6133: 'email' is declared but its value is never read.
+
+2846       const { oldUserId, newUserId, email } = req.body;
+                                         ~~~~~
+
+src/server/routes.ts:2906:42 - error TS7030: Not all code paths return a value.
+
+2906   app.post('/api/admin/fix-ott-pricing', async (req, res) => {
+                                              ~~~~~~~~~~~~~~~~~~~~~
+
+src/server/routes.ts:2929:46 - error TS7030: Not all code paths return a value.
+
+2929   app.post('/api/admin/fix-payment-amounts', async (req, res) => {
+                                                  ~~~~~~~~~~~~~~~~~~~~~
+
+src/server/routes.ts:2975:56 - error TS7006: Parameter 'paymentDoc' implicitly has an 'any' type.
+
+2975       const updatePromises = paymentsSnapshot.docs.map(paymentDoc => {
+                                                            ~~~~~~~~~~
+
+src/server/simpleAuth.ts:4:52 - error TS7030: Not all code paths return a value.
+
+4 export const verifyFirebaseToken: RequestHandler = async (req: any, res, next) => {
+                                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+src/server/simpleFirestoreStorage.ts:477:64 - error TS2339: Property 'userId' does not exist on type '{ id: string; }'.
+
+477             console.log(`Payment ${payment.id}: User ${payment.userId}, Status: ${payment.status}`);
+                                                                   ~~~~~~
+
+src/server/simpleFirestoreStorage.ts:477:91 - error TS2339: Property 'status' does not exist on type '{ id: string; }'.
+
+477             console.log(`Payment ${payment.id}: User ${payment.userId}, Status: ${payment.status}`);
+                                                                                              ~~~~~~
+
+src/server/simpleFirestoreStorage.ts:506:75 - error TS18048: 'subData' is possibly 'undefined'.
+
+506         const ottServiceDoc = await this.db.collection("ottServices").doc(subData.ottServiceId).get();
+                                                                              ~~~~~~~
+
+src/server/simpleFirestoreStorage.ts:507:65 - error TS18048: 'subData' is possibly 'undefined'.
+
+507         const tribeDoc = await this.db.collection("tribes").doc(subData.tribeId).get();
+                                                                    ~~~~~~~
+
+src/server/simpleFirestoreStorage.ts:578:33 - error TS2339: Property 'dueDate' does not exist on type '{ id: string; }'.
+
+578         const dueDate = payment.dueDate?.toDate ? payment.dueDate.toDate() : new Date(payment.dueDate);
+                                    ~~~~~~~
+
+src/server/simpleFirestoreStorage.ts:578:59 - error TS2339: Property 'dueDate' does not exist on type '{ id: string; }'.
+
+578         const dueDate = payment.dueDate?.toDate ? payment.dueDate.toDate() : new Date(payment.dueDate);
+                                                              ~~~~~~~
+
+src/server/simpleFirestoreStorage.ts:578:95 - error TS2339: Property 'dueDate' does not exist on type '{ id: string; }'.
+
+578         const dueDate = payment.dueDate?.toDate ? payment.dueDate.toDate() : new Date(payment.dueDate);
+                                                                                                  ~~~~~~~
+
+src/server/simpleFirestoreStorage.ts:579:67 - error TS2339: Property 'status' does not exist on type '{ id: string; }'.
+
+579         return dueDate >= now && dueDate <= futureDate && payment.status === 'pending';
+                                                                      ~~~~~~
+
+src/server/simpleFirestoreStorage.ts:588:89 - error TS2339: Property 'subscriptionId' does not exist on type '{ id: string; }'.
+
+588           const subscriptionDoc = await this.db.collection("subscriptions").doc(payment.subscriptionId).get();
+                                                                                            ~~~~~~~~~~~~~~
+
+src/server/simpleFirestoreStorage.ts:593:86 - error TS2339: Property 'tribeId' does not exist on type '{ id: string; }'.
+
+593             const tribeDoc = await this.db.collection("tribes").doc(subscriptionData.tribeId).get();
+                                                                                         ~~~~~~~
+
+src/server/simpleFirestoreStorage.ts:596:114 - error TS2339: Property 'tribeId' does not exist on type '{ id: string; }'.
+
+596             console.log(`Payment ${payment.id} - Subscription: ${subscriptionData.id}, Tribe: ${subscriptionData.tribeId}`);
+                                                                                                                     ~~~~~~~
+
+src/server/simpleFirestoreStorage.ts:609:96 - error TS2339: Property 'ottServiceId' does not exist on type '{ id: string; }'.
+
+609             const ottServiceDoc = await this.db.collection("ottServices").doc(subscriptionData.ottServiceId).get();
+                                                                                                   ~~~~~~~~~~~~
+
+src/server/simpleFirestoreStorage.ts:759:43 - error TS18048: 'serviceData' is possibly 'undefined'.
+
+759             const totalPrice = parseFloat(serviceData.monthlyPrice || "0");
+                                              ~~~~~~~~~~~
+
+src/server/simpleFirestoreStorage.ts:890:34 - error TS2339: Property 'timestamp' does not exist on type '{ createdAt: any; user: DocumentData | null | undefined; id: string; }'.
+
+890       messages.sort((a, b) => (a.timestamp || 0) - (b.timestamp || 0));
+                                     ~~~~~~~~~
+
+src/server/simpleFirestoreStorage.ts:890:55 - error TS2339: Property 'timestamp' does not exist on type '{ createdAt: any; user: DocumentData | null | undefined; id: string; }'.
+
+890       messages.sort((a, b) => (a.timestamp || 0) - (b.timestamp || 0));
+                                                          ~~~~~~~~~
+
+src/server/storage.ts:33:8 - error TS6133: 'InsertAutoPaySubscription' is declared but its value is never read.
+
+33   type InsertAutoPaySubscription,
+          ~~~~~~~~~~~~~~~~~~~~~~~~~
+
+src/server/storage.ts:37:8 - error TS6133: 'InsertUpcomingContent' is declared but its value is never read.
+
+37   type InsertUpcomingContent,
+          ~~~~~~~~~~~~~~~~~~~~~
+
+src/server/storage.ts:40:8 - error TS2307: Cannot find module '@shared/schema' or its corresponding type declarations.
+
+40 } from "@shared/schema";
+          ~~~~~~~~~~~~~~~~
+
+src/server/storage.ts:90:28 - error TS2304: Cannot find name 'InsertReferral'.
+
+90   createReferral(referral: InsertReferral): Promise<Referral>;
+                              ~~~~~~~~~~~~~~
+
+src/server/storage.ts:90:53 - error TS2304: Cannot find name 'Referral'.
+
+90   createReferral(referral: InsertReferral): Promise<Referral>;
+                                                       ~~~~~~~~
+
+src/server/storage.ts:91:44 - error TS2304: Cannot find name 'Referral'.
+
+91   getReferralByCode(code: string): Promise<Referral | undefined>;
+                                              ~~~~~~~~
+
+src/server/storage.ts:92:45 - error TS2304: Cannot find name 'Referral'.
+
+92   getUserReferrals(userId: string): Promise<Referral[]>;
+                                               ~~~~~~~~
+
+src/server/storage.ts:96:35 - error TS2304: Cannot find name 'SubscriptionPlan'.
+
+96   getSubscriptionPlans(): Promise<SubscriptionPlan[]>;
+                                     ~~~~~~~~~~~~~~~~
+
+src/server/storage.ts:97:32 - error TS2304: Cannot find name 'InsertSubscriptionPlan'.
+
+97   createSubscriptionPlan(plan: InsertSubscriptionPlan): Promise<SubscriptionPlan>;
+                                  ~~~~~~~~~~~~~~~~~~~~~~
+
+src/server/storage.ts:97:65 - error TS2304: Cannot find name 'SubscriptionPlan'.
+
+97   createSubscriptionPlan(plan: InsertSubscriptionPlan): Promise<SubscriptionPlan>;
+                                                                   ~~~~~~~~~~~~~~~~
+
+src/server/storage.ts:98:48 - error TS2552: Cannot find name 'UserSubscription'. Did you mean 'PushSubscription'?
+
+98   getUserSubscription(userId: string): Promise<UserSubscription | undefined>;
+                                                  ~~~~~~~~~~~~~~~~
+
+  node_modules/typescript/lib/lib.dom.d.ts:18817:13
+    18817 declare var PushSubscription: {
+                      ~~~~~~~~~~~~~~~~
+    'PushSubscription' is declared here.
+
+src/server/storage.ts:101:35 - error TS2304: Cannot find name 'PlatformAnalytics'.
+
+101   getPlatformAnalytics(): Promise<PlatformAnalytics[]>;
+                                      ~~~~~~~~~~~~~~~~~
+
+src/server/storage.ts:102:38 - error TS2304: Cannot find name 'InsertPlatformAnalytics'.
+
+102   updatePlatformAnalytics(analytics: InsertPlatformAnalytics): Promise<void>;
+                                         ~~~~~~~~~~~~~~~~~~~~~~~
+
+src/server/storage.ts:109:37 - error TS2304: Cannot find name 'InsertTribeInvitation'.
+
+109   createTribeInvitation(invitation: InsertTribeInvitation): Promise<TribeInvitation>;
+                                        ~~~~~~~~~~~~~~~~~~~~~
+
+src/server/storage.ts:109:69 - error TS2304: Cannot find name 'TribeInvitation'.
+
+109   createTribeInvitation(invitation: InsertTribeInvitation): Promise<TribeInvitation>;
+                                                                        ~~~~~~~~~~~~~~~
+
+src/server/storage.ts:110:46 - error TS2304: Cannot find name 'TribeInvitation'.
+
+110   getTribeInvitation(token: string): Promise<TribeInvitation | undefined>;
+                                                 ~~~~~~~~~~~~~~~
+
+src/server/storage.ts:112:49 - error TS2304: Cannot find name 'TribeInvitation'.
+
+112   getPendingInvitations(email: string): Promise<TribeInvitation[]>;
+                                                    ~~~~~~~~~~~~~~~
+
+src/server/storage.ts:113:47 - error TS2304: Cannot find name 'TribeInvitation'.
+
+113   getUserInvitations(userId: string): Promise<TribeInvitation[]>;
+                                                  ~~~~~~~~~~~~~~~
+
+src/server/storage.ts:116:14 - error TS2420: Class 'DatabaseStorage' incorrectly implements interface 'IStorage'.
+  Type 'DatabaseStorage' is missing the following properties from type 'IStorage': createTribeInvitation, getTribeInvitation, updateInvitationStatus, getPendingInvitations, getUserInvitations
+
+116 export class DatabaseStorage implements IStorage {
+                 ~~~~~~~~~~~~~~~
+
+src/server/storage.ts:650:34 - error TS2304: Cannot find name 'InsertReferral'.
+
+650   async createReferral(referral: InsertReferral): Promise<Referral> {
+                                     ~~~~~~~~~~~~~~
+
+src/server/storage.ts:650:59 - error TS2304: Cannot find name 'Referral'.
+
+650   async createReferral(referral: InsertReferral): Promise<Referral> {
+                                                              ~~~~~~~~
+
+src/server/storage.ts:652:15 - error TS2304: Cannot find name 'referrals'.
+
+652       .insert(referrals)
+                  ~~~~~~~~~
+
+src/server/storage.ts:658:50 - error TS2304: Cannot find name 'Referral'.
+
+658   async getReferralByCode(code: string): Promise<Referral | undefined> {
+                                                     ~~~~~~~~
+
+src/server/storage.ts:661:13 - error TS2304: Cannot find name 'referrals'.
+
+661       .from(referrals)
+                ~~~~~~~~~
+
+src/server/storage.ts:662:17 - error TS2304: Cannot find name 'referrals'.
+
+662       .where(eq(referrals.referralCode, code));
+                    ~~~~~~~~~
+
+src/server/storage.ts:666:51 - error TS2304: Cannot find name 'Referral'.
+
+666   async getUserReferrals(userId: string): Promise<Referral[]> {
+                                                      ~~~~~~~~
+
+src/server/storage.ts:669:13 - error TS2304: Cannot find name 'referrals'.
+
+669       .from(referrals)
+                ~~~~~~~~~
+
+src/server/storage.ts:670:17 - error TS2304: Cannot find name 'referrals'.
+
+670       .where(eq(referrals.referrerId, userId));
+                    ~~~~~~~~~
+
+src/server/storage.ts:675:15 - error TS2304: Cannot find name 'referrals'.
+
+675       .update(referrals)
+                  ~~~~~~~~~
+
+src/server/storage.ts:681:17 - error TS2304: Cannot find name 'referrals'.
+
+681       .where(eq(referrals.id, referralId));
+                    ~~~~~~~~~
+
+src/server/storage.ts:685:41 - error TS2304: Cannot find name 'SubscriptionPlan'.
+
+685   async getSubscriptionPlans(): Promise<SubscriptionPlan[]> {
+                                            ~~~~~~~~~~~~~~~~
+
+src/server/storage.ts:688:13 - error TS2304: Cannot find name 'subscriptionPlans'.
+
+688       .from(subscriptionPlans)
+                ~~~~~~~~~~~~~~~~~
+
+src/server/storage.ts:689:17 - error TS2304: Cannot find name 'subscriptionPlans'.
+
+689       .where(eq(subscriptionPlans.isActive, true))
+                    ~~~~~~~~~~~~~~~~~
+
+src/server/storage.ts:690:16 - error TS2304: Cannot find name 'subscriptionPlans'.
+
+690       .orderBy(subscriptionPlans.monthlyPrice);
+                   ~~~~~~~~~~~~~~~~~
+
+src/server/storage.ts:693:38 - error TS2304: Cannot find name 'InsertSubscriptionPlan'.
+
+693   async createSubscriptionPlan(plan: InsertSubscriptionPlan): Promise<SubscriptionPlan> {
+                                         ~~~~~~~~~~~~~~~~~~~~~~
+
+src/server/storage.ts:693:71 - error TS2304: Cannot find name 'SubscriptionPlan'.
+
+693   async createSubscriptionPlan(plan: InsertSubscriptionPlan): Promise<SubscriptionPlan> {
+                                                                          ~~~~~~~~~~~~~~~~
+
+src/server/storage.ts:695:15 - error TS2304: Cannot find name 'subscriptionPlans'.
+
+695       .insert(subscriptionPlans)
+                  ~~~~~~~~~~~~~~~~~
+
+src/server/storage.ts:701:54 - error TS2304: Cannot find name 'UserSubscription'.
+
+701   async getUserSubscription(userId: string): Promise<UserSubscription | undefined> {
+                                                         ~~~~~~~~~~~~~~~~
+
+src/server/storage.ts:704:13 - error TS2304: Cannot find name 'userSubscriptions'.
+
+704       .from(userSubscriptions)
+                ~~~~~~~~~~~~~~~~~
+
+src/server/storage.ts:706:12 - error TS2304: Cannot find name 'userSubscriptions'.
+
+706         eq(userSubscriptions.userId, userId),
+               ~~~~~~~~~~~~~~~~~
+
+src/server/storage.ts:707:12 - error TS2304: Cannot find name 'userSubscriptions'.
+
+707         eq(userSubscriptions.status, 'active')
+               ~~~~~~~~~~~~~~~~~
+
+src/server/storage.ts:713:41 - error TS2304: Cannot find name 'PlatformAnalytics'.
+
+713   async getPlatformAnalytics(): Promise<PlatformAnalytics[]> {
+                                            ~~~~~~~~~~~~~~~~~
+
+src/server/storage.ts:716:13 - error TS2304: Cannot find name 'platformAnalytics'.
+
+716       .from(platformAnalytics)
+                ~~~~~~~~~~~~~~~~~
+
+src/server/storage.ts:717:21 - error TS2304: Cannot find name 'platformAnalytics'.
+
+717       .orderBy(desc(platformAnalytics.date))
+                        ~~~~~~~~~~~~~~~~~
+
+src/server/storage.ts:721:44 - error TS2304: Cannot find name 'InsertPlatformAnalytics'.
+
+721   async updatePlatformAnalytics(analytics: InsertPlatformAnalytics): Promise<void> {
+                                               ~~~~~~~~~~~~~~~~~~~~~~~
+
+src/server/storage.ts:722:21 - error TS2304: Cannot find name 'platformAnalytics'.
+
+722     await db.insert(platformAnalytics).values(analytics);
+                        ~~~~~~~~~~~~~~~~~
+
+src/server/storage.ts:737:9 - error TS2304: Cannot find name 'lt'.
+
+737         lt(subscriptions.renewalDate, expiringDate)
+            ~~
+
+src/server/vite.ts:6:24 - error TS2307: Cannot find module '../vite.config' or its corresponding type declarations.
+
+6 import viteConfig from "../vite.config";
+                         ~~~~~~~~~~~~~~~~
+
+src/server/vite.ts:49:9 - error TS1343: The 'import.meta' meta-property is only allowed when the '--module' option is 'es2020', 'es2022', 'esnext', 'system', 'node16', 'node18', or 'nodenext'.
+
+49         import.meta.dirname,
+           ~~~~~~~~~~~
+
+src/server/vite.ts:49:21 - error TS2339: Property 'dirname' does not exist on type 'ImportMeta'.
+
+49         import.meta.dirname,
+                       ~~~~~~~
+
+src/server/vite.ts:71:33 - error TS1343: The 'import.meta' meta-property is only allowed when the '--module' option is 'es2020', 'es2022', 'esnext', 'system', 'node16', 'node18', or 'nodenext'.
+
+71   const distPath = path.resolve(import.meta.dirname, "public");
+                                   ~~~~~~~~~~~
+
+src/server/vite.ts:71:45 - error TS2339: Property 'dirname' does not exist on type 'ImportMeta'.
+
+71   const distPath = path.resolve(import.meta.dirname, "public");
+                                               ~~~~~~~
+
+src/shared/schema.ts:8:3 - error TS6133: 'serial' is declared but its value is never read.
+
+8   serial,
+    ~~~~~~
+
+src/shared/schema.ts:421:52 - error TS2304: Cannot find name 'insertTribeInvitationSchema'.
+
+421 export type InsertTribeInvitation = z.infer<typeof insertTribeInvitationSchema>;
+                                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+src/shared/schema.ts:422:38 - error TS2304: Cannot find name 'tribeInvitations'.
+
+422 export type TribeInvitation = typeof tribeInvitations.$inferSelect;
+                                         ~~~~~~~~~~~~~~~~
+
+
+Found 195 errors in 12 files.
+
+Errors  Files
+     3  src/index.ts:218
+     1  src/server/db.ts:4
+     1  src/server/firebaseAuth.ts:6
+     1  src/server/firebaseConfig.ts:22
+    25  src/server/firestoreStorage.ts:2
+     1  src/server/replitAuth.ts:2
+    92  src/server/routes.ts:6
+     1  src/server/simpleAuth.ts:4
+    15  src/server/simpleFirestoreStorage.ts:477
+    47  src/server/storage.ts:33
+     5  src/server/vite.ts:6
+     3  src/shared/schema.ts:8
+sunthar@suntharavadivelans-MacBook-Air functions % 

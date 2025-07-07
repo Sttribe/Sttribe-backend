@@ -1,0 +1,93 @@
+
+### 🚨 FINAL FIX NEEDED – Sttribe PRODUCTION READY LAUNCH
+
+Hi Replit AI – this is urgent and must be the **final working version**. I’m preparing for a marketing launch and still too many features are broken. **Please carefully go through each item and fix them completely.** I’m being charged per checkpoint, so incomplete fixes are hurting progress and costing money.
+
+---
+
+### 🧩 Issues to Fix (Do Not Skip)
+
+#### 1️⃣ Razorpay Payment from Member Account
+
+* ❌ Tribe ID is not linked to the Razorpay checkout flow.
+* ✅ Fix: When member clicks “Pay Now,” Razorpay should be triggered with the correct `tribeId` and `memberId`, and saved under that Tribe's record.
+* ✅ After successful payment:
+
+  * Member status = "Paid"
+  * Payment summary is visible to both admin and that user
+
+---
+
+#### 2️⃣ Tribe ID Missing or Unlinked
+
+* ❌ I cannot see tribeId associated in the database or frontend clearly.
+* ✅ Fix:
+
+  * Each Tribe should have a unique `tribeId`
+  * Subscriptions, payments, and members must all be tied to this `tribeId`
+  * Show tribe ID in console logs for debug/testing
+
+---
+
+#### 3️⃣ “View Credentials” Not Working
+
+* ❌ For Admin: keeps loading
+* ❌ For Members: throws error
+* ✅ Fix:
+
+  * Fetch credentials from the subscription document
+  * Show only if paymentStatus = “Paid” for that user
+  * Admin can always see credentials
+  * Clean loading state and error handling
+
+---
+
+#### 4️⃣ Dummy Logic Must Be Removed
+
+* ❌ Amount shown = ₹0 for subscriptions (even if shared)
+* ❌ No real validation or update after payment
+* ✅ Fix:
+
+  * Show actual split amount per member
+  * Calculate total price / number of members + 9% fee
+  * Stop hardcoded ₹0 or dummy logic in prod mode
+
+---
+
+#### 5️⃣ Dashboard Still Broken
+
+* ❌ No total savings shown
+* ❌ No history or summary of already paid members
+* ✅ Fix:
+
+  * Show user’s total savings based on shared subscription vs full price
+  * List all tribes joined, status, and payments
+
+---
+
+#### 6️⃣ Final QA Requirements
+
+✅ Every flow must be manually tested:
+
+* Tribe creation → Add members → Add subscription → Show correct per-member price → Member pays → Member sees credentials
+* Admin dashboard shows correct member payment status
+* Razorpay events are correctly tied to tribe + member
+
+---
+
+### ⚠️ IMPORTANT NOTE
+
+⚠️ Please do not say “Done” unless:
+
+* Tribe ID is linked
+* Payment works and is recorded
+* Credentials load based on payment
+* Dashboard reflects correct savings/payment
+* Dummy logic is replaced with real data
+all the existing users data is cleaned from database.
+
+---
+
+**I am being charged every time for these fixes, so I need 100% working version now. Treat this as final release check.**
+
+Let me know with screenshots or working account demo.

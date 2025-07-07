@@ -1,0 +1,19 @@
+curl 'https://4afc0e4f-2c3e-4de8-b982-374be6910090-00-31hiqvk057ky4.janeway.replit.dev/api/tribes' \
+  -H 'Accept: */*' \
+  -H 'Accept-Language: en-US,en;q=0.7' \
+  -H 'Authorization: Bearer eyJhbGciOiJSUzI1NiIsImtpZCI6IjZlODk1YzQ3YTA0YzVmNmRlMzExMmFmZjE2ODFhMzUwNzdkMWNjZDQiLCJ0eXAiOiJKV1QifQ.eyJuYW1lIjoic3R0cmliZSBzdXBwb3J0IiwicGljdHVyZSI6Imh0dHBzOi8vbGgzLmdvb2dsZXVzZXJjb250ZW50LmNvbS9hL0FDZzhvY0xuMWx2T2w1SVM1RHF5TU16UVd0eDZWLVpmdkpWQTVBUFdodWhxQ3I3WkJISEc9czk2LWMiLCJmaXJlQ01TUm9sZXMiOlsiYWRtaW4iXSwiZmlyZUNNU1VzZXIiOnRydWUsImlzcyI6Imh0dHBzOi8vc2VjdXJldG9rZW4uZ29vZ2xlLmNvbS9zdHRyaWJlLTg1YjNiIiwiYXVkIjoic3R0cmliZS04NWIzYiIsImF1dGhfdGltZSI6MTc0ODk2OTUwMCwidXNlcl9pZCI6Ijc2Mm9ycFhiRExUQm5namM0eUFLb0VKU09XODMiLCJzdWIiOiI3NjJvcnBYYkRMVEJuZ2pjNHlBS29FSlNPVzgzIiwiaWF0IjoxNzQ5Mjc1Mjc0LCJleHAiOjE3NDkyNzg4NzQsImVtYWlsIjoic3VwcG9ydEBzdHRyaWJlLmNvbSIsImVtYWlsX3ZlcmlmaWVkIjp0cnVlLCJmaXJlYmFzZSI6eyJpZGVudGl0aWVzIjp7Imdvb2dsZS5jb20iOlsiMTE1MTc5MzYzMzk2Mjk0ODA4NDc1Il0sImVtYWlsIjpbInN1cHBvcnRAc3R0cmliZS5jb20iXX0sInNpZ25faW5fcHJvdmlkZXIiOiJnb29nbGUuY29tIn19.cHuQ9HzI7I9gsLYZ-Ce3Cg4M1FzNy6YTO32lgw0nymgQHNTWKCy3mrtCgib20_bpoM4-qmjl8KYdZ-Sc0NwlqeNuWZ2Y2_Dr1AZCjm5wAe5wrgQczi2f2MFwqeyr4melXW5u28nHxII9cE3-MbeR1UeX6EYpgvsZl-60eRmVruvqBZ-y_tvi7Ggk-dtePZNLymbxpUsuJ-OyEY9himT5xYjixLN11dFMAya0qSHR5eqSLT7tVPkiGOFrt0pI2F-QS1m7Ba7Rx1GzL_Ug6i8hRt_8NGhNE6WpSV4gtyYTxGvjOgHOH6UMTncJoQGqQoQs1AVEAPdF453z1yWBmg5yAQ' \
+  -H 'Connection: keep-alive' \
+  -H 'Content-Type: application/json' \
+  -H 'Cookie: __stripe_mid=44b8e503-d27e-4a4a-8b0a-5b77a6bfb7853f5074' \
+  -H 'Origin: https://4afc0e4f-2c3e-4de8-b982-374be6910090-00-31hiqvk057ky4.janeway.replit.dev' \
+  -H 'Referer: https://4afc0e4f-2c3e-4de8-b982-374be6910090-00-31hiqvk057ky4.janeway.replit.dev/' \
+  -H 'Sec-Fetch-Dest: empty' \
+  -H 'Sec-Fetch-Mode: cors' \
+  -H 'Sec-Fetch-Site: same-origin' \
+  -H 'Sec-GPC: 1' \
+  -H 'User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36' \
+  -H 'sec-ch-ua: "Brave";v="131", "Chromium";v="131", "Not_A Brand";v="24"' \
+  -H 'sec-ch-ua-mobile: ?0' \
+  -H 'sec-ch-ua-platform: "macOS"' \
+  -H 'x-user-info: %7B%22uid%22%3A%22762orpXbDLTBngjc4yAKoEJSOW83%22%2C%22email%22%3A%22support%40sttribe.com%22%2C%22name%22%3A%22sttribe%20support%22%2C%22picture%22%3A%22https%3A%2F%2Flh3.googleusercontent.com%2Fa%2FACg8ocLn1lvOl5IS5DqyMMzQWtx6V-ZfvJVA5APWhuhqCr7ZBHHG%3Ds96-c%22%7D' \
+  --data-raw '{"name":"first_tribe_1","description":""}'

@@ -1,0 +1,77 @@
+{
+    "tribe": {
+        "id": "amOSmxs3k9GCLa7svmwv",
+        "name": "First_tribe",
+        "description": "",
+        "createdBy": "762orpXbDLTBngjc4yAKoEJSOW83",
+        "createdAt": {
+            "_seconds": 1749277430,
+            "_nanoseconds": 263000000
+        },
+        "updatedAt": {
+            "_seconds": 1749277430,
+            "_nanoseconds": 263000000
+        },
+        "memberIds": [
+            "762orpXbDLTBngjc4yAKoEJSOW83",
+            "+919629789201"
+        ],
+        "members": [
+            {
+                "id": "1ct2xfK7yatL33qGghAE",
+                "userId": "762orpXbDLTBngjc4yAKoEJSOW83",
+                "role": "admin",
+                "joinedAt": {
+                    "_seconds": 1749277430,
+                    "_nanoseconds": 343000000
+                },
+                "user": {
+                    "id": "762orpXbDLTBngjc4yAKoEJSOW83",
+                    "firstName": "sttribe",
+                    "lastName": "support",
+                    "profileImageUrl": "https://lh3.googleusercontent.com/a/ACg8ocLn1lvOl5IS5DqyMMzQWtx6V-ZfvJVA5APWhuhqCr7ZBHHG=s96-c",
+                    "email": "support@sttribe.com",
+                    "phoneNumber": "9538888024",
+                    "autoPayEnabled": true,
+                    "createdAt": {
+                        "_seconds": 1749277387,
+                        "_nanoseconds": 264000000
+                    },
+                    "updatedAt": {
+                        "_seconds": 1749277387,
+                        "_nanoseconds": 264000000
+                    }
+                }
+            },
+            {
+                "id": "SzcHahAfQtvo7VakbkGn",
+                "userId": "+919629789201",
+                "role": "member",
+                "joinedAt": {
+                    "_seconds": 1749277430,
+                    "_nanoseconds": 925000000
+                },
+                "user": {
+                    "id": "+919629789201",
+                    "name": "Anonymous User",
+                    "phoneNumber": "+919629789201",
+                    "email": "manjinivelank@gmail.com",
+                    "group_id": "bbfc045b-68e1-4216-8c5a-fdf544d5d09c"
+                }
+            }
+        ],
+        "subscriptions": [],
+        "_count": {
+            "members": 2,
+            "subscriptions": 0
+        }
+    },
+    "sentInvitations": [
+        {
+            "email": "manjinivelank@gmail.com",
+            "userId": "+919629789201",
+            "status": "sent"
+        }
+    ],
+    "message": "Tribe created successfully! Invitations sent to 1 people."
+}

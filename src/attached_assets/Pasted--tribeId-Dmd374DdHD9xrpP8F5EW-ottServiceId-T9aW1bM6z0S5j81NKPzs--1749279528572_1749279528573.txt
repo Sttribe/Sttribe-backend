@@ -1,0 +1,142 @@
+[
+    {
+        "tribeId": "Dmd374DdHD9xrpP8F5EW",
+        "ottServiceId": "T9aW1bM6z0S5j81NKPzs",
+        "email": "manjinivelank@gmail.com",
+        "password": "68516",
+        "addedBy": "762orpXbDLTBngjc4yAKoEJSOW83",
+        "isActive": true,
+        "renewalDate": {
+            "_seconds": 1751871156,
+            "_nanoseconds": 609000000
+        },
+        "autoRenew": true,
+        "renewalAttempts": 0,
+        "splitMethod": "equal",
+        "splitConfiguration": null,
+        "createdAt": {
+            "_seconds": 1749279156,
+            "_nanoseconds": 636000000
+        },
+        "id": "B1KFEirmZGmQx3FAnjYW",
+        "ottService": {
+            "id": "T9aW1bM6z0S5j81NKPzs",
+            "name": "Netflix India",
+            "iconClass": "fab fa-netflix",
+            "color": "#E50914",
+            "createdAt": {
+                "_seconds": 1748762696,
+                "_nanoseconds": 891000000
+            },
+            "updatedAt": {
+                "_seconds": 1748762696,
+                "_nanoseconds": 891000000
+            }
+        },
+        "tribe": {
+            "id": "Dmd374DdHD9xrpP8F5EW",
+            "name": "first_tribe",
+            "description": "",
+            "createdBy": "XJxaqd8Rtaavculk2j8NjfCKZn53",
+            "createdAt": {
+                "_seconds": 1749278083,
+                "_nanoseconds": 0
+            },
+            "updatedAt": {
+                "_seconds": 1749278083,
+                "_nanoseconds": 0
+            },
+            "memberIds": [
+                "XJxaqd8Rtaavculk2j8NjfCKZn53",
+                "762orpXbDLTBngjc4yAKoEJSOW83"
+            ],
+            "members": [
+                {
+                    "id": "BrA8qBQfEWNflxR5Peun",
+                    "tribeId": "Dmd374DdHD9xrpP8F5EW",
+                    "userId": "762orpXbDLTBngjc4yAKoEJSOW83",
+                    "role": "member",
+                    "joinedAt": {
+                        "_seconds": 1749278083,
+                        "_nanoseconds": 616000000
+                    },
+                    "user": {
+                        "id": "762orpXbDLTBngjc4yAKoEJSOW83",
+                        "firstName": "sttribe",
+                        "lastName": "support",
+                        "profileImageUrl": "https://lh3.googleusercontent.com/a/ACg8ocLn1lvOl5IS5DqyMMzQWtx6V-ZfvJVA5APWhuhqCr7ZBHHG=s96-c",
+                        "email": "support@sttribe.com",
+                        "phoneNumber": "9538888024",
+                        "autoPayEnabled": true,
+                        "createdAt": {
+                            "_seconds": 1749279514,
+                            "_nanoseconds": 790000000
+                        },
+                        "updatedAt": {
+                            "_seconds": 1749279514,
+                            "_nanoseconds": 790000000
+                        }
+                    }
+                },
+                {
+                    "id": "zFwinK7fif0WnCnGQqqt",
+                    "tribeId": "Dmd374DdHD9xrpP8F5EW",
+                    "userId": "XJxaqd8Rtaavculk2j8NjfCKZn53",
+                    "role": "admin",
+                    "joinedAt": {
+                        "_seconds": 1749278083,
+                        "_nanoseconds": 81000000
+                    },
+                    "user": {
+                        "id": "XJxaqd8Rtaavculk2j8NjfCKZn53",
+                        "firstName": "sunthar",
+                        "lastName": null,
+                        "profileImageUrl": "https://lh3.googleusercontent.com/a/ACg8ocJgQO_ynaPe5ZiWJ-9FMipgx6OTNWHC314yAcpc6WgxfQWQGZ8=s96-c",
+                        "email": "manjinivelank@gmail.com",
+                        "phoneNumber": "9629789201",
+                        "createdAt": {
+                            "_seconds": 1749279492,
+                            "_nanoseconds": 179000000
+                        },
+                        "updatedAt": {
+                            "_seconds": 1749279492,
+                            "_nanoseconds": 179000000
+                        }
+                    }
+                }
+            ]
+        },
+        "payments": [
+            {
+                "id": "89R6b066CjjbqNB1pzsM",
+                "subscriptionId": "B1KFEirmZGmQx3FAnjYW",
+                "userId": "762orpXbDLTBngjc4yAKoEJSOW83",
+                "amount": "NaN",
+                "dueDate": {
+                    "_seconds": 1749883956,
+                    "_nanoseconds": 739000000
+                },
+                "status": "paid",
+                "createdAt": {
+                    "_seconds": 1749279156,
+                    "_nanoseconds": 764000000
+                }
+            },
+            {
+                "id": "JHX1CyKvIbrUD2qvdAfD",
+                "subscriptionId": "B1KFEirmZGmQx3FAnjYW",
+                "userId": "XJxaqd8Rtaavculk2j8NjfCKZn53",
+                "amount": "NaN",
+                "dueDate": {
+                    "_seconds": 1749883956,
+                    "_nanoseconds": 875000000
+                },
+                "status": "pending",
+                "createdAt": {
+                    "_seconds": 1749279156,
+                    "_nanoseconds": 899000000
+                }
+            }
+        ]
+    }
+]

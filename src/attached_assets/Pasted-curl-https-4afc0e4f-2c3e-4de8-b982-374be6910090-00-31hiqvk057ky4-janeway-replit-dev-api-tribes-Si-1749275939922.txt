@@ -1,0 +1,19 @@
+curl 'https://4afc0e4f-2c3e-4de8-b982-374be6910090-00-31hiqvk057ky4.janeway.replit.dev/api/tribes/SiKaaJDNKWZq5zlVbvf0/members' \
+  -H 'Accept: */*' \
+  -H 'Accept-Language: en-US,en;q=0.7' \
+  -H 'Authorization: Bearer eyJhbGciOiJSUzI1NiIsImtpZCI6IjZlODk1YzQ3YTA0YzVmNmRlMzExMmFmZjE2ODFhMzUwNzdkMWNjZDQiLCJ0eXAiOiJKV1QifQ.eyJuYW1lIjoic3R0cmliZSBzdXBwb3J0IiwicGljdHVyZSI6Imh0dHBzOi8vbGgzLmdvb2dsZXVzZXJjb250ZW50LmNvbS9hL0FDZzhvY0xuMWx2T2w1SVM1RHF5TU16UVd0eDZWLVpmdkpWQTVBUFdodWhxQ3I3WkJISEc9czk2LWMiLCJmaXJlQ01TUm9sZXMiOlsiYWRtaW4iXSwiZmlyZUNNU1VzZXIiOnRydWUsImlzcyI6Imh0dHBzOi8vc2VjdXJldG9rZW4uZ29vZ2xlLmNvbS9zdHRyaWJlLTg1YjNiIiwiYXVkIjoic3R0cmliZS04NWIzYiIsImF1dGhfdGltZSI6MTc0ODk2OTUwMCwidXNlcl9pZCI6Ijc2Mm9ycFhiRExUQm5namM0eUFLb0VKU09XODMiLCJzdWIiOiI3NjJvcnBYYkRMVEJuZ2pjNHlBS29FSlNPVzgzIiwiaWF0IjoxNzQ5Mjc1OTAzLCJleHAiOjE3NDkyNzk1MDMsImVtYWlsIjoic3VwcG9ydEBzdHRyaWJlLmNvbSIsImVtYWlsX3ZlcmlmaWVkIjp0cnVlLCJmaXJlYmFzZSI6eyJpZGVudGl0aWVzIjp7Imdvb2dsZS5jb20iOlsiMTE1MTc5MzYzMzk2Mjk0ODA4NDc1Il0sImVtYWlsIjpbInN1cHBvcnRAc3R0cmliZS5jb20iXX0sInNpZ25faW5fcHJvdmlkZXIiOiJnb29nbGUuY29tIn19.Qt7cu2nIj377wmgfum9QimG2RHXbro--lXCcQ75a8JYMIlwiNqNE7yczu5Gqw9ijxXCq2QLFqswWdDNcsjJp5W2FpXMNi5PmDHEHy6AJDmodJEiCBrinwI2gNEPH0jjGNeryawJ6nidOVVR7WeWlaWw93NZmyQLnho5kN5hYrNtfUuyonX7Nd1Sggj6S9SRpOVnJrgFkVasPeytizXUGJW99wgFEwE-a8B3NFyQZkN2X_qfBjZyuD9F86-rkhIw93v4Jmzc1gcfszn3x5thNBR2d4Xcfl0tXgRX741_KxvYRCUIBRHF2em8t6ozXY9eGMSxz9debNPVrsTPYmvqUNg' \
+  -H 'Connection: keep-alive' \
+  -H 'Content-Type: application/json' \
+  -H 'Cookie: __stripe_mid=44b8e503-d27e-4a4a-8b0a-5b77a6bfb7853f5074' \
+  -H 'Origin: https://4afc0e4f-2c3e-4de8-b982-374be6910090-00-31hiqvk057ky4.janeway.replit.dev' \
+  -H 'Referer: https://4afc0e4f-2c3e-4de8-b982-374be6910090-00-31hiqvk057ky4.janeway.replit.dev/tribes' \
+  -H 'Sec-Fetch-Dest: empty' \
+  -H 'Sec-Fetch-Mode: cors' \
+  -H 'Sec-Fetch-Site: same-origin' \
+  -H 'Sec-GPC: 1' \
+  -H 'User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36' \
+  -H 'sec-ch-ua: "Brave";v="131", "Chromium";v="131", "Not_A Brand";v="24"' \
+  -H 'sec-ch-ua-mobile: ?0' \
+  -H 'sec-ch-ua-platform: "macOS"' \
+  -H 'x-user-info: %7B%22uid%22%3A%22762orpXbDLTBngjc4yAKoEJSOW83%22%2C%22email%22%3A%22support%40sttribe.com%22%2C%22name%22%3A%22sttribe%20support%22%2C%22picture%22%3A%22https%3A%2F%2Flh3.googleusercontent.com%2Fa%2FACg8ocLn1lvOl5IS5DqyMMzQWtx6V-ZfvJVA5APWhuhqCr7ZBHHG%3Ds96-c%22%7D' \
+  --data-raw '{"inviteEmails":"manjinivelank@gmail.com"}'

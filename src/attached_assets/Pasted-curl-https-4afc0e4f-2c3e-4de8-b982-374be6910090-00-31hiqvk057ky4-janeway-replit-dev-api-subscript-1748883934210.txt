@@ -1,0 +1,18 @@
+curl 'https://4afc0e4f-2c3e-4de8-b982-374be6910090-00-31hiqvk057ky4.janeway.replit.dev/api/subscriptions' \
+  -H 'Accept: */*' \
+  -H 'Accept-Language: en-US,en;q=0.7' \
+  -H 'Authorization: Bearer eyJhbGciOiJSUzI1NiIsImtpZCI6IjZlODk1YzQ3YTA0YzVmNmRlMzExMmFmZjE2ODFhMzUwNzdkMWNjZDQiLCJ0eXAiOiJKV1QifQ.eyJuYW1lIjoic3VudGhhciIsInBpY3R1cmUiOiJodHRwczovL2xoMy5nb29nbGV1c2VyY29udGVudC5jb20vYS9BQ2c4b2NKZ1FPX3luYVBlNVppV0otOUZNaXBneDZPVE5XSEMzMTR5QWNwYzZXZ3hmUVdRR1o4PXM5Ni1jIiwiaXNzIjoiaHR0cHM6Ly9zZWN1cmV0b2tlbi5nb29nbGUuY29tL3N0dHJpYmUtODViM2IiLCJhdWQiOiJzdHRyaWJlLTg1YjNiIiwiYXV0aF90aW1lIjoxNzQ4ODgzMzAwLCJ1c2VyX2lkIjoiWEp4YXFkOFJ0YWF2Y3VsazJqOE5qZkNLWm41MyIsInN1YiI6IlhKeGFxZDhSdGFhdmN1bGsyajhOamZDS1puNTMiLCJpYXQiOjE3NDg4ODMzMDAsImV4cCI6MTc0ODg4NjkwMCwiZW1haWwiOiJtYW5qaW5pdmVsYW5rQGdtYWlsLmNvbSIsImVtYWlsX3ZlcmlmaWVkIjp0cnVlLCJmaXJlYmFzZSI6eyJpZGVudGl0aWVzIjp7Imdvb2dsZS5jb20iOlsiMTE0ODk3MDQ3NDU5MzgxODk2MzQ5Il0sImVtYWlsIjpbIm1hbmppbml2ZWxhbmtAZ21haWwuY29tIl19LCJzaWduX2luX3Byb3ZpZGVyIjoiZ29vZ2xlLmNvbSJ9fQ.ovAU0Lm1I07KSVoADMt6zE9ynd-S0HzG3p9bgAfmglEYnvsFdvK3K6-7mulEPsknisYWpCwKiZB7W0-RW3W0aYkX4C-Q56r4P0e1bJOA2EryueeU1nGwTF6znQ-WmrAntAlzOfzr8d6apsNt6KoVVWlW2nFdQn89WyMPNlswacxIWC99CkBzbaDJgSq3_I0q9tdfa7t3b9F7jFq4UKMosz9aU2N-txT6LsWKi_INWo34aNDE62XBdAYD_7zr5e2oCBsqmWHTWrRox_PNfd4WvGH0xKWrdX12MqrFLU9CraUwL6qfa-FuFPsgnCDK30wa9e3he12PornCvlO9yCx7wQ' \
+  -H 'Connection: keep-alive' \
+  -H 'Content-Type: application/json' \
+  -H 'Cookie: __stripe_mid=44b8e503-d27e-4a4a-8b0a-5b77a6bfb7853f5074; __stripe_sid=fe591617-a3b3-49b6-96c6-e467e870a069c41dcb' \
+  -H 'Origin: https://4afc0e4f-2c3e-4de8-b982-374be6910090-00-31hiqvk057ky4.janeway.replit.dev' \
+  -H 'Referer: https://4afc0e4f-2c3e-4de8-b982-374be6910090-00-31hiqvk057ky4.janeway.replit.dev/' \
+  -H 'Sec-Fetch-Dest: empty' \
+  -H 'Sec-Fetch-Mode: cors' \
+  -H 'Sec-Fetch-Site: same-origin' \
+  -H 'Sec-GPC: 1' \
+  -H 'User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36' \
+  -H 'sec-ch-ua: "Brave";v="131", "Chromium";v="131", "Not_A Brand";v="24"' \
+  -H 'sec-ch-ua-mobile: ?0' \
+  -H 'sec-ch-ua-platform: "macOS"' \
+  --data-raw '{"tribeId":"3LuDciZSbHsHDBANtLL7","ottServiceId":"7Nv5aLOZNPiFFcDz00jT","email":"manjinivelank@gmail.com","password":"1223455567"}'

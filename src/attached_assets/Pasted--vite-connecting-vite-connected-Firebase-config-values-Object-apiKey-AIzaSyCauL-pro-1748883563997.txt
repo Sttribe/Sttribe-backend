@@ -1,0 +1,15 @@
+[vite] connecting...
+[vite] connected.
+Firebase config values: 
+Object {apiKey: "AIzaSyCauL...", projectId: "missing", appId: "missing"}
+Firebase configured: false
+Login failed: 
+Error {}
+message: "Firebase authentication is not configured"
+stack: "Error: Firebase authentication is not configured↵ at signInWithGoogle (https://4afc0e4f-2c3e-4de8-b982-374be6910090-00-31hiqvk057ky4.janeway.replit.dev/src/lib/firebase.ts:34:11)↵ at login (https://4afc0e4f-2c3e-4de8-b982-374be6910090-00-31hiqvk057ky4.janeway.replit.dev/src/hooks/useAuth.ts:40:27)↵ at handleLogin (https://4afc0e4f-2c3e-4de8-b982-374be6910090-00-31hiqvk057ky4.janeway.replit.dev/src/pages/landing.tsx:27:13)↵ at HTMLUnknownElement.callCallback2 (https://4afc0e4f-2c3e-4de8-b982-374be6910090-00-31hiqvk057ky4.janeway.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=53fb58b4:3674:22)↵ at Object.invokeGuardedCallbackDev (https://4afc0e4f-2c3e-4de8-b982-374be6910090-00-31hiqvk057ky4.janeway.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=53fb58b4:3699:24)↵ at invokeGuardedCallback (https://4afc0e4f-2c3e-4de8-b982-374be6910090-00-31hiqvk057ky4.janeway.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=53fb58b4:3733:39)↵ at invokeGuardedCallbackAndCatchFirstError (https://4afc0e4f-2c3e-4de8-b982-374be6910090-00-31hiqvk057ky4.janeway.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=53fb58b4:3736:33)↵ at executeDispatch (https://4afc0e4f-2c3e-4de8-b982-374be6910090-00-31hiqvk057ky4.janeway.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=53fb58b4:7014:11)↵ at processDispatchQueueItemsInOrder (https://4afc0e4f-2c3e-4de8-b982-374be6910090-00-31hiqvk057ky4.janeway.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=53fb58b4:7034:15)↵ at processDispatchQueue (https://4afc0e4f-2c3e-4de8-b982-374be6910090-00-31hiqvk057ky4.janeway.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=53fb58b4:7043:13)"
+get stack: ƒ ()
+set stack: ƒ ()
+[[Prototype]]: Object
+
+Login failed: 
+Error {}

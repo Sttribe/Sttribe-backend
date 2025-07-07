@@ -1,0 +1,144 @@
+rest-express@1.0.0 dev
+Firebase Admin SDK initialized successfully
+Indian OTT platforms already seeded
+5:26:31 PM [express] serving on port 5000
+Browserslist: browsers data (caniuse-lite) is 8 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+5:26:39 PM [express] POST /api/auth/sync 200 in 234ms :: {"success":true}
+5:26:39 PM [express] POST /api/auth/sync 200 in 279ms :: {"success":true}
+5:26:39 PM [express] POST /api/auth/sync 200 in 275ms :: {"success":true}
+5:26:39 PM [express] GET /api/referrals 200 in 6ms
+5:26:39 PM [express] POST /api/auth/sync 200 in 470ms :: {"success":true}
+Getting tribes for userId: XJxaqd8Rtaavculk2j8NjfCKZn53
+5:26:40 PM [express] GET /api/activities 304 in 235ms :: [{"id":"i2c9HEHaWwIq1AN1bPeY","type":"subsc…
+5:26:40 PM [express] GET /api/ott-services 304 in 122ms :: [{"id":"7Nv5aLOZNPiFFcDz00jT","name":"Lal…
+Found member records: 1
+Member data: {
+  tribeId: '3LuDciZSbHsHDBANtLL7',
+  userId: 'XJxaqd8Rtaavculk2j8NjfCKZn53',
+  role: 'admin',
+  joinedAt: Timestamp { _seconds: 1748775402, _nanoseconds: 814000000 }
+}
+Tribe: 3LuDciZSbHsHDBANtLL7 has members: 2
+Returning tribes: 1
+5:26:40 PM [express] GET /api/tribes 304 in 249ms :: [{"id":"3LuDciZSbHsHDBANtLL7","name":"sunthar",…
+Error getting upcoming payments: Error: 9 FAILED_PRECONDITION: The query requires an index. You can create it here: https://console.firebase.google.com/v1/r/project/sttribe-85b3b/firestore/indexes?create_composite=Ck5wcm9qZWN0cy9zdHRyaWJlLTg1YjNiL2RhdGFiYXNlcy8oZGVmYXVsdCkvY29sbGVjdGlvbkdyb3Vwcy9wYXltZW50cy9pbmRleGVzL18QARoKCgZ1c2VySWQQARoLCgdkdWVEYXRlEAEaDAoIX19uYW1lX18QAQ
+    at callErrorFromStatus (/home/runner/workspace/node_modules/google-gax/node_modules/@grpc/grpc-js/src/call.ts:82:17)
+    at Object.onReceiveStatus (/home/runner/workspace/node_modules/google-gax/node_modules/@grpc/grpc-js/src/client.ts:612:51)
+    at Object.onReceiveStatus (/home/runner/workspace/node_modules/google-gax/node_modules/@grpc/grpc-js/src/client-interceptors.ts:419:48)
+    at <anonymous> (/home/runner/workspace/node_modules/google-gax/node_modules/@grpc/grpc-js/src/resolving-call.ts:169:24)
+    at process.processTicksAndRejections (node:internal/process/task_queues:77:11)
+for call at
+    at ServiceClientImpl.makeServerStreamRequest (/home/runner/workspace/node_modules/google-gax/node_modules/@grpc/grpc-js/src/client.ts:595:42)
+    at ServiceClientImpl.<anonymous> (/home/runner/workspace/node_modules/google-gax/node_modules/@grpc/grpc-js/src/make-client.ts:189:15)
+    at /home/runner/workspace/node_modules/@google-cloud/firestore/build/src/v1/firestore_client.js:237:29
+    at <anonymous> (/home/runner/workspace/node_modules/google-gax/src/streamingCalls/streamingApiCaller.ts:59:19)
+    at <anonymous> (/home/runner/workspace/node_modules/google-gax/src/normalCalls/timeout.ts:54:13)
+    at Object.request (/home/runner/workspace/node_modules/google-gax/src/streamingCalls/streaming.ts:331:28)
+    at makeRequest (/home/runner/workspace/node_modules/retry-request/index.js:159:28)
+    at retryRequest (/home/runner/workspace/node_modules/retry-request/index.js:119:5)
+    at StreamProxy.setStream (/home/runner/workspace/node_modules/google-gax/src/streamingCalls/streaming.ts:322:29)
+    at StreamingApiCaller.call (/home/runner/workspace/node_modules/google-gax/src/streamingCalls/streamingApiCaller.ts:89:12)
+    at <anonymous> (/home/runner/workspace/node_modules/google-gax/src/createApiCall.ts:157:26)
+Caused by: Error
+    at QueryUtil._getResponse (/home/runner/workspace/node_modules/@google-cloud/firestore/build/src/reference/query-util.js:44:23)
+    at Query._getResponse (/home/runner/workspace/node_modules/@google-cloud/firestore/build/src/reference/query.js:784:32)
+    at Query._get (/home/runner/workspace/node_modules/@google-cloud/firestore/build/src/reference/query.js:777:35)
+    at /home/runner/workspace/node_modules/@google-cloud/firestore/build/src/reference/query.js:745:43
+    at /home/runner/workspace/node_modules/@google-cloud/firestore/build/src/telemetry/enabled-trace-util.js:110:30
+    at NoopContextManager.with (/home/runner/workspace/node_modules/@opentelemetry/api/src/context/NoopContextManager.ts:31:15)
+    at ContextAPI.with (/home/runner/workspace/node_modules/@opentelemetry/api/src/api/context.ts:77:42)
+    at NoopTracer.startActiveSpan (/home/runner/workspace/node_modules/@opentelemetry/api/src/trace/NoopTracer.ts:98:27)
+    at ProxyTracer.startActiveSpan (/home/runner/workspace/node_modules/@opentelemetry/api/src/trace/ProxyTracer.ts:51:20)
+    at EnabledTraceUtil.startActiveSpan (/home/runner/workspace/node_modules/@google-cloud/firestore/build/src/telemetry/enabled-trace-util.js:102:28)
+    at Query.get (/home/runner/workspace/node_modules/@google-cloud/firestore/build/src/reference/query.js:744:43)
+    at SimpleFirestoreStorage.getUpcomingPayments (/home/runner/workspace/server/simpleFirestoreStorage.ts:333:10)
+    at <anonymous> (/home/runner/workspace/server/routes.ts:424:38)
+    at Layer.handle [as handle_request] (/home/runner/workspace/node_modules/express/lib/router/layer.js:95:5)
+    at next (/home/runner/workspace/node_modules/express/lib/router/route.js:149:13)
+    at verifyFirebaseToken (/home/runner/workspace/server/firebaseAuth.ts:27:5)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5) {
+  code: 9,
+  details: 'The query requires an index. You can create it here: https://console.firebase.google.com/v1/r/project/sttribe-85b3b/firestore/indexes?create_composite=Ck5wcm9qZWN0cy9zdHRyaWJlLTg1YjNiL2RhdGFiYXNlcy8oZGVmYXVsdCkvY29sbGVjdGlvbkdyb3Vwcy9wYXltZW50cy9pbmRleGVzL18QARoKCgZ1c2VySWQQARoLCgdkdWVEYXRlEAEaDAoIX19uYW1lX18QAQ',
+  metadata: Metadata {
+    internalRepr: Map(1) { 'x-debug-tracking-id' => [Array] },
+    options: {}
+  }
+}
+5:26:40 PM [express] GET /api/payments/upcoming 304 in 82ms :: []
+5:26:40 PM [express] GET /api/referrals/stats 200 in 4ms
+5:26:40 PM [express] GET /api/dashboard/stats 304 in 391ms :: {"monthlySavings":133.79999999999998,"…
+5:26:40 PM [express] GET /api/subscriptions 304 in 503ms :: [{"tribeId":"3LuDciZSbHsHDBANtLL7","ottS…
+5:26:43 PM [express] POST /api/auth/sync 200 in 153ms :: {"success":true}
+5:26:43 PM [express] POST /api/auth/sync 200 in 197ms :: {"success":true}
+Getting tribes for userId: XJxaqd8Rtaavculk2j8NjfCKZn53
+Found member records: 1
+Member data: {
+  tribeId: '3LuDciZSbHsHDBANtLL7',
+  userId: 'XJxaqd8Rtaavculk2j8NjfCKZn53',
+  role: 'admin',
+  joinedAt: Timestamp { _seconds: 1748775402, _nanoseconds: 814000000 }
+}
+Tribe: 3LuDciZSbHsHDBANtLL7 has members: 2
+Returning tribes: 1
+5:26:48 PM [express] GET /api/tribes 304 in 201ms :: [{"id":"3LuDciZSbHsHDBANtLL7","name":"sunthar",…
+5:26:51 PM [express] POST /api/auth/sync 200 in 184ms :: {"success":true}
+5:26:51 PM [express] POST /api/auth/sync 200 in 145ms :: {"success":true}
+5:26:51 PM [express] POST /api/auth/sync 200 in 189ms :: {"success":true}
+Getting tribes for userId: XJxaqd8Rtaavculk2j8NjfCKZn53
+Found member records: 1
+Member data: {
+  tribeId: '3LuDciZSbHsHDBANtLL7',
+  userId: 'XJxaqd8Rtaavculk2j8NjfCKZn53',
+  role: 'admin',
+  joinedAt: Timestamp { _seconds: 1748775402, _nanoseconds: 814000000 }
+}
+Tribe: 3LuDciZSbHsHDBANtLL7 has members: 2
+Returning tribes: 1
+5:26:51 PM [express] GET /api/tribes 304 in 194ms :: [{"id":"3LuDciZSbHsHDBANtLL7","name":"sunthar",…
+Getting tribes for userId: XJxaqd8Rtaavculk2j8NjfCKZn53
+Found member records: 1
+Member data: {
+  tribeId: '3LuDciZSbHsHDBANtLL7',
+  userId: 'XJxaqd8Rtaavculk2j8NjfCKZn53',
+  role: 'admin',
+  joinedAt: Timestamp { _seconds: 1748775402, _nanoseconds: 814000000 }
+}
+Tribe: 3LuDciZSbHsHDBANtLL7 has members: 2
+Returning tribes: 1
+5:26:54 PM [express] GET /api/tribes 304 in 209ms :: [{"id":"3LuDciZSbHsHDBANtLL7","name":"sunthar",…
+Getting tribes for userId: XJxaqd8Rtaavculk2j8NjfCKZn53
+Found member records: 1
+Member data: {
+  tribeId: '3LuDciZSbHsHDBANtLL7',
+  userId: 'XJxaqd8Rtaavculk2j8NjfCKZn53',
+  role: 'admin',
+  joinedAt: Timestamp { _seconds: 1748775402, _nanoseconds: 814000000 }
+}
+Tribe: 3LuDciZSbHsHDBANtLL7 has members: 2
+Returning tribes: 1
+5:26:57 PM [express] GET /api/tribes 304 in 212ms :: [{"id":"3LuDciZSbHsHDBANtLL7","name":"sunthar",…
+Getting tribes for userId: XJxaqd8Rtaavculk2j8NjfCKZn53
+Found member records: 1
+Member data: {
+  tribeId: '3LuDciZSbHsHDBANtLL7',
+  userId: 'XJxaqd8Rtaavculk2j8NjfCKZn53',
+  role: 'admin',
+  joinedAt: Timestamp { _seconds: 1748775402, _nanoseconds: 814000000 }
+}
+Tribe: 3LuDciZSbHsHDBANtLL7 has members: 2
+Returning tribes: 1
+5:27:00 PM [express] GET /api/tribes 304 in 193ms :: [{"id":"3LuDciZSbHsHDBANtLL7","name":"sunthar",…
+Getting tribes for userId: XJxaqd8Rtaavculk2j8NjfCKZn53
+Found member records: 1
+Member data: {
+  tribeId: '3LuDciZSbHsHDBANtLL7',
+  userId: 'XJxaqd8Rtaavculk2j8NjfCKZn53',
+  role: 'admin',
+  joinedAt: Timestamp { _seconds: 1748775402, _nanoseconds: 814000000 }
+}
+Tribe: 3LuDciZSbHsHDBANtLL7 has members: 2
+Returning tribes: 1
+5:27:03 PM [express] GET /api/tribes 304 in 275ms :: [{"id":"3LuDciZSbHsHDBANtLL7","name":"sunthar",…
+Getting tribes for userId: XJxaqd8Rtaavculk2j8NjfCKZn53

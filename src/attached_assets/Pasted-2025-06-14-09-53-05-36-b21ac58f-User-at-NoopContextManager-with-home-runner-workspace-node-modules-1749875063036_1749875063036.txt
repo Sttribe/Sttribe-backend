@@ -1,0 +1,72 @@
+2025-06-14 09:53:05.36
+b21ac58f
+User
+at NoopContextManager.with (/home/runner/workspace/node_modules/@opentelemetry/api/build/src/context/NoopContextManager.js:25:19)
+2025-06-14 09:53:05.36
+b21ac58f
+User
+at ContextAPI.with (/home/runner/workspace/node_modules/@opentelemetry/api/build/src/api/context.js:60:46)
+2025-06-14 09:53:05.36
+b21ac58f
+User
+at NoopTracer.startActiveSpan (/home/runner/workspace/node_modules/@opentelemetry/api/build/src/trace/NoopTracer.js:65:31)
+2025-06-14 09:53:05.36
+b21ac58f
+User
+at ProxyTracer.startActiveSpan (/home/runner/workspace/node_modules/@opentelemetry/api/build/src/trace/ProxyTracer.js:36:24)
+2025-06-14 09:53:05.36
+b21ac58f
+User
+at EnabledTraceUtil.startActiveSpan (/home/runner/workspace/node_modules/@google-cloud/firestore/build/src/telemetry/enabled-trace-util.js:102:28)
+2025-06-14 09:53:05.36
+b21ac58f
+User
+at WriteBatch.commit (/home/runner/workspace/node_modules/@google-cloud/firestore/build/src/write-batch.js:436:43)
+2025-06-14 09:53:05.36
+b21ac58f
+User
+at /home/runner/workspace/node_modules/@google-cloud/firestore/build/src/reference/document-reference.js:350:31
+2025-06-14 09:53:05.36
+b21ac58f
+User
+at /home/runner/workspace/node_modules/@google-cloud/firestore/build/src/telemetry/enabled-trace-util.js:110:30 {
+2025-06-14 09:53:05.36
+b21ac58f
+User
+code: 7,
+2025-06-14 09:53:05.36
+b21ac58f
+User
+details: 'Missing or insufficient permissions.',
+2025-06-14 09:53:05.36
+b21ac58f
+User
+metadata: Metadata {
+2025-06-14 09:53:05.36
+b21ac58f
+User
+options: {}
+2025-06-14 09:53:05.36
+b21ac58f
+User
+},
+2025-06-14 09:53:05.38
+b21ac58f
+User
+at Object.onReceiveStatus (/home/runner/workspace/node_modules/google-gax/node_modules/@grpc/grpc-js/build/src/client.js:193:76)
+2025-06-14 09:53:05.38
+b21ac58f
+User
+at Object.onReceiveStatus (/home/runner/workspace/node_modules/google-gax/node_modules/@grpc/grpc-js/build/src/client-interceptors.js:324:181)
+2025-06-14 09:53:05.38
+b21ac58f
+User
+at /home/runner/workspace/node_modules/google-gax/node_modules/@grpc/grpc-js/build/src/resolving-call.js:135:78
+2025-06-14 09:53:05.38
+b21ac58f
+User
+at /home/runner/workspace/node_modules/google-gax/build/src/normalCalls/timeout.js:44:16
+2025-06-14 09:53:05.38
+b21ac58f
+User
+at process.processTicksAndRejections (node:internal/process/task_queues:95:5)

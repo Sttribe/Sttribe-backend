@@ -1,0 +1,247 @@
+[
+    {
+        "id": "7RIXkO8v2ZLE3qiSRd7v",
+        "subscriptionId": "mzCT7fiT71nuXkEcFzXI",
+        "userId": "762orpXbDLTBngjc4yAKoEJSOW83",
+        "amount": "59.5",
+        "status": "pending",
+        "dueDate": {
+            "_seconds": 1749840860,
+            "_nanoseconds": 955000000
+        },
+        "createdAt": {
+            "_seconds": 1749236060,
+            "_nanoseconds": 982000000
+        },
+        "subscription": {
+            "id": "mzCT7fiT71nuXkEcFzXI",
+            "tribeId": "Ec8xHkRluCAm7V1Eq3zA",
+            "ottServiceId": "DPhIQRP1MSeYdouGWHoX",
+            "email": "support@sttribe.com",
+            "password": "ewqfawea",
+            "addedBy": "762orpXbDLTBngjc4yAKoEJSOW83",
+            "renewalDate": {
+                "_seconds": 1751562411,
+                "_nanoseconds": 90000000
+            },
+            "createdAt": {
+                "_seconds": 1748970411,
+                "_nanoseconds": 138000000
+            },
+            "ottService": {
+                "id": "DPhIQRP1MSeYdouGWHoX",
+                "name": "Spotify India",
+                "monthlyPrice": "119.00",
+                "iconClass": "fab fa-spotify",
+                "color": "#1DB954",
+                "createdAt": {
+                    "_seconds": 1748762698,
+                    "_nanoseconds": 269000000
+                },
+                "updatedAt": {
+                    "_seconds": 1748762698,
+                    "_nanoseconds": 269000000
+                }
+            }
+        }
+    },
+    {
+        "id": "DdILRkxhLIjP7HYlCXWm",
+        "subscriptionId": "MX1xzb7UN8xJaTkhvBTm",
+        "userId": "762orpXbDLTBngjc4yAKoEJSOW83",
+        "amount": "0",
+        "status": "pending",
+        "dueDate": {
+            "_seconds": 1749752081,
+            "_nanoseconds": 147000000
+        },
+        "createdAt": {
+            "_seconds": 1749147281,
+            "_nanoseconds": 177000000
+        }
+    },
+    {
+        "id": "L71awkMRaQzAe7Mb378W",
+        "subscriptionId": "bYqeJ9eUlM0OvQnX2qbP",
+        "userId": "762orpXbDLTBngjc4yAKoEJSOW83",
+        "amount": "74.5",
+        "status": "pending",
+        "dueDate": {
+            "_seconds": 1749840859,
+            "_nanoseconds": 769000000
+        },
+        "createdAt": {
+            "_seconds": 1749236059,
+            "_nanoseconds": 809000000
+        },
+        "subscription": {
+            "id": "bYqeJ9eUlM0OvQnX2qbP",
+            "tribeId": "Ec8xHkRluCAm7V1Eq3zA",
+            "ottServiceId": "CH9IbPkMn37kWN8AJrrJ",
+            "email": "manjinivelank@gmail.com",
+            "password": "4864846",
+            "addedBy": "762orpXbDLTBngjc4yAKoEJSOW83",
+            "renewalDate": {
+                "_seconds": 1751482256,
+                "_nanoseconds": 265000000
+            },
+            "createdAt": {
+                "_seconds": 1748890256,
+                "_nanoseconds": 303000000
+            },
+            "ottService": {
+                "id": "CH9IbPkMn37kWN8AJrrJ",
+                "name": "Aha (Telugu)",
+                "monthlyPrice": "149.00",
+                "iconClass": "fas fa-heart",
+                "color": "#FF6B35",
+                "createdAt": {
+                    "_seconds": 1748762697,
+                    "_nanoseconds": 854000000
+                },
+                "updatedAt": {
+                    "_seconds": 1748762697,
+                    "_nanoseconds": 854000000
+                }
+            }
+        }
+    },
+    {
+        "id": "RZi2fNvUF1t3klwdFNF2",
+        "subscriptionId": "wYTEnbyJnJOe2TfgoDXV",
+        "userId": "762orpXbDLTBngjc4yAKoEJSOW83",
+        "amount": "99",
+        "status": "pending",
+        "dueDate": {
+            "_seconds": 1749840861,
+            "_nanoseconds": 212000000
+        },
+        "createdAt": {
+            "_seconds": 1749236061,
+            "_nanoseconds": 238000000
+        },
+        "subscription": {
+            "id": "wYTEnbyJnJOe2TfgoDXV",
+            "tribeId": "3QL4A77N4rHkl1oQvqku",
+            "ottServiceId": "HCRtkD731ZJSbgOpxT9c",
+            "email": "test@gmail.com",
+            "password": "dsfa",
+            "addedBy": "762orpXbDLTBngjc4yAKoEJSOW83",
+            "renewalDate": {
+                "_seconds": 1751562310,
+                "_nanoseconds": 166000000
+            },
+            "createdAt": {
+                "_seconds": 1748970310,
+                "_nanoseconds": 193000000
+            },
+            "ottService": {
+                "id": "HCRtkD731ZJSbgOpxT9c",
+                "name": "Zee5",
+                "monthlyPrice": "99.00",
+                "iconClass": "fas fa-play-circle",
+                "color": "#6A1B9A",
+                "createdAt": {
+                    "_seconds": 1748762697,
+                    "_nanoseconds": 494000000
+                },
+                "updatedAt": {
+                    "_seconds": 1748762697,
+                    "_nanoseconds": 494000000
+                }
+            }
+        }
+    },
+    {
+        "id": "RxggxD0kuats4PZsyddR",
+        "subscriptionId": "0fI3r9IfMMfqdKAwkDsn",
+        "userId": "762orpXbDLTBngjc4yAKoEJSOW83",
+        "amount": "37.5",
+        "status": "pending",
+        "dueDate": {
+            "_seconds": 1749840860,
+            "_nanoseconds": 122000000
+        },
+        "createdAt": {
+            "_seconds": 1749236060,
+            "_nanoseconds": 146000000
+        },
+        "subscription": {
+            "id": "0fI3r9IfMMfqdKAwkDsn",
+            "tribeId": "Ec8xHkRluCAm7V1Eq3zA",
+            "ottServiceId": "9QaAPTHomqx9BS3YnPzW",
+            "email": "manjinivelank@gmail.com",
+            "password": "984984897",
+            "addedBy": "XJxaqd8Rtaavculk2j8NjfCKZn53",
+            "renewalDate": {
+                "_seconds": 1751560164,
+                "_nanoseconds": 490000000
+            },
+            "createdAt": {
+                "_seconds": 1748968164,
+                "_nanoseconds": 537000000
+            },
+            "ottService": {
+                "id": "9QaAPTHomqx9BS3YnPzW",
+                "name": "Sun NXT (Tamil)",
+                "monthlyPrice": "75.00",
+                "iconClass": "fas fa-sun",
+                "color": "#FF9800",
+                "createdAt": {
+                    "_seconds": 1748762697,
+                    "_nanoseconds": 950000000
+                },
+                "updatedAt": {
+                    "_seconds": 1748762697,
+                    "_nanoseconds": 950000000
+                }
+            }
+        }
+    },
+    {
+        "id": "hCfa6Ajn6JivwUygsDKb",
+        "subscriptionId": "YAc0TRkMqn4j6Gg3U8Y8",
+        "userId": "762orpXbDLTBngjc4yAKoEJSOW83",
+        "amount": "49.5",
+        "status": "pending",
+        "dueDate": {
+            "_seconds": 1749840860,
+            "_nanoseconds": 414000000
+        },
+        "createdAt": {
+            "_seconds": 1749236060,
+            "_nanoseconds": 438000000
+        },
+        "subscription": {
+            "id": "YAc0TRkMqn4j6Gg3U8Y8",
+            "tribeId": "Ec8xHkRluCAm7V1Eq3zA",
+            "ottServiceId": "HCRtkD731ZJSbgOpxT9c",
+            "email": "manjinivelank@gmail.com",
+            "password": "15189718",
+            "addedBy": "XJxaqd8Rtaavculk2j8NjfCKZn53",
+            "renewalDate": {
+                "_seconds": 1751560882,
+                "_nanoseconds": 944000000
+            },
+            "createdAt": {
+                "_seconds": 1748968882,
+                "_nanoseconds": 992000000
+            },
+            "ottService": {
+                "id": "HCRtkD731ZJSbgOpxT9c",
+                "name": "Zee5",
+                "monthlyPrice": "99.00",
+                "iconClass": "fas fa-play-circle",
+                "color": "#6A1B9A",
+                "createdAt": {
+                    "_seconds": 1748762697,
+                    "_nanoseconds": 494000000
+                },
+                "updatedAt": {
+                    "_seconds": 1748762697,
+                    "_nanoseconds": 494000000
+                }
+            }
+        }
+    }
+]

@@ -1,0 +1,19 @@
+curl 'https://sttribe.com/api/tribes' \
+  -H 'accept: */*' \
+  -H 'accept-language: en-US,en;q=0.7' \
+  -H 'authorization: Bearer eyJhbGciOiJSUzI1NiIsImtpZCI6ImE0YTEwZGVjZTk4MzY2ZDZmNjNlMTY3Mjg2YWU5YjYxMWQyYmFhMjciLCJ0eXAiOiJKV1QifQ.eyJuYW1lIjoic3VudGhhciIsInBpY3R1cmUiOiJodHRwczovL2xoMy5nb29nbGV1c2VyY29udGVudC5jb20vYS9BQ2c4b2NKZ1FPX3luYVBlNVppV0otOUZNaXBneDZPVE5XSEMzMTR5QWNwYzZXZ3hmUVdRR1o4PXM5Ni1jIiwiaXNzIjoiaHR0cHM6Ly9zZWN1cmV0b2tlbi5nb29nbGUuY29tL3N0dHJpYmUtODViM2IiLCJhdWQiOiJzdHRyaWJlLTg1YjNiIiwiYXV0aF90aW1lIjoxNzQ5Njc0OTkxLCJ1c2VyX2lkIjoiWEp4YXFkOFJ0YWF2Y3VsazJqOE5qZkNLWm41MyIsInN1YiI6IlhKeGFxZDhSdGFhdmN1bGsyajhOamZDS1puNTMiLCJpYXQiOjE3NDk4NzQwMjcsImV4cCI6MTc0OTg3NzYyNywiZW1haWwiOiJtYW5qaW5pdmVsYW5rQGdtYWlsLmNvbSIsImVtYWlsX3ZlcmlmaWVkIjp0cnVlLCJmaXJlYmFzZSI6eyJpZGVudGl0aWVzIjp7Imdvb2dsZS5jb20iOlsiMTE0ODk3MDQ3NDU5MzgxODk2MzQ5Il0sImVtYWlsIjpbIm1hbmppbml2ZWxhbmtAZ21haWwuY29tIl19LCJzaWduX2luX3Byb3ZpZGVyIjoiZ29vZ2xlLmNvbSJ9fQ.TyvQdhKlA2-87bGkajHIWdBSUmw1aB5xL3iNokTgh1caJhyg7bIsy03EdV0i7_7aUP8RWKhZb_YkUje39Gibmg-2xOv8AsWXDrDHTwC5763BAo4DyGZlaWsAXBgK0fsmS0SvwJPULlsu0V3kBwOdAJZxhp4uBeaK0RV01fDIvrrWQ2kFyW8OSuVSKxs3kBTLivgQrYp_eW9EQBkhejcIlwNpmgxXpKYlnPv7smT6QIRgMQM1SMpYr9Nmssrp3vOk5lvc13cz5xl4FwSoofL6D0z2_Mff6IfTaA5suH4Udt-9c-vRAygDLFfCxBeix7B4OS2TP0WfTlIpNb_F0iT1IQ' \
+  -H 'content-type: application/json' \
+  -H 'cookie: dps_site_id=ap-south-1' \
+  -H 'origin: https://sttribe.com' \
+  -H 'priority: u=1, i' \
+  -H 'referer: https://sttribe.com/' \
+  -H 'sec-ch-ua: "Brave";v="131", "Chromium";v="131", "Not_A Brand";v="24"' \
+  -H 'sec-ch-ua-mobile: ?0' \
+  -H 'sec-ch-ua-platform: "macOS"' \
+  -H 'sec-fetch-dest: empty' \
+  -H 'sec-fetch-mode: cors' \
+  -H 'sec-fetch-site: same-origin' \
+  -H 'sec-gpc: 1' \
+  -H 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36' \
+  -H 'x-user-info: %7B%22uid%22%3A%22XJxaqd8Rtaavculk2j8NjfCKZn53%22%2C%22email%22%3A%22manjinivelank%40gmail.com%22%2C%22name%22%3A%22sunthar%22%2C%22picture%22%3A%22https%3A%2F%2Flh3.googleusercontent.com%2Fa%2FACg8ocJgQO_ynaPe5ZiWJ-9FMipgx6OTNWHC314yAcpc6WgxfQWQGZ8%3Ds96-c%22%7D' \
+  --data-raw '{"name":"First_tribe_2","description":"","adminUpiId":"user@gpay","inviteEmails":""}'

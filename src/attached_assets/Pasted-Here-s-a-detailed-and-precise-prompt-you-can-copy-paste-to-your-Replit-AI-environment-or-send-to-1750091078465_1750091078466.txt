@@ -1,0 +1,105 @@
+Here’s a **detailed and precise prompt** you can copy-paste to your Replit AI environment or send to your dev on Replit. It clearly outlines everything you want fixed **step-by-step**, so the tech understands the requirements exactly:
+
+---
+
+### 🛠️ Prompt for Replit AI or Dev:
+
+We need to fix and complete several functionalities on **Sttribe**. Please follow these instructions strictly and confirm after each step.
+
+---
+
+### ✅ 1. **Tribe & Subscription Sync**
+
+* Ensure **subscriptions paid via tribe** show up on the **My Subscriptions** page of the user.
+* Ensure **subscriptions paid via My Subscriptions** reflect correctly under the selected **Tribe group**.
+* Link the `subscriptionId` to both:
+
+  * the `user` record (in `users` or `subscriptions` collection),
+  * and the `tribeId` in the tribe object.
+
+---
+
+### ✅ 2. **Member Subscription Payment Amount & Credentials**
+
+* On the **Tribe page**, members should see:
+
+  * Their own payable amount (shared + 9% platform fee).
+  * Razorpay payment button if payment is pending.
+  * Credentials (username/password) if payment is complete.
+* Fix: “View Credentials” throws error — this should pull credentials from the subscription document (where admin enters while purchasing).
+
+---
+
+### ✅ 3. **Tribe Member Permissions**
+
+* Only **Admin** can remove a member.
+* Members should **not** see “Leave Group” — instead, show:
+
+  > “To leave this tribe, contact Sttribe Support.”
+
+---
+
+### ✅ 4. **Add Member via Mobile Number**
+
+* Add the ability to invite members via **mobile number**.
+* Use Firebase OTP module for verification.
+* Trigger both **SMS** and **email** when a user is invited.
+
+---
+
+### ✅ 5. **Database Cleanup**
+
+* Delete all **test/dummy tribes and subscriptions** that were created with ₹0 or dummy data.
+* Only **retain paid/active** tribes and subscriptions.
+* If any earlier paid subscription exists but is not shown to a user, **relink** the correct user/subscription/tribe references in MongoDB.
+
+---
+
+### ✅ 6. **Dashboard Sync**
+
+* Ensure dashboard reflects:
+
+  * **Active tribes & subscriptions** (with name and count),
+  * **Total Savings** (difference between retail plan price and split amount),
+  * **Payment Summary** (how much user paid, how much is due),
+  * **Notifications** if any payment is pending from user or tribe members.
+
+---
+
+### ✅ 7. **Social Sharing Functionalities**
+
+* The "Share Your Success" block should:
+
+  * Actually allow sharing on **Twitter, WhatsApp, Instagram, Facebook (X)**.
+  * Use proper API/deep link formats:
+
+    * WhatsApp: `https://wa.me/?text=<ENCODED_MESSAGE>`
+    * Twitter: `https://twitter.com/intent/tweet?text=<ENCODED_MESSAGE>`
+    * Facebook: `https://www.facebook.com/sharer/sharer.php?u=<URL>`
+    * Instagram: Open Instagram app via `intent://` (if possible) or guide user.
+
+---
+
+### ✅ 8. **General QA & Dummy Features**
+
+* Go through the whole app and **fix dummy buttons/features** (like Pay ₹0 or unlinked actions).
+* Check every section (dashboard, tribes, subscription, payments) for **functionality linking**.
+
+---
+
+### 🔁 Confirmation Needed:
+
+After each of the above steps, log in as both admin and a regular member to confirm:
+
+* Subscription shows on both sides
+* Payment flow completes
+* Dashboard updates in real-time
+* Tribe and subscription sync is 100% accurate
+
+---
+
+Let me know when each part is completed so I can validate or add follow-up instructions.
+
+---
+
+Let me know if you’d like a separate version of this prompt written **for your developer directly on GitHub issues or Slack**, or if you need a **database schema mapping** reference to help with debugging faster.

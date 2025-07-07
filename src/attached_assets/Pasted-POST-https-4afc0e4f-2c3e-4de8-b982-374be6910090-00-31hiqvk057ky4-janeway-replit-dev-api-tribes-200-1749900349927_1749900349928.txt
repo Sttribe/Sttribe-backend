@@ -1,0 +1,23 @@
+POST https://4afc0e4f-2c3e-4de8-b982-374be6910090-00-31hiqvk057ky4.janeway.replit.dev/api/tribes 200
+
+Request Data
+
+{"name":"First_tribe_3","description":"","adminUpiId":"user@gpay","inviteEmails":""}
+
+Request Headers
+
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJSUzI1NiIsImtpZCI6ImE0YTEwZGVjZTk4MzY2ZDZmNjNlMTY3Mjg2YWU5YjYxMWQyYmFhMjciLCJ0eXAiOiJKV1QifQ.eyJuYW1lIjoic3R0cmliZSBzdXBwb3J0IiwicGljdHVyZSI6Imh0dHBzOi8vbGgzLmdvb2dsZXVzZXJjb250ZW50LmNvbS9hL0FDZzhvY0xuMWx2T2w1SVM1RHF5TU16UVd0eDZWLVpmdkpWQTVBUFdodWhxQ3I3WkJISEc9czk2LWMiLCJmaXJlQ01TUm9sZXMiOlsiYWRtaW4iXSwiZmlyZUNNU1VzZXIiOnRydWUsImlzcyI6Imh0dHBzOi8vc2VjdXJldG9rZW4uZ29vZ2xlLmNvbS9zdHRyaWJlLTg1YjNiIiwiYXVkIjoic3R0cmliZS04NWIzYiIsImF1dGhfdGltZSI6MTc0OTg0MTE5MSwidXNlcl9pZCI6Ijc2Mm9ycFhiRExUQm5namM0eUFLb0VKU09XODMiLCJzdWIiOiI3NjJvcnBYYkRMVEJuZ2pjNHlBS29FSlNPVzgzIiwiaWF0IjoxNzQ5OTAwMjU3LCJleHAiOjE3NDk5MDM4NTcsImVtYWlsIjoic3VwcG9ydEBzdHRyaWJlLmNvbSIsImVtYWlsX3ZlcmlmaWVkIjp0cnVlLCJmaXJlYmFzZSI6eyJpZGVudGl0aWVzIjp7Imdvb2dsZS5jb20iOlsiMTE1MTc5MzYzMzk2Mjk0ODA4NDc1Il0sImVtYWlsIjpbInN1cHBvcnRAc3R0cmliZS5jb20iXX0sInNpZ25faW5fcHJvdmlkZXIiOiJnb29nbGUuY29tIn19.fi9u7NeTjtoB8dEzaW-kirXdcx3DB0fUKw2yZYngw6p4___IGDYrPf5LEH7q8n6iSujUUyU6e_v8jygKW-7MGGlIakDxQhHplKnOF869Y-XUPxEPgp38AQoUVP8po0_sCZd5DcHjglYEKO0D8Usu_-tg0t6ypsvGQmwXizO_5Y7IZ5Z4gnMP-sSOSLVIc4fCLLso02JqMsxBd9Z3_yO-Q_GtL5yQ0RRClbqrqXfL2Cc_-IZyyWTFtiBAl0gmZ_FScqHkweDcz49XG70K_0cpzgvVDUVER9AfaJIOro760C7aMsJbKpkyv2EOrH-CBd1Qz5-JOeZJJ4rbWTERTn_Y5g
+x-user-info: %7B%22uid%22%3A%22762orpXbDLTBngjc4yAKoEJSOW83%22%2C%22email%22%3A%22support%40sttribe.com%22%2C%22name%22%3A%22sttribe%20support%22%2C%22picture%22%3A%22https%3A%2F%2Flh3.googleusercontent.com%2Fa%2FACg8ocLn1lvOl5IS5DqyMMzQWtx6V-ZfvJVA5APWhuhqCr7ZBHHG%3Ds96-c%22%7D
+
+Response Headers
+
+content-length: 319
+content-type: application/json; charset=utf-8
+date: Sat, 14 Jun 2025 11:25:38 GMT
+etag: W/"13f-oSWU0T7fly5i3DiZXdGQLlv1Qjw"
+replit-cluster: janeway
+x-powered-by: Express
+x-robots-tag: none, noindex, noarchive, nofollow, nositelinkssearchbox, noimageindex, none, noindex, noarchive, nofollow, nositelinkssearchbox, noimageindex
+
+{"tribe":{"id":"oj2prilv1USVXAi2IZ17","name":"First_tribe_3","description":"","createdBy":"762orpXbDLTBngjc4yAKoEJSOW83","createdAt":{"_seconds":1749900338,"_nanoseconds":494000000},"updatedAt":{"_seconds":1749900338,"_nanoseconds":494000000},"members":[]},"sentInvitations":[],"message":"Tribe created successfully! "}

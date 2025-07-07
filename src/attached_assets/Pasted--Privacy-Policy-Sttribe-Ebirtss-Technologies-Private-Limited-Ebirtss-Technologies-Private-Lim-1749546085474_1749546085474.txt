@@ -1,0 +1,76 @@
+**Privacy Policy – Sttribe[Ebirtss Technologies Private Limited]**
+
+Ebirtss Technologies Private Limited (“Sttribe”, “we”, “our”, or “us”) is committed to protecting the privacy and personal data of our users. This Privacy Policy outlines how we collect, use, disclose, and protect your information when you use our platform, including our website ([www.sttribe.com](http://www.sttribe.com)), mobile app, and related services (“Platform”).
+
+1. Information We Collect
+
+We collect the following types of information:
+
+* **Personal Information**: Name, email address, mobile number, and payment details provided during sign-up, tribe creation, and subscription payment.
+* **Technical Data**: IP address, browser type, device information, operating system, access time, and page views.
+* **Usage Data**: Preferences, OTT platforms selected, beneficiary contacts (optional), tribe activity, and payment interactions.
+* **Cookies and Tracking**: Cookies help us analyze traffic, personalize content, and remember user preferences.
+
+2. How We Use Your Information
+
+We use your data for the following purposes:
+
+* To process transactions and manage tribe/subscription services.
+* To send confirmation messages, reminders, and support notifications.
+* To improve website functionality, user experience, and our service offerings.
+* To comply with legal and regulatory obligations.
+* For marketing and promotional purposes (with your consent).
+
+3. Data Sharing and Disclosure
+
+We **do not sell** your personal data.
+However, we may share limited information:
+
+* With payment processors (e.g., Razorpay) to complete transactions.
+* With OTT partners (e.g., for coupon code generation or backend activations).
+* With third-party service providers like WhatsApp or email tools for communication.
+* When required by law, regulation, or court order.
+
+ 4. Data Storage and Security
+
+* All personal data is stored securely on cloud infrastructure (e.g., Firebase, AWS).
+* We implement encryption, firewalls, and access control to safeguard your information.
+* Tribe access and payment records are logged and protected via hashed credentials.
+
+5. Cookies Policy
+
+We use cookies to:
+
+* Store login sessions and authentication tokens.
+* Analyze website traffic via tools like Google Analytics.
+* Customize and remember user preferences.
+  You can control cookie permissions through your browser settings.
+
+6. User Rights
+
+You have the right to:
+
+* Access or correct your data through your account settings.
+* Request deletion of your account and related data.
+* Opt-out of non-essential communications.
+* Withdraw consent (where applicable).
+
+7. Third-Party Links
+
+Our platform may contain links to third-party websites or OTT services. We are not responsible for their content or data policies. Please review their respective privacy policies.
+
+8. Children’s Privacy
+
+Our platform is not intended for individuals under the age of 13. We do not knowingly collect personal information from children.
+
+9. Updates to This Policy
+
+We may update this Privacy Policy from time to time. The updated version will be posted on our website with the effective date.
+
+10. Contact Us
+
+If you have any questions or concerns about this Privacy Policy, contact us:
+📧 Email: [support@sttribe.com](mailto:support@sttribe.com)
+📍 Registered Address: Shravanthi Paramount, Hulimavu, Bangalore
+
+By using the Sttribe platform, you consent to the collection and use of information in accordance with this Privacy Policy.
