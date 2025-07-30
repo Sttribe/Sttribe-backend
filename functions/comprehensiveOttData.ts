@@ -379,7 +379,7 @@ export const comprehensiveIndianOttData = [
         isPopular: true
       },
       {
-        name: "Pro",
+        name: "Pro_Yearly",
         duration: "yearly",
         price: 199,
         originalPrice: 588,

@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { User } from "firebase/auth";
 import { onAuthStateChange, signInWithGoogle, logOut, handleRedirectResult, signInWithPhone, verifyOTP, initializeRecaptcha } from "../lib/firebase";
 import { apiRequest } from "../lib/queryClient";
+import { clearAllTribeStores } from "../store/tribeStore";
 
 export function useAuth() {
   const [user, setUser] = useState<User | null>(null);
@@ -21,6 +22,7 @@ export function useAuth() {
       } as User;
       
       setUser(mockUser);
+      localStorage.setItem("firebaseUser", JSON.stringify(mockUser));
       setIsLoading(false);
       return;
     }
@@ -40,7 +42,7 @@ export function useAuth() {
 
       // Set up auth state listener
       const unsubscribe = onAuthStateChange(async (firebaseUser) => {
-        console.log("Auth state changed:", firebaseUser ? firebaseUser.email : "null");
+        // console.log("Auth state changed:", firebaseUser ? firebaseUser.email : "null");
         setUser(firebaseUser);
         
         // If user is logged in, sync with backend
@@ -52,7 +54,7 @@ export function useAuth() {
               displayName: firebaseUser.displayName,
               photoURL: firebaseUser.photoURL,
             });
-            console.log("User synced with backend successfully");
+            // console.log("User synced with backend successfully");
           } catch (error) {
             console.error("Error syncing user with backend:", error);
           }
@@ -73,12 +75,12 @@ export function useAuth() {
 
   const login = async () => {
     try {
-      console.log("Initiating Google sign-in...");
+      // console.log("Initiating Google sign-in...");
       const user = await signInWithGoogle();
-      console.log("Login successful for user:", user?.email);
+      // console.log("Login successful for user:", user?.email);
       return user;
     } catch (error: any) {
-      console.error("Login failed:", error);
+      // console.error("Login failed:", error);
       // Re-throw with user-friendly message
       if (error.message && typeof error.message === 'string') {
         throw new Error(error.message);
@@ -118,8 +120,9 @@ export function useAuth() {
   const logout = async () => {
     try {
       localStorage.removeItem('demo_user');
-      localStorage.removeItem("tribe-store")
+      clearAllTribeStores();
       localStorage.removeItem("hasSeenLogoIntro")
+      localStorage.removeItem("firebaseUser");
       await logOut();
       // Redirect to homepage after logout
       window.location.href = "/";
@@ -127,6 +130,7 @@ export function useAuth() {
       console.error("Logout failed:", error);
       // Even if Firebase logout fails, clear local state and redirect
       localStorage.removeItem('demo_user');
+      clearAllTribeStores();
       window.location.href = "/";
     }
   };

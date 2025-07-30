@@ -25,7 +25,7 @@ export function Navigation() {
     { path: "/tribes", label: "My Tribes", icon: "fas fa-users" },
     { path: "/subscriptions", label: "Subscriptions", icon: "fas fa-tv" },
     { path: "/recharge", label: "Recharge & Bills", icon: "fas fa-bolt" },
-    { path: "/auto-pay", label: "Auto-Pay", icon: "fas fa-credit-card" },
+    // { path: "/auto-pay", label: "Auto-Pay", icon: "fas fa-credit-card" },
 
   ];
 

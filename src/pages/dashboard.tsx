@@ -13,6 +13,10 @@ import { SocialSharing } from '../components/social-sharing';
 import { Link } from "wouter";
 import { ChevronDown, ChevronUp } from 'lucide-react';
 import { useTribeStore } from "../store/tribeStore";
+import { listenToDocuments, listenToTribeSubscriptions, listenToUserTribes } from '../lib/listener';
+
+// Block console in production
+
 
 export default function Dashboard() {
   const { toast } = useToast();
@@ -29,7 +33,7 @@ export default function Dashboard() {
   });
 
   // Use tribe store
-  const { tribes, setTribes } = useTribeStore();
+  const { tribes, setTribes,fetchTribes } = useTribeStore();
   const { data: tribesData } = useQuery({
     queryKey: ['/api/tribes'],
     enabled: !tribes,
@@ -119,6 +123,48 @@ export default function Dashboard() {
       return total + fullAmount;
     }, 0) : 0,
   };
+
+
+  useEffect(() => {
+    if (!tribes || tribes.length === 0) return;
+  
+    const unsubscribes: (() => void)[] = [];
+  
+    // 1. Listen to tribe documents
+    const unsubscribeDocs = listenToDocuments(tribes, (tribeId, data) => {
+      fetchTribes();
+    });
+    unsubscribes.push(unsubscribeDocs);
+  
+    // 2. Listen to tribe subscriptions
+    const unsubscribeSubs = listenToTribeSubscriptions(tribes, (type, id, data) => {
+      fetchTribes();
+    });
+    unsubscribes.push(unsubscribeSubs);
+  
+    // 3. Listen to user being added to tribes
+    const userId = tribes[0]?.userId;
+    if (userId) {
+      const unsubscribeUserTribes = listenToUserTribes(userId, (tribe) => {
+        console.log("User added to tribe:", tribe);
+        fetchTribes();
+      });
+      unsubscribes.push(unsubscribeUserTribes);
+    }
+  
+    return () => {
+      unsubscribes.forEach((unsub) => unsub?.());
+    };
+  }, []);
+  
+  
+    useEffect(()=>{
+  
+    },[tribes])
+
+    useEffect(()=>{
+      fetchTribes()
+    },[])
 
   // Calculate savings (what you would pay individually minus what you actually pay with sharing)
   // Ensure savings are never negative - if shared cost is higher, show 0 savings

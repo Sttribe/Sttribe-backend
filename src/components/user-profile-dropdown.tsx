@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useAuth } from "../hooks/useAuth";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Button } from "./ui/button";
@@ -12,11 +12,11 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger, DropdownMenuIte
 import { User, Settings, CreditCard, Phone, Mail, MapPin, Shield, LogOut, Edit, Save, X } from "lucide-react";
 import { useToast } from "../hooks/use-toast";
 import { apiRequest } from "../lib/queryClient";
+import { useProfileStore } from "../store/profileStore";
 
 export function UserProfileDropdown() {
   const { user, logout } = useAuth();
   const { toast } = useToast();
-  const queryClient = useQueryClient();
   const [showProfileDialog, setShowProfileDialog] = useState(false);
   const [showPaymentMethodsDialog, setShowPaymentMethodsDialog] = useState(false);
   const [showSettingsDialog, setShowSettingsDialog] = useState(false);
@@ -30,29 +30,14 @@ export function UserProfileDropdown() {
     pincode: ""
   });
 
-  const { data: userProfile } = useQuery({
-    queryKey: ['/api/auth/profile'],
-    enabled: !!user
-  });
+  const userProfile = useProfileStore((s) => s.profile);
+  const fetchProfile = useProfileStore((s) => s.fetchProfile);
+  const updateProfile = useProfileStore((s) => s.updateProfile);
 
-  const updateProfileMutation = useMutation({
-    mutationFn: (data: any) => apiRequest('PUT', '/api/auth/profile', data),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['/api/auth/profile'] });
-      setIsEditing(false);
-      toast({
-        title: "Profile Updated",
-        description: "Your account details have been saved successfully.",
-      });
-    },
-    onError: () => {
-      toast({
-        title: "Update Failed",
-        description: "Could not save your profile changes.",
-        variant: "destructive"
-      });
-    }
-  });
+  // Fetch profile on mount or when user changes
+  useEffect(() => {
+    if (user) fetchProfile();
+  }, [user, fetchProfile]);
 
   const handleEditToggle = () => {
     if (!isEditing) {
@@ -68,8 +53,21 @@ export function UserProfileDropdown() {
     setIsEditing(!isEditing);
   };
 
-  const handleSave = () => {
-    updateProfileMutation.mutate(editedProfile);
+  const handleSave = async () => {
+    try {
+      await updateProfile(editedProfile);
+      setIsEditing(false);
+      toast({
+        title: "Profile Updated",
+        description: "Your account details have been saved successfully.",
+      });
+    } catch {
+      toast({
+        title: "Update Failed",
+        description: "Could not save your profile changes.",
+        variant: "destructive"
+      });
+    }
   };
 
   const handleLogout = async () => {
@@ -158,7 +156,7 @@ export function UserProfileDropdown() {
               variant="outline"
               size="sm"
               onClick={handleEditToggle}
-              disabled={updateProfileMutation.isPending}
+              disabled={!isEditing}
             >
               {isEditing ? <X className="w-4 h-4" /> : <Edit className="w-4 h-4" />}
               {isEditing ? 'Cancel' : 'Edit'}
@@ -321,21 +319,17 @@ export function UserProfileDropdown() {
             </Card>
 
             {/* Save Button */}
-            {isEditing && (
-              <div className="flex justify-end space-x-2">
-                <Button variant="outline" onClick={() => setIsEditing(false)}>
-                  Cancel
-                </Button>
+            <div className="flex justify-end gap-2">
+              {isEditing && (
                 <Button 
                   onClick={handleSave}
-                  disabled={updateProfileMutation.isPending}
                   className="flex items-center gap-2"
                 >
                   <Save className="w-4 h-4" />
-                  {updateProfileMutation.isPending ? 'Saving...' : 'Save Changes'}
+                  Save Changes
                 </Button>
-              </div>
-            )}
+              )}
+            </div>
           </div>
         </DialogContent>
       </Dialog>

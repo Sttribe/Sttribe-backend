@@ -47,7 +47,7 @@ export default function Landing() {
           <div className="flex justify-between items-center h-24 py-4">
             <div className="flex items-center">
               <img 
-                src="../attached_assets/2543_090525_Sttribe_HP-PNG-01.png" 
+                src={sttribeLogo}
                 alt="Sttribe Logo" 
                 className="h-20 w-auto drop-shadow-lg"
               />
@@ -465,7 +465,7 @@ export default function Landing() {
             <div className="col-span-1 md:col-span-2">
               <div className="flex items-center space-x-2 mb-4">
                 <img 
-                  src="https://via.placeholder.com/100x40"
+                  src={sttribeLogo}
                   alt="Sttribe Logo" 
                   className="w-10 h-10"
                 />

@@ -618,7 +618,7 @@ export function EnhancedBuySubscriptionDialog({ open, onOpenChange }: EnhancedBu
       if (!selectedPlatform || !selectedPlan) {
         throw new Error("Please select a platform and plan");
       }
-      
+        console.log(data,"before purchains")
       return await apiRequest("POST", "/api/purchase-subscription", {
         ...data,
         platformName: selectedPlatform.name,

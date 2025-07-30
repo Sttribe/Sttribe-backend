@@ -133,6 +133,7 @@ export class SimpleFirestoreStorage implements IStorage {
 
   // Tribe operations
   async createTribe(tribeData: any): Promise<any> {
+    console.log("Creating tribe with data:", tribeData);
     try {
       const tribeRef = await this.db.collection("tribes").add({
         ...tribeData,
@@ -157,112 +158,117 @@ export class SimpleFirestoreStorage implements IStorage {
     }
   }
 
-  async getUserTribes(userId: string): Promise<any[]> {
-    try {
-      // Ensure tribes have memberIds field
-      await this.ensureTribeMemberIdsExist();
-      
-      const memberSnapshot = await this.db.collection("tribeMembers").where("userId", "==", userId).get();
-      const tribes = [];
-      
-      for (const memberDoc of memberSnapshot.docs) {
-        const memberData = memberDoc.data();
-        const tribeDoc = await this.db.collection("tribes").doc(memberData.tribeId).get();
-        
-        if (tribeDoc.exists) {
-          const tribeData = tribeDoc.data();
-          
-          // console.log(`=== Getting members for tribe ${tribeDoc.id} ===`);
-          const membersSnapshot = await this.db.collection("tribeMembers").where("tribeId", "==", tribeDoc.id).get();
-          // console.log(`Found ${membersSnapshot.docs.length} member documents for tribe ${tribeDoc.id}`);
-          
-          const members = [];
-          for (const memberDoc of membersSnapshot.docs) {
-            const memberData = memberDoc.data();
-            // console.log(`Member document ${memberDoc.id}:`, memberData);
-            
-            const userDoc = await this.db.collection("users").doc(memberData.userId).get();
-            // console.log(`User lookup for ${memberData.userId}: exists=${userDoc.exists}`);
-            
-            if (userDoc.exists) {
-              const memberObj = {
-                id: memberDoc.id,
-                ...memberData,
-                user: { id: userDoc.id, ...userDoc.data() }
-              };
-              // console.log(`Adding member to tribe:`, memberObj);
-              members.push(memberObj);
-            }
+ async getUserTribes(userId: string): Promise<any[]> {
+  try {
+    // Ensure tribes have memberIds field
+    await this.ensureTribeMemberIdsExist();
+
+    const memberSnapshot = await this.db.collection("tribeMembers").where("userId", "==", userId).get();
+    const tribes = [];
+
+    for (const memberDoc of memberSnapshot.docs) {
+      const memberData = memberDoc.data();
+      const tribeDoc = await this.db.collection("tribes").doc(memberData.tribeId).get();
+
+      if (tribeDoc.exists) {
+        const tribeData = tribeDoc.data();
+
+        const membersSnapshot = await this.db
+          .collection("tribeMembers")
+          .where("tribeId", "==", tribeDoc.id)
+          .get();
+
+        const members = [];
+        for (const memberDoc of membersSnapshot.docs) {
+          const memberData = memberDoc.data();
+          const userDoc = await this.db.collection("users").doc(memberData.userId).get();
+
+          if (userDoc.exists) {
+            const memberObj = {
+              id: memberDoc.id,
+              ...memberData,
+              user: { id: userDoc.id, ...userDoc.data() },
+            };
+            members.push(memberObj);
           }
-          
-          // console.log(`Final members array for tribe ${tribeDoc.id}: ${members.length} members`);
-          
-          // Get subscriptions for this tribe
-          console.log(tribeDoc.id, "Getting subscriptions for tribe");
-
-          const subscriptionsSnapshot = await this.db
-            .collection("subscriptions")
-            .where("tribeId", "==", tribeDoc.id)
-            .get();
-
-          console.log(`Found ${subscriptionsSnapshot.docs.length} subscriptions for tribe ${tribeDoc.id}`);
-
-          const subscriptions = [];
-
-          if (subscriptionsSnapshot.empty) {
-            console.warn("No matching subscriptions found.");
-          } else {
-            for (const subDoc of subscriptionsSnapshot.docs) {
-              console.log("Raw subscription doc:", subDoc.id, subDoc.data());
-
-              const subData = subDoc.data();
-
-              if (!subData.ottServiceId) {
-                console.warn(`Subscription ${subDoc.id} has no ottServiceId`);
-                continue;
-              }
-
-              console.log(`Fetching OTT service for subscription ${subDoc.id}:`, subData.ottServiceId);
-
-              const ottServiceDoc = await this.db.collection("ottServices").doc(subData.ottServiceId).get();
-
-              if (!ottServiceDoc.exists) {
-                console.warn(`OTT Service ${subData.ottServiceId} not found for subscription ${subDoc.id}`);
-                continue;
-              }
-
-              console.log(`OTT Service found for subscription ${subDoc.id}:`, ottServiceDoc.data());
-
-              subscriptions.push({
-                id: subDoc.id,
-                ...subData,
-                ottService: { id: ottServiceDoc.id, ...ottServiceDoc.data() },
-              });
-            }
-
-            console.log(`Total subscriptions added: ${subscriptions.length}`);
-          }
-
-          
-          tribes.push({
-            id: tribeDoc.id,
-            ...tribeData,
-            members,
-            subscriptions,
-            _count: {
-              members: members.length,
-              subscriptions: subscriptions.length
-            }
-          });
         }
+
+        // Get subscriptions for this tribe
+        console.log(tribeDoc.id, "Getting subscriptions for tribe");
+
+        const subscriptionsSnapshot = await this.db
+          .collection("subscriptions")
+          .where("tribeId", "==", tribeDoc.id)
+          .get();
+
+        console.log(`Found ${subscriptionsSnapshot.docs.length} subscriptions for tribe ${tribeDoc.id}`);
+
+        const subscriptions = [];
+
+        if (subscriptionsSnapshot.empty) {
+          console.warn("No matching subscriptions found.");
+        } else {
+          for (const subDoc of subscriptionsSnapshot.docs) {
+            const subData = subDoc.data();
+
+            if (!subData.ottServiceId) {
+              console.warn(`Subscription ${subDoc.id} has no ottServiceId`);
+              continue;
+            }
+
+            const ottServiceDoc = await this.db
+              .collection("ottServices")
+              .doc(subData.ottServiceId)
+              .get();
+
+            if (!ottServiceDoc.exists) {
+              console.warn(`OTT Service ${subData.ottServiceId} not found for subscription ${subDoc.id}`);
+              continue;
+            }
+
+            // Fetch related payments
+            const paymentsSnapshot = await this.db
+              .collection("payments")
+              .where("subscriptionId", "==", subDoc.id)
+              .get();
+
+            const payments = paymentsSnapshot.docs.map((payDoc) => ({
+              id: payDoc.id,
+              ...payDoc.data(),
+            }));
+
+            subscriptions.push({
+              id: subDoc.id,
+              ...subData,
+              ottService: { id: ottServiceDoc.id, ...ottServiceDoc.data() },
+              payments, // ✅ added payments here
+            });
+          }
+
+          console.log(`Total subscriptions added: ${subscriptions.length}`);
+        }
+
+        // Push final tribe object
+        tribes.push({
+          id: tribeDoc.id,
+          ...tribeData,
+          members,
+          subscriptions,
+          _count: {
+            members: members.length,
+            subscriptions: subscriptions.length,
+          },
+        });
       }
-      
-      return tribes;
-    } catch (error) {
-      console.error("Error getting user tribes:", error);
-      return [];
     }
+
+    return tribes;
+  } catch (error) {
+    console.error("Error getting user tribes:", error);
+    return [];
   }
+}
+
 
   async getTribe(tribeId: string): Promise<any> {
     try {
@@ -550,27 +556,44 @@ export class SimpleFirestoreStorage implements IStorage {
     }
   }
 
-  async getSubscription(subscriptionId: string): Promise<any> {
-    try {
-      const subscriptionDoc = await this.db.collection("subscriptions").doc(subscriptionId).get();
-      if (subscriptionDoc.exists) {
-        const subData = subscriptionDoc.data()!; // non-null assertion
-        const ottServiceDoc = await this.db.collection("ottServices").doc(subData.ottServiceId).get();
-        const tribeDoc = await this.db.collection("tribes").doc(subData.tribeId).get();
-        
-        return {
-          ...subData,
-          id: subscriptionDoc.id,
-          ottService: ottServiceDoc.exists ? { id: ottServiceDoc.id, ...ottServiceDoc.data() } : null,
-          tribe: tribeDoc.exists ? { id: tribeDoc.id, ...tribeDoc.data() } : null
-        };
-      }
-      return undefined;
-    } catch (error) {
-      console.error("Error getting subscription:", error);
-      return undefined;
-    }
+ async getSubscription(subscriptionId: string): Promise<any> {
+  try {
+    const subscriptionDoc = await this.db.collection("subscriptions").doc(subscriptionId).get();
+
+    if (!subscriptionDoc.exists) return undefined;
+
+    const subData = subscriptionDoc.data()!;
+    
+    // Fetch OTT service and tribe
+    const [ottServiceDoc, tribeDoc] = await Promise.all([
+      this.db.collection("ottServices").doc(subData.ottServiceId).get(),
+      this.db.collection("tribes").doc(subData.tribeId).get()
+    ]);
+
+    // Fetch related payments
+    const paymentsSnapshot = await this.db
+      .collection("payments")
+      .where("subscriptionId", "==", subscriptionDoc.id)
+      .get();
+
+    const payments = paymentsSnapshot.docs.map(doc => ({
+      id: doc.id,
+      ...doc.data()
+    }));
+
+    return {
+      ...subData,
+      id: subscriptionDoc.id,
+      ottService: ottServiceDoc.exists ? { id: ottServiceDoc.id, ...ottServiceDoc.data() } : null,
+      tribe: tribeDoc.exists ? { id: tribeDoc.id, ...tribeDoc.data() } : null,
+      payments
+    };
+  } catch (error) {
+    console.error("Error getting subscription:", error);
+    return undefined;
   }
+}
+
 
   async updateSubscriptionStatus(subscriptionId: string, isActive: boolean): Promise<void> {
     try {

@@ -18,6 +18,10 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from ".
 import { Users, Crown, Tv, MessageCircle, Plus, UserPlus, UserMinus, UserCheck, MessageSquare, Eye, Loader2, CreditCard } from "lucide-react";
 import { useLocation } from "wouter";
 import { useTribeStore } from "../store/tribeStore";
+//   import { doc, onSnapshot } from "firebase/firestore";
+// import { db } from "../lib/firebase"; 
+import { listenToDocuments, listenToPaymentsForSubscriptionIds, listenToTribeSubscriptions,  listenToUserTribes } from "../lib/listener";
+// import { tr } from "date-fns/locale";
 
 export default function Tribes() {
   const { user, isLoading } = useAuth();
@@ -25,6 +29,8 @@ export default function Tribes() {
   const { toast } = useToast();
   const queryClient = useQueryClient();
   const { tribes, setTribes, fetchTribes, clearTribes } = useTribeStore();
+  // console.log(tribes,"tribes")
+
   
   // All useState hooks must be at the top, before any conditional logic
   const [showCreateTribe, setShowCreateTribe] = useState(false);
@@ -47,6 +53,9 @@ export default function Tribes() {
   const [isRemovingMember, setIsRemovingMember] = useState(false);
   const [isLeaving, setIsLeaving] = useState(false);
   const [isTribeRefreshing, setIsTribeRefreshing] = useState(false);
+  const [subscribers, setSubscribers] = useState<string[]>([]);
+
+
 
   // useEffect hook for authentication redirect
   useEffect(() => {
@@ -107,6 +116,101 @@ export default function Tribes() {
       setShowLeaveDialog(true);
     }
   };
+
+// Your Firebase config file
+
+
+
+useEffect(() => {
+  fetchTribes()
+  if (!tribes || tribes.length === 0) return;
+
+  const unsubscribes: (() => void)[] = [];
+
+  // 1. Listen to tribe documents
+  const unsubscribeDocs = listenToDocuments(tribes, (tribeId, data) => {
+    fetchTribes();
+  });
+  unsubscribes.push(unsubscribeDocs);
+
+  // 2. Listen to tribe subscriptions
+  const unsubscribeSubs = listenToTribeSubscriptions(tribes, (type, id, data) => {
+    fetchTribes();
+  });
+  unsubscribes.push(unsubscribeSubs);
+
+  // 3. Listen to user being added to tribes
+  const userId = tribes[0]?.userId;
+  if (userId) {
+    const unsubscribeUserTribes = listenToUserTribes(userId, (tribe) => {
+      console.log("User added to tribe:", tribe);
+      fetchTribes();
+    });
+    unsubscribes.push(unsubscribeUserTribes);
+  }
+
+  const subscriptionIds = tribes.flatMap((tribe) =>
+    tribe.subscriptions?.map((sub) => sub.id) || []
+  );
+     
+  console.log("Subscription IDs to listen for payments:", subscriptionIds);
+  // 3. Listen to payments for those subscriptions
+  const unsubscribePayments = listenToPaymentsForSubscriptionIds(
+    subscriptionIds,
+    (type, id, data) => {
+      console.log("Payment update:", type, id, data);
+      fetchTribes(); // Your refresh logic
+    }
+  );
+  unsubscribes.push(unsubscribePayments);
+
+  return () => {
+    unsubscribes.forEach((unsub) => unsub?.());
+  };
+}, []);
+
+
+    
+
+ useEffect(() => {
+  if (!tribes || tribes.length === 0) return;
+
+  const subscriptionIds = tribes.flatMap((tribe) =>
+    tribe.subscriptions?.map((sub) => sub.id) || []
+  );
+
+  setSubscribers(subscriptionIds); // ✅ update the state
+
+}, [tribes]);
+
+
+ useEffect(() => {
+  const unsubscribes: (() => void)[] = [];
+
+  const subscriptionIds = tribes.flatMap(
+    (tribe) => tribe.subscriptions?.map((sub) => sub.id) || []
+  );
+
+  console.log("Subscription IDs to listen for payments:", subscriptionIds);
+
+  const unsubscribePayments = listenToPaymentsForSubscriptionIds(
+    subscriptionIds,
+    (type, id, data) => {
+      console.log("Payment update:", type, id, data);
+      fetchTribes(); // Your refresh logic
+    }
+  );
+  unsubscribes.push(unsubscribePayments);
+
+  return () => {
+    unsubscribes.forEach((unsub) => unsub?.());
+  };
+}, [subscribers]);
+
+
+
+
+
 
   const handleTransferAdminAndLeave = async () => {
     if (!selectedTribe || !selectedNewAdmin || !user) return;
@@ -239,6 +343,7 @@ export default function Tribes() {
         throw new Error(data.message || "Failed to fetch credentials");
       }
     } catch (error: any) {
+      console.log(error,"error")
       if (error.message?.includes("Payment required") || error.message?.includes("402")) {
         toast({
           title: "Payment Required",
@@ -256,6 +361,7 @@ export default function Tribes() {
   };
 
   const getPaymentStatus = (subscription: any, userId: string) => {
+      
     const userPayment = subscription.payments?.find((p: any) => p.userId === userId);
     return userPayment?.status || 'pending';
   };
@@ -370,7 +476,7 @@ export default function Tribes() {
                         <div className="grid grid-cols-1 gap-2">
                           {Array.isArray(tribe.members) && tribe.members.map((member: any) => {
                             const canRemoveMember = isAdmin && member.userId !== user?.uid && member.role !== 'owner';
-                            console.log(member,"memeber")
+                            // console.log(member,"memeber")
                             return (
                               <div key={member.id} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
                                 <div className="flex items-center gap-3">
@@ -518,13 +624,17 @@ export default function Tribes() {
                                   else if (serviceName.includes('sony')) fullPrice = 299;
                                   else fullPrice = 299; // Default fallback
                                 }
+                                console.log(fullPrice,"fullPrice")
                                 
                                 const memberCount = tribe.members?.length || 1;
-                                const splitAmount = fullPrice / memberCount;
-                                const platformFee = splitAmount * 0.09;
-                                const memberAmount = Math.round(splitAmount + platformFee);
+                                const commision = fullPrice * 0.09;
+                                console.log(commision,"commision")
+                                const total = Math.round(fullPrice + commision);
+                                const splitAmount = total / memberCount;
+                               
+                                const memberAmount = splitAmount.toFixed(2);
                                 
-                                console.log(`REAL AMOUNT CALC - Tribe: ${tribe.id}, Full: ₹${fullPrice}, Members: ${memberCount}, Split: ₹${splitAmount}, Fee: ₹${platformFee}, Total: ₹${memberAmount}`);
+                                // console.log(`REAL AMOUNT CALC - Tribe: ${tribe.id}, Full: ₹${fullPrice}, Members: ${memberCount}, Split: ₹${splitAmount}, Fee: ₹${platformFee}, Total: ₹${memberAmount}`);
 
                                 if (isAdmin) {
                                   return (
@@ -585,7 +695,7 @@ export default function Tribes() {
                                           onClick={async () => {
                                             try {
                                               // Create member payment order with tribe ID
-                                              console.log(`Creating payment for tribe: ${tribe.id}, subscription: ${sub.id}, member: ${user?.uid}`);
+                                              // console.log(`Creating payment for tribe: ${tribe.id}, subscription: ${sub.id}, member: ${user?.uid}`);
                                               const orderResponse = await apiRequest("POST", "/api/member-payment", {
                                                 subscriptionId: sub.id,
                                                 tribeId: tribe.id,
@@ -607,12 +717,15 @@ export default function Tribes() {
                                                     try {
                                                       // Verify payment and update member status
                                                       await apiRequest("POST", "/api/razorpay/verify-payment", {
-                                                        orderId: orderData.orderId,
-                                                        paymentId: response.razorpay_payment_id,
-                                                        signature: response.razorpay_signature,
+                                                        razorpay_order_id: orderData.orderId,
+                                                        razorpay_payment_id: response.razorpay_payment_id,
+                                                        razorpay_signature: response.razorpay_signature,
+                                                        paymentIds: [/* array of payment IDs, or leave empty if not applicable */],
                                                         subscriptionId: sub.id,
-                                                        userId: user?.uid
+                                                        userId: user?.uid,
+                                                        amount:orderData.amount*100
                                                       });
+
 
                                                       toast({
                                                         title: "Payment Successful!",
@@ -620,8 +733,8 @@ export default function Tribes() {
                                                       });
 
                                                       // Refresh data
-                                                      queryClient.invalidateQueries({ queryKey: ['/api/tribes'] });
-                                                      queryClient.invalidateQueries({ queryKey: ['/api/subscriptions'] });
+                                                      // queryClient.invalidateQueries({ queryKey: ['/api/tribes'] });
+                                                      // queryClient.invalidateQueries({ queryKey: ['/api/subscriptions'] });
                                                     } catch (error: any) {
                                                       toast({
                                                         title: "Payment verification failed",
@@ -666,12 +779,13 @@ export default function Tribes() {
                         {(!tribe.subscriptions || tribe.subscriptions.length === 0) && (
                           <div className="p-4 bg-gray-50 rounded-lg border-2 border-dashed border-gray-300 text-center">
                             <Tv className="mx-auto mb-2 text-gray-400" size={32} />
-                            <p className="text-sm text-gray-500 mb-3">No subscriptions yet - add some to start sharing!</p>
+                            {isAdmin?(<p className="text-sm text-gray-500 mb-3">No subscriptions yet - add some to start sharing!</p>):<p className="text-sm text-gray-500 mb-3">No subscriptions yet</p>}
                           </div>
                         )}
                         
                         {/* Add OTT Platforms Button */}
-                        <div className="pt-2">
+                        {
+                          isAdmin&&(<div className="pt-2">
                           <EnhancedTribeOttSelection 
                             preSelectedTribeId={tribe.id} 
                             preSelectedTribeName={tribe.name}
@@ -686,7 +800,8 @@ export default function Tribes() {
                               Add OTT Platforms to Tribe
                             </Button>
                           </EnhancedTribeOttSelection>
-                        </div>
+                        </div>)
+                        }
                       </div>
                       
                       <div className="flex items-center justify-between pt-4 border-t">
@@ -717,7 +832,8 @@ export default function Tribes() {
                               WhatsApp Notify
                             </Button>
                           )}
-                          <Button 
+                          {
+                            isAdmin&&(<Button 
                             variant="outline" 
                             size="sm" 
                             className="flex items-center gap-1 text-red-600 hover:text-red-700 hover:bg-red-50"
@@ -725,7 +841,8 @@ export default function Tribes() {
                           >
                             <UserMinus size={14} />
                             Leave Group
-                          </Button>
+                          </Button>)
+                          }
                         </div>
                       </div>
                     </CardContent>
@@ -773,7 +890,7 @@ export default function Tribes() {
             }
 
             // Refetch to ensure consistency
-            if (fetchTribes) await fetchTribes();
+            // if (fetchTribes) await fetchTribes();
             await queryClient.invalidateQueries({ queryKey: ["/api/tribes"] });
 
             // No need to manually wait — tribes will update naturally via state/store
@@ -862,46 +979,53 @@ export default function Tribes() {
                 As an admin, you need to transfer your role to another member before leaving the tribe. Select a new admin from the list below.
               </DialogDescription>
             </DialogHeader>
-            <div className="space-y-4 mt-4 ">
-              <Select value={selectedNewAdmin} onValueChange={setSelectedNewAdmin}>
-                <SelectTrigger>
-                  <SelectValue placeholder="Select new admin" />
-                </SelectTrigger>
-                <SelectContent>
-                  {selectedTribe?.members
-                    ?.filter((member: any) => 
-                      member.userId !== user?.uid && 
-                      member.role !== 'admin' && 
-                      member.role !== 'owner'
-                    )
-                    ?.map((member: any) => (
-                      <SelectItem key={member.userId} value={member.userId}>
-                        {member.user?.firstName || member.user?.email || 'Member'}
-                      </SelectItem>
-                    ))}
-                </SelectContent>
-              </Select>
-              <div className="flex gap-3 mt-6">
-                <Button 
-                  variant="outline" 
-                  className="flex-1"
-                  onClick={() => {
-                    setShowTransferDialog(false);
-                    setSelectedNewAdmin("");
-                  }}
-                >
-                  Cancel
-                </Button>
-                <Button 
-                  variant="destructive" 
-                  className="flex-1"
-                  disabled={!selectedNewAdmin}
-                  onClick={handleTransferAdminAndLeave}
-                >
-                  Transfer & Leave
-                </Button>
-              </div>
-            </div>
+           <div className="space-y-4 mt-4">
+  <Select value={selectedNewAdmin} onValueChange={setSelectedNewAdmin}>
+    <SelectTrigger className="w-full max-h-60 overflow-y-auto bg-white text-black">
+      <SelectValue placeholder="Select new admin" />
+    </SelectTrigger>
+    <SelectContent className="max-h-60 overflow-y-auto bg-white text-black">
+      {selectedTribe?.members
+        ?.filter(
+          (member: any) =>
+            member.userId !== user?.uid &&
+            member.role !== 'admin' &&
+            member.role !== 'owner'
+        )
+        ?.map((member: any) => (
+          <SelectItem
+            key={member.userId}
+            value={member.userId}
+            className="py-2 px-3 hover:bg-gray-100 cursor-pointer"
+          >
+            {member.user?.firstName || member.user?.email || 'Member'}
+          </SelectItem>
+        ))}
+    </SelectContent>
+  </Select>
+
+  <div className="flex gap-3 mt-6">
+    <Button
+      variant="outline"
+      className="flex-1"
+      onClick={() => {
+        setShowTransferDialog(false);
+        setSelectedNewAdmin("");
+      }}
+    >
+      Cancel
+    </Button>
+    <Button
+      variant="destructive"
+      className="flex-1"
+      disabled={!selectedNewAdmin}
+      onClick={handleTransferAdminAndLeave}
+    >
+      Transfer & Leave
+    </Button>
+  </div>
+</div>
+
           </DialogContent>
         </Dialog>
 
@@ -1073,3 +1197,4 @@ export default function Tribes() {
     </div>
   );
 }
+

@@ -36,6 +36,13 @@ function PhoneNumberCheck({ children }: { children: React.ReactNode }) {
     refetchInterval: false, // disables polling
     refetchOnWindowFocus: false, // disables refetch on window focus
   });
+   if (typeof window !== "undefined" && window.location.hostname.endsWith(".com")) {
+  console.log = () => {};
+  console.error = () => {};
+  console.warn = () => {};
+  console.info = () => {};
+  console.debug = () => {};
+}
 
 
 

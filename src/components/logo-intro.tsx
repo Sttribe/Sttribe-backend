@@ -219,7 +219,7 @@ export const LogoIntro: React.FC<LogoIntroProps> = ({ onComplete }) => {
               />
               
               <motion.img
-                src="https://via.placeholder.com/300x100" // Placeholder for logo image
+                src={logoImage}
                 alt="Sttribe Logo"
                 className="w-80 md:w-96 h-auto relative z-10"
                 initial={{ filter: "brightness(0.7)" }}

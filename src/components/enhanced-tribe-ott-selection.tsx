@@ -13,6 +13,8 @@ import { apiRequest, queryClient } from "../lib/queryClient";
 import { useToast } from "../hooks/use-toast";
 import { Loader2, Star, Crown, CreditCard, Users, IndianRupee, Eye, EyeOff, Shield, AlertCircle, Check } from "lucide-react";
 import { Alert, AlertDescription } from "./ui/alert";
+import { useTribeStore } from "../store/tribeStore";
+import { useProfileStore } from "../store/profileStore";
 
 declare global {
   interface Window {
@@ -83,14 +85,17 @@ export function EnhancedTribeOttSelection({
   const [searchTerm, setSearchTerm] = useState("");
   const [processing, setProcessing] = useState(false);
   const [showPasswords, setShowPasswords] = useState<{[key: string]: boolean}>({});
+  const userProfile = useProfileStore((s) => s.profile);
+  const updateProfile = useProfileStore((s) => s.updateProfile);
+  const fetchProfile = useProfileStore((s) => s.fetchProfile);
+  const [showMobileDialog, setShowMobileDialog] = useState(false);
+  const [mobileInput, setMobileInput] = useState("");
 
   const { toast } = useToast();
 
-  // Fetch user's tribes for selection
-  const { data: tribes = [], isLoading: tribesLoading } = useQuery({
-    queryKey: ["/api/tribes"],
-    enabled: open && source === 'subscription',
-  });
+  // Get user's tribes for selection from Zustand store
+  const tribes = useTribeStore(state => state.tribes || []);
+  const tribesLoading = false; // Set this to true if you implement a loading state in the store
 
   // Fetch OTT platforms with comprehensive plan data
   const { data: platforms = [], isLoading: platformsLoading } = useQuery({
@@ -112,7 +117,7 @@ export function EnhancedTribeOttSelection({
         title: "Purchase Successful!",
         description: "Subscriptions created and credentials shared with tribe members.",
       });
-      setOpen(false);
+      
       resetState();
       queryClient.invalidateQueries({ queryKey: ["/api/tribes"] });
       queryClient.invalidateQueries({ queryKey: ["/api/subscriptions"] });
@@ -164,20 +169,20 @@ export function EnhancedTribeOttSelection({
   };
 
   const handlePlanSelect = (platform: OttPlatform, plan: OttPlan) => {
-    console.log('Plan selected:', { platformId: platform.id, platformName: platform.name, plan });
-    console.log('Current selectedPlans before:', selectedPlans);
+    // console.log('Plan selected:', { platformId: platform.id, platformName: platform.name, plan });
+    // console.log('Current selectedPlans before:', selectedPlans);
     
     const existingIndex = selectedPlans.findIndex(sp => sp.platformId === platform.id);
     
     if (existingIndex >= 0) {
-      console.log('Updating existing plan at index:', existingIndex);
+      // console.log('Updating existing plan at index:', existingIndex);
       setSelectedPlans(prev => prev.map((sp, index) => 
         index === existingIndex 
           ? { ...sp, plan, credentials: { email: '', password: '', profileName: '', notes: '' } }
           : sp
       ));
     } else {
-      console.log('Adding new plan to selection');
+      // console.log('Adding new plan to selection');
       setSelectedPlans(prev => {
         const newPlans = [...prev, {
           platformId: platform.id,
@@ -185,7 +190,7 @@ export function EnhancedTribeOttSelection({
           plan,
           credentials: { email: '', password: '', profileName: '', notes: '' }
         }];
-        console.log('New selectedPlans:', newPlans);
+        // console.log('New selectedPlans:', newPlans);
         return newPlans;
       });
     }
@@ -228,16 +233,16 @@ export function EnhancedTribeOttSelection({
   const totalPlatformFee = memberPlatformFee * memberCount;
   const totalWithFee = totalAmount + totalPlatformFee;
   
-  console.log('Payment calculation:', { 
-    totalAmount, 
-    memberPlatformFee, 
-    totalPlatformFee, 
-    totalWithFee, 
-    memberCount, 
-    splitAmount,
-    baseSplitAmount,
-    selectedTribe: selectedTribe?.members 
-  });
+  // console.log('Payment calculation:', { 
+  //   totalAmount, 
+  //   memberPlatformFee, 
+  //   totalPlatformFee, 
+  //   totalWithFee, 
+  //   memberCount, 
+  //   splitAmount,
+  //   baseSplitAmount,
+  //   selectedTribe: selectedTribe?.members 
+  // });
 
   const canProceedToCredentials = selectedPlans.length > 0;
   const canProceedToPayment = selectedPlans.every(sp => 
@@ -285,18 +290,18 @@ export function EnhancedTribeOttSelection({
             currency: string;
             receipt: string;
           };
-          console.log('Order created successfully:', orderData);
+          // console.log('Order created successfully:', orderData);
 
           const razorpayKey = "rzp_live_X0DThqji57CiSM";
        
           
-          console.log('RAZORPAY DEBUG - Order Response:', orderData);
-          console.log('RAZORPAY DEBUG - Amount being passed:', orderData.amount);
-          console.log('RAZORPAY DEBUG - Split Amount:', splitAmount);
+          // console.log('RAZORPAY DEBUG - Order Response:', orderData);
+          // console.log('RAZORPAY DEBUG - Amount being passed:', orderData.amount);
+          // console.log('RAZORPAY DEBUG - Split Amount:', splitAmount);
           
           // Force the correct amount if API response is null
           const correctAmount = orderData.amount || Math.round(splitAmount * 100);
-          console.log('RAZORPAY DEBUG - Using amount:', correctAmount);
+          // console.log('RAZORPAY DEBUG - Using amount:', correctAmount);
           
           const options = {
             key: razorpayKey,
@@ -306,7 +311,7 @@ export function EnhancedTribeOttSelection({
             description: `Your share: ₹${splitAmount.toFixed(2)} (includes ₹${memberPlatformFee.toFixed(2)} platform fee) for OTT subscriptions in ${selectedTribeName}`,
             order_id: orderData.id,
             handler: async (response: any) => {
-              console.log('Payment successful:', response);
+              // console.log('Payment successful:', response);
               try {
                 setProcessing(true);
                 // Process successful payment
@@ -331,7 +336,7 @@ export function EnhancedTribeOttSelection({
                 });
                 setProcessing(false);
               } catch (error) {
-                console.error('Payment processing error:', error);
+                // console.error('Payment processing error:', error);
                 setProcessing(false);
                 toast({
                   title: "Payment Processing Failed",
@@ -342,7 +347,7 @@ export function EnhancedTribeOttSelection({
             },
             modal: {
               ondismiss: () => {
-                console.log('Payment modal dismissed');
+                // console.log('Payment modal dismissed');
                 setProcessing(false);
               }
             },
@@ -355,11 +360,11 @@ export function EnhancedTribeOttSelection({
             },
           };
 
-          console.log('Opening Razorpay with options:', { ...options, key: 'hidden' });
+          // console.log('Opening Razorpay with options:', { ...options, key: 'hidden' });
           
           // Check if Razorpay is loaded
           if (!(window as any).Razorpay) {
-            console.error('Razorpay script not loaded');
+            // console.error('Razorpay script not loaded');
             toast({
               title: "Payment Error",
               description: "Payment system not initialized. Please refresh and try again.",
@@ -371,9 +376,10 @@ export function EnhancedTribeOttSelection({
           
           const razorpay = new (window as any).Razorpay(options);
           razorpay.open();
+          setOpen(false);
           setProcessing(false);
         } catch (error) {
-          console.error('Order creation failed:', error);
+          // console.error('Order creation failed:', error);
           setProcessing(false);
           toast({
             title: "Order Creation Failed",
@@ -399,6 +405,23 @@ export function EnhancedTribeOttSelection({
       });
       setProcessing(false);
     }
+  };
+
+  // Modified payment click handler
+  const handlePaymentClick = () => {
+    if (!userProfile?.phoneNumber) {
+      setShowMobileDialog(true);
+      return;
+    }
+    handlePayment();
+  };
+
+  const handleSaveMobile = async () => {
+    if (!mobileInput.trim()) return;
+    await updateProfile({ phoneNumber: mobileInput });
+    await fetchProfile();
+    setShowMobileDialog(false);
+    handlePayment();
   };
 
   return (
@@ -786,7 +809,7 @@ export function EnhancedTribeOttSelection({
                   Back to Credentials
                 </Button>
                 <Button 
-                  onClick={handlePayment} 
+                  onClick={handlePaymentClick} 
                   disabled={processing}
                   className="min-w-[120px]"
                 >
@@ -805,6 +828,24 @@ export function EnhancedTribeOttSelection({
             </div>
           )}
         </div>
+        {/* Mobile Number Dialog */}
+        {showMobileDialog && (
+          <Dialog open={showMobileDialog} onOpenChange={setShowMobileDialog}>
+            <DialogContent>
+              <DialogHeader>
+                <DialogTitle>Enter Mobile Number</DialogTitle>
+              </DialogHeader>
+              <Input
+                value={mobileInput}
+                onChange={e => setMobileInput(e.target.value)}
+                placeholder="Enter your mobile number"
+                type="tel"
+                maxLength={15}
+              />
+              <Button onClick={handleSaveMobile} className="mt-4 w-full">Save & Continue</Button>
+            </DialogContent>
+          </Dialog>
+        )}
       </DialogContent>
     </Dialog>
   );

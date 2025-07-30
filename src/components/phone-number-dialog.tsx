@@ -9,6 +9,8 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "
 import { useToast } from "../hooks/use-toast";
 import { apiRequest } from "../lib/queryClient";
 import { useMutation } from "@tanstack/react-query";
+import { updateProfile } from "firebase/auth";
+import { useProfileStore } from "../store/profileStore";
 
 const phoneSchema = z.object({
   phoneNumber: z
@@ -26,7 +28,7 @@ interface PhoneNumberDialogProps {
 
 export function PhoneNumberDialog({ open, onComplete }: PhoneNumberDialogProps) {
   const { toast } = useToast();
-
+   const {fetchProfile}=useProfileStore()
   const form = useForm<PhoneForm>({
     resolver: zodResolver(phoneSchema),
     defaultValues: {
@@ -36,10 +38,12 @@ export function PhoneNumberDialog({ open, onComplete }: PhoneNumberDialogProps) 
 
   const updatePhoneMutation = useMutation({
     mutationFn: async (data: PhoneForm) => {
+      console.log(data, "Submitting phone number");
       const response = await apiRequest("PUT", "/api/auth/phone", data);
       return response.json();
     },
-    onSuccess: () => {
+    onSuccess: async() => {
+      fetchProfile()
       onComplete();
     },
     onError: (error: any) => {

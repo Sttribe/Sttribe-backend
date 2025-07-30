@@ -12,6 +12,7 @@ import {
   signInWithPhoneNumber,
   ConfirmationResult,
 } from "firebase/auth";
+import { getFirestore } from "firebase/firestore"; 
 
 const firebaseConfig = {
   apiKey: "AIzaSyCauLpc-3OCKx3D2wd0_Vo9Ei5dwTMomjA",
@@ -37,6 +38,7 @@ export const isFirebaseConfigured = () => {
 // Initialize Firebase only if properly configured
 let app: any = null;
 let auth: any = null;
+let db: any = null;
 
 if (isFirebaseConfigured()) {
   try {
@@ -53,11 +55,12 @@ if (isFirebaseConfigured()) {
     }
 
     auth = getAuth(app);
-    console.log("Firebase initialized successfully with config:", {
-      apiKey: firebaseConfig.apiKey?.substring(0, 10) + "...",
-      projectId: firebaseConfig.projectId,
-      appId: firebaseConfig.appId?.substring(0, 10) + "...",
-    });
+    db = getFirestore(app);
+    // console.log("Firebase initialized successfully with config:", {
+    //   apiKey: firebaseConfig.apiKey?.substring(0, 10) + "...",
+    //   projectId: firebaseConfig.projectId,
+    //   appId: firebaseConfig.appId?.substring(0, 10) + "...",
+    // });
   } catch (error) {
     console.error("Firebase initialization failed:", error);
   }
@@ -75,7 +78,7 @@ if (isFirebaseConfigured()) {
   );
 }
 
-export { auth };
+export { auth, db };
 
 // Google Auth Provider with additional configuration
 const googleProvider = new GoogleAuthProvider();
@@ -91,12 +94,12 @@ export const signInWithGoogle = async () => {
 
   try {
     // Always use popup method to open sign-in in a new tab/window
-    console.log("Opening Google sign-in in popup/new tab");
+    // console.log("Opening Google sign-in in popup/new tab");
     const result = await signInWithPopup(auth, googleProvider);
-    console.log("Sign-in successful:", result.user.email);
+    // console.log("Sign-in successful:", result.user.email);
     return result.user;
   } catch (error: any) {
-    console.error("Error signing in with Google:", error);
+    // console.error("Error signing in with Google:", error);
 
     // Handle specific popup-related errors
     if (error.code === "auth/popup-blocked") {
@@ -152,16 +155,16 @@ export const signInWithPhone = async (
   }
 
   try {
-    console.log("Sending SMS to:", phoneNumber);
+    // console.log("Sending SMS to:", phoneNumber);
     const confirmationResult = await signInWithPhoneNumber(
       auth,
       phoneNumber,
       recaptchaVerifier,
     );
-    console.log("SMS sent successfully");
+    // console.log("SMS sent successfully");
     return confirmationResult;
   } catch (error: any) {
-    console.error("Error sending SMS:", error);
+    // console.error("Error sending SMS:", error);
 
     if (error.code === "auth/invalid-phone-number") {
       throw new Error("Please enter a valid phone number");
@@ -180,9 +183,9 @@ export const verifyOTP = async (
   otp: string,
 ): Promise<User> => {
   try {
-    console.log("Verifying OTP:", otp);
+    // console.log("Verifying OTP:", otp);
     const result = await confirmationResult.confirm(otp);
-    console.log("OTP verified successfully for user:", result.user.phoneNumber);
+    // console.log("OTP verified successfully for user:", result.user.phoneNumber);
     return result.user;
   } catch (error: any) {
     console.error("Error verifying OTP:", error);
@@ -205,20 +208,20 @@ export const handleRedirectResult = async () => {
   }
 
   try {
-    console.log("Checking for redirect result...");
+    // console.log("Checking for redirect result...");
     const result = await getRedirectResult(auth);
     if (result && result.user) {
-      console.log(
-        "Redirect result found - user authenticated:",
-        result.user.email,
-      );
+      // console.log(
+      //   "Redirect result found - user authenticated:",
+      //   result.user.email,
+      // );
       return result.user;
     } else {
-      console.log("No redirect result found");
+      // console.log("No redirect result found");
       return null;
     }
   } catch (error: any) {
-    console.error("Error handling redirect result:", error);
+    // console.error("Error handling redirect result:", error);
     // Don't throw the error, just return null to allow normal flow
     return null;
   }
@@ -232,7 +235,7 @@ export const logOut = async () => {
   try {
     await signOut(auth);
   } catch (error) {
-    console.error("Error signing out:", error);
+    // console.error("Error signing out:", error);
     throw error;
   }
 };
