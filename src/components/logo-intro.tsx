@@ -41,10 +41,10 @@ export const LogoIntro: React.FC<LogoIntroProps> = ({ onComplete }) => {
 
   useEffect(() => {
     const steps = [
-      { delay: 0, duration: 1000 },    // Step 0: Initial fade in
-      { delay: 1000, duration: 1500 }, // Step 1: Show logo
-      { delay: 2500, duration: 800 },  // Step 2: Transform with effects
-      { delay: 3300, duration: 500 },  // Step 3: Fade out
+      { delay: 0, duration: 800 },    // Step 0: Initial fade in
+      { delay: 800, duration: 1000 }, // Step 1: Show logo
+      { delay: 1800, duration: 800 },  // Step 2: Transform with effects
+      { delay: 2600, duration: 400 },  // Step 3: Fade out
     ];
 
     const timers = steps.map((step, index) => 

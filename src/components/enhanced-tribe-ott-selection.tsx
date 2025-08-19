@@ -10,7 +10,7 @@ import { Separator } from "./ui/separator";
 import { ScrollArea } from "./ui/scroll-area";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "./ui/select";
 import { apiRequest, queryClient } from "../lib/queryClient";
-import { useToast } from "../hooks/use-toast";
+import { toast, useToast } from "../hooks/use-toast";
 import { Loader2, Star, Crown, CreditCard, Users, IndianRupee, Eye, EyeOff, Shield, AlertCircle, Check } from "lucide-react";
 import { Alert, AlertDescription } from "./ui/alert";
 import { useTribeStore } from "../store/tribeStore";
@@ -91,8 +91,25 @@ export function EnhancedTribeOttSelection({
   const [showMobileDialog, setShowMobileDialog] = useState(false);
   const [mobileInput, setMobileInput] = useState("");
 
-  const { toast } = useToast();
+  const updatePhoneMutation = useMutation({
+    mutationFn: async (data: { phoneNumber: string }) => {
+      const response = await apiRequest("PUT", "/api/auth/phone", data);
+      return response.json();
+    },
+    onSuccess: async () => {
+      await fetchProfile();
+      setShowMobileDialog(false);
+      handlePayment();
+    },
+    onError: (error: any) => {
+      // Optionally handle error, but do not show toast
+    },
+  });
 
+  const saveNumber = () => {
+    if (!mobileInput.trim()) return;
+    updatePhoneMutation.mutate({ phoneNumber: mobileInput });
+  };
   // Get user's tribes for selection from Zustand store
   const tribes = useTribeStore(state => state.tribes || []);
   const tribesLoading = false; // Set this to true if you implement a loading state in the store
@@ -117,7 +134,6 @@ export function EnhancedTribeOttSelection({
         title: "Purchase Successful!",
         description: "Subscriptions created and credentials shared with tribe members.",
       });
-      
       resetState();
       queryClient.invalidateQueries({ queryKey: ["/api/tribes"] });
       queryClient.invalidateQueries({ queryKey: ["/api/subscriptions"] });
@@ -820,7 +836,7 @@ export function EnhancedTribeOttSelection({
                     </>
                   ) : (
                     <>
-                      Pay ₹{splitAmount}
+                      Pay ₹{splitAmount.toFixed(2)}
                     </>
                   )}
                 </Button>
@@ -842,7 +858,7 @@ export function EnhancedTribeOttSelection({
                 type="tel"
                 maxLength={15}
               />
-              <Button onClick={handleSaveMobile} className="mt-4 w-full">Save & Continue</Button>
+              <Button onClick={saveNumber} className="mt-4 w-full">Save & Continue</Button>
             </DialogContent>
           </Dialog>
         )}

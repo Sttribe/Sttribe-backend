@@ -71,9 +71,9 @@ export function AuthStatus({ isAuthenticated, isLoading, onDemoLogin, onRetryLog
         <Button onClick={onRetryLogin} variant="outline">
           Try Google Sign-In Again
         </Button>
-        <Button onClick={onDemoLogin} className="bg-blue-600 hover:bg-blue-700">
+        {/* <Button onClick={onDemoLogin} className="bg-blue-600 hover:bg-blue-700">
           Continue with Demo Account
-        </Button>
+        </Button> */}
       </div>
     </div>
   );

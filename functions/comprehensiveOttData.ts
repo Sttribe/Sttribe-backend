@@ -73,7 +73,7 @@ export const comprehensiveIndianOttData = [
     },
     plans: [
       {
-        name: "Mobile",
+        name: "Mobile_Monthly",
         duration: "monthly",
         price: 149,
         originalPrice: 149,
@@ -85,7 +85,7 @@ export const comprehensiveIndianOttData = [
         isPopular: false
       },
       {
-        name: "Mobile",
+        name: "Mobile_Yearly",
         duration: "yearly",
         price: 499,
         originalPrice: 1788,
@@ -97,7 +97,7 @@ export const comprehensiveIndianOttData = [
         isPopular: false
       },
       {
-        name: "Super",
+        name: "Super_Monthly",
         duration: "monthly",
         price: 299,
         originalPrice: 299,
@@ -109,7 +109,7 @@ export const comprehensiveIndianOttData = [
         isPopular: true
       },
       {
-        name: "Super",
+        name: "Super_Yearly",
         duration: "yearly",
         price: 1499,
         originalPrice: 3588,
@@ -146,7 +146,7 @@ export const comprehensiveIndianOttData = [
         isPopular: false
       },
       {
-        name: "Prime",
+        name: "Prime_Monthly",
         duration: "monthly",
         price: 299,
         originalPrice: 299,
@@ -158,7 +158,7 @@ export const comprehensiveIndianOttData = [
         isPopular: true
       },
       {
-        name: "Prime",
+        name: "Prime_Yearly",
         duration: "yearly",
         price: 1499,
         originalPrice: 3588,
@@ -183,7 +183,7 @@ export const comprehensiveIndianOttData = [
     },
     plans: [
       {
-        name: "LIV Premium",
+        name: "LIV Premium_Monthly",
         duration: "monthly",
         price: 299,
         originalPrice: 299,
@@ -195,7 +195,7 @@ export const comprehensiveIndianOttData = [
         isPopular: true
       },
       {
-        name: "LIV Premium",
+        name: "LIV Premium_SixMonths",
         duration: "6months",
         price: 699,
         originalPrice: 1794,
@@ -207,7 +207,7 @@ export const comprehensiveIndianOttData = [
         isPopular: false
       },
       {
-        name: "LIV Premium",
+        name: "LIV Premium_Yearly",
         duration: "yearly",
         price: 999,
         originalPrice: 3588,
@@ -232,7 +232,7 @@ export const comprehensiveIndianOttData = [
     },
     plans: [
       {
-        name: "Premium",
+        name: "Premium_Monthly",
         duration: "monthly",
         price: 29,
         originalPrice: 29,
@@ -244,7 +244,7 @@ export const comprehensiveIndianOttData = [
         isPopular: true
       },
       {
-        name: "Premium",
+        name: "Premium_Quarterly",
         duration: "quarterly",
         price: 89,
         originalPrice: 87,
@@ -256,7 +256,7 @@ export const comprehensiveIndianOttData = [
         isPopular: false
       },
       {
-        name: "Premium",
+        name: "Premium_Yearly",
         duration: "yearly",
         price: 299,
         originalPrice: 348,
@@ -281,7 +281,7 @@ export const comprehensiveIndianOttData = [
     },
     plans: [
       {
-        name: "Club",
+        name: "Club_Monthly",
         duration: "monthly",
         price: 99,
         originalPrice: 99,
@@ -293,7 +293,7 @@ export const comprehensiveIndianOttData = [
         isPopular: true
       },
       {
-        name: "Club",
+        name: "Club_SixMonths",
         duration: "6months",
         price: 399,
         originalPrice: 594,
@@ -305,7 +305,7 @@ export const comprehensiveIndianOttData = [
         isPopular: false
       },
       {
-        name: "Club",
+        name: "Club_Yearly",
         duration: "yearly",
         price: 699,
         originalPrice: 1188,
@@ -330,7 +330,7 @@ export const comprehensiveIndianOttData = [
     },
     plans: [
       {
-        name: "Premium",
+        name: "Premium_Monthly",
         duration: "monthly",
         price: 99,
         originalPrice: 99,
@@ -342,7 +342,7 @@ export const comprehensiveIndianOttData = [
         isPopular: true
       },
       {
-        name: "Premium",
+        name: "Premium_Yearly",
         duration: "yearly",
         price: 499,
         originalPrice: 1188,
