@@ -1,9 +1,29 @@
+
+
+// ...existing code...
+  // Recharge operations
+
 import admin from "firebase-admin";
 import "./firebase"; // Initialize Firebase Admin SDK
 import type { IStorage } from "./storage";
 
 // Simple Firestore implementation using Firebase Admin SDK
 export class SimpleFirestoreStorage implements IStorage {
+  // Recharge operations
+  // async createRecharge(rechargeData: any): Promise<any> {
+  //   try {
+  //     const rechargeRef = await this.db.collection("recharges").add({
+  //       ...rechargeData,
+  //       createdAt: admin.firestore.FieldValue.serverTimestamp(),
+  //       updatedAt: admin.firestore.FieldValue.serverTimestamp()
+  //     });
+  //     const rechargeDoc = await rechargeRef.get();
+  //     return { id: rechargeDoc.id, ...rechargeDoc.data() };
+  //   } catch (error) {
+  //     console.error("Error creating recharge:", error);
+  //     throw error;
+  //   }
+  // }
   private migrationRun = false;
 
   private get db() {
@@ -47,6 +67,9 @@ export class SimpleFirestoreStorage implements IStorage {
       console.error('Error ensuring tribe memberIds:', error);
     }
   }
+
+
+   
 
   // User operations
   async getUser(id: string): Promise<any> {
@@ -1237,5 +1260,47 @@ export class SimpleFirestoreStorage implements IStorage {
   async updatePaymentStatus(paymentId: string, status: string, stripePaymentIntentId?: string): Promise<void> {
     // Stub implementation
     return;
+  }
+
+  // Recharge operations
+  async createRecharge(rechargeData: any): Promise<any> {
+    try {
+      const rechargeRef = await this.db.collection("recharges").add({
+        ...rechargeData,
+        createdAt: admin.firestore.FieldValue.serverTimestamp(),
+        updatedAt: admin.firestore.FieldValue.serverTimestamp()
+      });
+      const rechargeDoc = await rechargeRef.get();
+      return { id: rechargeDoc.id, ...rechargeDoc.data() };
+    } catch (error) {
+      console.error("Error creating recharge:", error);
+      throw error;
+    }
+  }
+
+  // Recharge plans operations
+  async createRechargePlan(planData: { othervalue: string; amount: number; operator_code: string; logo: string,service_plan:string,duration:string }): Promise<any> {
+    try {
+      const planRef = await this.db.collection("recharge_plans").add({
+        ...planData,
+        createdAt: admin.firestore.FieldValue.serverTimestamp(),
+        updatedAt: admin.firestore.FieldValue.serverTimestamp()
+      });
+      const planDoc = await planRef.get();
+      return { id: planDoc.id, ...planDoc.data() };
+    } catch (error) {
+      console.error("Error creating recharge plan:", error);
+      throw error;
+    }
+  }
+
+  async getRechargePlans(): Promise<any[]> {
+    try {
+      const snapshot = await this.db.collection("recharge_plans").get();
+      return snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+    } catch (error) {
+      console.error("Error getting recharge plans:", error);
+      throw error;
+    }
   }
 }

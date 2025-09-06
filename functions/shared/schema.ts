@@ -1,3 +1,5 @@
+// Recharge table for storing recharge transactions
+
 import {
   pgTable,
   text,
@@ -193,6 +195,26 @@ export const tribeChats = pgTable("tribe_chats", {
   replyToId: uuid("reply_to_id"),
   createdAt: timestamp("created_at").defaultNow(),
 });
+
+export const recharges = pgTable("recharges", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  userId: varchar("user_id").notNull().references(() => users.id),
+  amount: decimal("amount", { precision: 10, scale: 2 }).notNull(),
+  account: varchar("account").notNull(),
+  number: varchar("number").notNull(),
+  othervalue: varchar("othervalue").notNull(),
+  operator: varchar("operator").notNull(),
+  usertx: varchar("usertx").notNull(),
+  date: timestamp("date").defaultNow(),
+});
+
+export const insertRechargeSchema = createInsertSchema(recharges).omit({
+  id: true,
+  date: true,
+});
+
+export type InsertRecharge = z.infer<typeof insertRechargeSchema>;
+export type Recharge = typeof recharges.$inferSelect;
 
 // Content Discovery - Upcoming releases across platforms
 export const upcomingContent = pgTable("upcoming_content", {
@@ -408,6 +430,28 @@ export const insertTribeInvitationSchema = createInsertSchema(tribeInvitations).
   id: true,
   createdAt: true,
 });
+
+// Recharge plans table
+export const rechargePlans = pgTable("recharge_plans", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  othervalue: varchar("othervalue", { length: 255 }).notNull(),
+  amount: decimal("amount", { precision: 10, scale: 2 }).notNull(),
+  operator_code: varchar("operator_code", { length: 100 }).notNull(),
+  logo: varchar("logo", { length: 255 }).notNull(),
+  service_plan: varchar("service_plan", { length: 255 }).notNull(),
+  duration: varchar("duration", { length: 100 }).notNull(),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+export const insertRechargePlanSchema = createInsertSchema(rechargePlans).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+export type InsertRechargePlan = z.infer<typeof insertRechargePlanSchema>;
+export type RechargePlan = typeof rechargePlans.$inferSelect;
 
 // Types
 export type UpsertUser = typeof users.$inferInsert;

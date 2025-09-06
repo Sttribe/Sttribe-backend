@@ -36,6 +36,93 @@ interface AuthenticatedRequest extends Request {
 }
 
 export async function registerRoutes(app: Express): Promise<Server> {
+  // Add recharge plan
+  app.post('/api/recharge-plans', async (req: Request, res: Response) => {
+    try {
+      const { othervalue, amount, operator_code, logo, service_plan, duration } = req.body;
+      if (!othervalue || !amount || !operator_code || !logo || !service_plan || !duration) {
+        return res.status(400).json({ message: 'Missing required fields' });
+      }
+      const plan = await storage.createRechargePlan({ othervalue, amount, operator_code, logo, service_plan, duration });
+      return res.json({ success: true, plan });
+    } catch (error: any) {
+      console.error('Error creating recharge plan:', error);
+      return res.status(500).json({ message: 'Failed to create recharge plan', error: error?.message || String(error) });
+    }
+  });
+
+  // Get all recharge plans
+  app.get('/api/recharge-plans', async (req: Request, res: Response) => {
+    try {
+      const plans = await storage.getRechargePlans();
+      return res.json({ success: true, plans });
+    } catch (error: any) {
+      console.error('Error getting recharge plans:', error);
+      return res.status(500).json({ message: 'Failed to get recharge plans', error: error?.message || String(error) });
+    }
+  });
+  // Recharge API route
+  app.post('/api/recharge', async (req: Request, res: Response) => {
+    try {
+      const { userId, amount, account, number, othervalue, operator } = req.body;
+      if (!userId || !amount || !account || !number || !othervalue || !operator) {
+        return res.status(400).json({ message: 'Missing required fields' });
+      }
+
+      // Generate a numeric usertx with at least 10 digits (number only)
+      // Use current timestamp and random digits to ensure uniqueness and length
+      let usertx = Date.now().toString();
+      if (usertx.length < 10) {
+        usertx = usertx.padEnd(10, Math.floor(Math.random() * 10 ** (10 - usertx.length)).toString());
+      }
+      // If still not 10 digits, pad with zeros
+      if (usertx.length < 10) {
+        usertx = usertx.padEnd(10, '0');
+      }
+
+      // Prepare external API params
+      const params = new URLSearchParams({
+        memberid: 'AP450845',
+        pin: 'FC1E05A0F0',
+        number,
+        operator,
+        circle: '1',
+        amount: amount.toString(),
+        usertx,
+        account,
+        othervalue,
+        othervalue1: '',
+        format: 'json',
+        RechargeMode: '1',
+      });
+
+  // Call the external recharge API using dynamic import for node-fetch (ESM compatible)
+  const fetch = (await import('node-fetch')).default;
+  const apiUrl = `https://cyrusrecharge.in/services_cyapi/recharge_cyapi.aspx?${params.toString()}`;
+  const apiRes = await fetch(apiUrl);
+  const apiData = await apiRes.json() as { status?: string; [key: string]: any };
+
+      if (apiData.status && apiData.status.toLowerCase() === 'success') {
+        // Store recharge info in DB only on success
+        await storage.createRecharge({
+          userId,
+          amount,
+          account,
+          number,
+          othervalue,
+          operator,
+          usertx,
+          date: new Date(),
+        });
+        return res.json({ success: true, message: 'Recharge successful', data: apiData });
+      } else {
+        return res.status(400).json({ success: false, message: 'Recharge failed', error: apiData });
+      }
+    } catch (error: any) {
+      console.error('Recharge error:', error);
+      return res.status(500).json({ message: 'Recharge error', error: error?.message || String(error) });
+    }
+  });
   // Create user with phone number
   app.post('/api/user', async (req: Request, res: Response) => {
     try {
