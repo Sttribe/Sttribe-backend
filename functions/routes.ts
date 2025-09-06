@@ -36,6 +36,30 @@ interface AuthenticatedRequest extends Request {
 }
 
 export async function registerRoutes(app: Express): Promise<Server> {
+  // Create user with phone number
+  app.post('/api/user', async (req: Request, res: Response) => {
+    try {
+      const { phoneNumber, email, firstName, lastName, profileImageUrl } = req.body;
+      if (!phoneNumber) {
+        return res.status(400).json({ message: 'Phone number is required' });
+      }
+      // Generate a user ID (could use phone number or a UUID)
+      const userId = `phone_${phoneNumber}`;
+      // Create or update user
+      await storage.upsertUser({
+        id: userId,
+        phoneNumber,
+        email: email || null,
+        firstName: firstName || '',
+        lastName: lastName || '',
+        profileImageUrl: profileImageUrl || '',
+      });
+      return res.json({ success: true, message: 'User created/updated successfully', userId });
+    } catch (error) {
+      console.error('Error creating user with phone number:', error);
+      return res.status(500).json({ message: 'Failed to create user' });
+    }
+  });
   // Refund API route (public, can be called from other websites)
   app.post("/api/refund", refundHandler);
   // Initialize OTT Service Manager

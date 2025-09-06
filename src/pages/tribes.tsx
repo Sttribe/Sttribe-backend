@@ -723,7 +723,7 @@ useEffect(() => {
                                                         paymentIds: [/* array of payment IDs, or leave empty if not applicable */],
                                                         subscriptionId: sub.id,
                                                         userId: user?.uid,
-                                                        amount:orderData.amount*100
+                                                        amount:(orderData.amount/100).toFixed(2),
                                                       });
 
 
