@@ -1,3 +1,4 @@
+
 import { refundHandler } from "./refunds";
 /* eslint-disable @typescript-eslint/no-unused-vars */
 /* eslint-disable no-case-declarations */
@@ -3356,6 +3357,62 @@ Start connecting with your tribe now.
     }
   });
 
+
+   app.post("/api/recharge/razorpay/verify-payment", verifyFirebaseToken, async (req: Request, res: Response) => {
+    try {
+      const { 
+        razorpay_order_id, 
+        razorpay_payment_id, 
+        razorpay_signature,
+        userId,
+        Mobilenumber,
+        serviceType,
+        email,
+        amount
+      } = req.body;
+      // const userId = (req as AuthenticatedRequest).user.uid;
+
+      console.log('Payment verification request:', { razorpay_order_id, razorpay_payment_id });
+
+      // Verify payment signature
+      const isValidPayment = verifyRazorpayPayment(
+        razorpay_order_id,
+        razorpay_payment_id,
+        razorpay_signature
+      );
+      
+      if (!isValidPayment) {
+        console.log('Payment signature verification failed');
+        return res.status(400).json({ message: "Payment verification failed" });
+      }
+      if(isValidPayment){
+        await storage.createPayment({
+            userId: userId,
+            amount: amount.toString(),
+            status: "paid",
+            dueDate: new Date(),
+            stripePaymentIntentId: razorpay_payment_id,
+            Mobilenumber: Mobilenumber||null,
+            email: email||null,
+            serviceType: serviceType||null,
+          });
+      }
+
+      // below code is not woeking as we are not sending pendindg payment ids from frontend, It was there so I have not touched this
+
+      // Update payment status for the provided payment IDs
+ 
+      return res.json({ 
+        success: true, 
+        message: "Payment verified successfully",
+        paymentId: razorpay_payment_id 
+      });
+    } catch (error: any) {
+      console.error("Error verifying Razorpay payment:", error);
+      return res.status(500).json({ message: "Payment verification failed" });
+    }
+  });
+
   // Legacy payment confirmation endpoint
   // app.post("/api/confirm-payment", verifyFirebaseToken, async (req: Request, res: Response) => {
   //   try {
@@ -4756,6 +4813,41 @@ Start connecting with your tribe now.
         currency: razorpayOrder.currency,
         subscription: subscription,
         tribeId: tribeId,
+        memberId: memberId
+      });
+    } catch (error) {
+      console.error("Error creating member payment order:", error);
+      return res.status(500).json({ message: "Failed to create payment order" });
+    }
+  });
+
+
+  app.post('/api/recharge-payment', verifyFirebaseToken, async (req: Request, res: Response) => {
+    try {
+      const userId = (req as AuthenticatedRequest).user.uid;
+      const {  memberId, amount } = req.body;
+
+      
+
+      // Create Razorpay order for member payment with tribe linking
+      const razorpayOrder = await razorpay.orders.create({
+        amount: Math.round(parseFloat(amount) * 100), // Convert to paise
+        currency: 'INR',
+        receipt: `recharge_${memberId}}`,
+        notes: {
+          userId,
+          memberId,
+          paymentType: 'member_subscription',
+          memberAmount: amount
+        }
+      });
+
+      // console.log(`Created Razorpay order: ${razorpayOrder.id} for tribe ${tribeId}`);
+
+      return res.json({
+        orderId: razorpayOrder.id,
+        amount: razorpayOrder.amount,
+        currency: razorpayOrder.currency,
         memberId: memberId
       });
     } catch (error) {

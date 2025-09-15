@@ -5,6 +5,7 @@ import crypto from 'crypto';
 export const razorpayConfig = {
   key_id: process.env.RAZORPAY_LIVE_KEY_ID || "rzp_live_X0DThqji57CiSM",
   key_secret: process.env.RAZORPAY_LIVE_KEY_SECRET || "XXUIb9BvuGqvY8vVssArU0rv"
+
 };
 
 // Log configuration for debugging (without exposing secrets)
