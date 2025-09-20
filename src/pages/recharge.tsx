@@ -15,6 +15,7 @@ import { Smartphone, Tv, Zap, Droplets, Wifi, Shield, CreditCard, GraduationCap,
 import { RechargeServiceCard } from '../components/recharge-service-card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../components/ui/table';
 import { useAuth } from '../hooks/useAuth';
+import { sub } from 'date-fns';
 
 interface ServiceBucket {
   name: string;
@@ -47,12 +48,16 @@ export default function RechargePage() {
     amount: '',
     circle: '',
     accountNumber: '',
-    serviceType: 'mobile'
+    serviceType: 'mobile',
+    subscriptionId: '',
+    othervalue:""
   });
   const [costBreakdown, setCostBreakdown] = useState<any>(null);
   const [availablePlans, setAvailablePlans] = useState<any[]>([]);
+  const [selectedPlan, setSelectedPlan] = useState<any>(null);
 
   // Fetch available services
+  console.log(rechargeForm,"rechargeForm")
   const { data: services } = useQuery<RechargeServices>({
     queryKey: ['/api/recharge/services'],
     queryFn: async () => {
@@ -187,6 +192,7 @@ export default function RechargePage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     // 1. Create Razorpay order via backend
+    console.log("jjd",rechargeForm)
     try {
       const orderResponse = await apiRequest("POST", "/api/recharge-payment", {
         amount: rechargeForm.amount,
@@ -210,7 +216,7 @@ export default function RechargePage() {
           handler: async (response: any) => {
             try {
               // 3. Verify payment
-              await apiRequest("POST", "/api/recharge/razorpay/verify-payment", {
+              const verifyResponse = await apiRequest("POST", "/api/recharge/razorpay/verify-payment", {
                 razorpay_order_id: orderData.orderId,
                 razorpay_payment_id: response.razorpay_payment_id,
                 razorpay_signature: response.razorpay_signature,
@@ -218,11 +224,25 @@ export default function RechargePage() {
                 serviceType: rechargeForm.serviceType,
                 number: rechargeForm.number,
                 email: user?.email,
-                userId: user?.uid
+                userId: user?.uid,
+                subscriptionId: selectedPlan?.id || rechargeForm.accountNumber
               });
+              const verifyData = await verifyResponse.json();
+              
+              // 4. Process recharge after successful payment
+              await apiRequest("POST", "/api/recharge", {
+                userId: user?.uid,
+                amount: rechargeForm.amount,
+                account: rechargeForm.accountNumber || rechargeForm.number,
+                number: rechargeForm.number,
+                othervalue: selectedPlan?.othervalue || rechargeForm.serviceType,
+                operator: rechargeForm.operator,
+                paymentId: verifyData.paymentId
+              });
+              
               toast({
                 title: "Payment Successful!",
-                description: "Your recharge will be processed.",
+                description: "Your recharge has been processed successfully.",
               });
               // 4. Call recharge API (if needed, or backend can handle after verification)
               // rechargeMutation.mutate(rechargeForm);
@@ -233,8 +253,11 @@ export default function RechargePage() {
                 amount: '',
                 circle: '',
                 accountNumber: '',
-                serviceType: 'mobile'
+                serviceType: 'mobile',
+                subscriptionId: '',
+                othervalue: ''
               });
+              setSelectedPlan(null);
             } catch (error: any) {
               toast({
                 title: "Payment verification failed",
@@ -339,15 +362,17 @@ export default function RechargePage() {
               {rechargePlans
                 .filter((plan: any) => (selectedTab === 'mobile' ? plan.service_plan?.toLowerCase() === 'mobile' : plan.service_plan?.toLowerCase() === 'ott'))
                 .map((plan: any, idx: number) => (
+                  console.log(plan,"plan"),
                   <Card key={idx} className="hover:shadow-lg transition-shadow cursor-pointer" onClick={() => {
                     setSelectedService(plan.service_plan);
+                    setSelectedPlan(plan);
                     setRechargeForm(prev => ({
                       ...prev,
                       operator: plan.operator_code,
                       amount: plan.amount,
                       serviceType: plan.service_plan?.toLowerCase() || selectedTab,
-                      number: '',
-                      accountNumber: ''
+                      subscriptionId: plan.id,
+                      othervalue:plan.othervalue
                     }));
                   }}>
                     <CardContent className="p-4 flex flex-col items-center">
@@ -399,11 +424,14 @@ export default function RechargePage() {
                 <Card key={idx} className="hover:shadow-lg transition-shadow cursor-pointer" onClick={() => {
                   setSelectedTab(plan.service_plan?.toLowerCase() || 'ott');
                   setSelectedService(plan.service_plan);
+                  setSelectedPlan(plan);
                   setRechargeForm(prev => ({
                     ...prev,
                     operator: plan.operator_code,
                     amount: plan.amount,
-                    serviceType: plan.service_plan?.toLowerCase() || 'ott'
+                    serviceType: plan.service_plan?.toLowerCase() || 'ott',
+                    subscriptionId: plan.id,
+                    othervalue: plan.othervalue
                   }));
                   // Scroll to form
                   document.querySelector('form')?.scrollIntoView({ behavior: 'smooth' });

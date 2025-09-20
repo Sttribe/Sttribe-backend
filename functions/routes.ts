@@ -65,7 +65,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Recharge API route
   app.post('/api/recharge', async (req: Request, res: Response) => {
     try {
-      const { userId, amount, account, number, othervalue, operator } = req.body;
+      const { userId, amount, account, number, othervalue, operator, paymentId } = req.body;
       if (!userId || !amount || !account || !number || !othervalue || !operator) {
         return res.status(400).json({ message: 'Missing required fields' });
       }
@@ -113,6 +113,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
           othervalue,
           operator,
           usertx,
+          paymentId: paymentId || null,
           date: new Date(),
         });
         return res.json({ success: true, message: 'Recharge successful', data: apiData });
@@ -3368,7 +3369,8 @@ Start connecting with your tribe now.
         Mobilenumber,
         serviceType,
         email,
-        amount
+        amount,
+        subscriptionId
       } = req.body;
       // const userId = (req as AuthenticatedRequest).user.uid;
 
@@ -3380,13 +3382,13 @@ Start connecting with your tribe now.
         razorpay_payment_id,
         razorpay_signature
       );
-      
+      let paymentResult
       if (!isValidPayment) {
         console.log('Payment signature verification failed');
         return res.status(400).json({ message: "Payment verification failed" });
       }
       if(isValidPayment){
-        await storage.createPayment({
+        paymentResult = await storage.createPayment({
             userId: userId,
             amount: amount.toString(),
             status: "paid",
@@ -3395,17 +3397,14 @@ Start connecting with your tribe now.
             Mobilenumber: Mobilenumber||null,
             email: email||null,
             serviceType: serviceType||null,
+            subscriptionId: subscriptionId||null
           });
       }
 
-      // below code is not woeking as we are not sending pendindg payment ids from frontend, It was there so I have not touched this
-
-      // Update payment status for the provided payment IDs
- 
       return res.json({ 
         success: true, 
         message: "Payment verified successfully",
-        paymentId: razorpay_payment_id 
+        paymentId: paymentResult?.id || null
       });
     } catch (error: any) {
       console.error("Error verifying Razorpay payment:", error);

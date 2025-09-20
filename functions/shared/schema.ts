@@ -205,6 +205,7 @@ export const recharges = pgTable("recharges", {
   othervalue: varchar("othervalue").notNull(),
   operator: varchar("operator").notNull(),
   usertx: varchar("usertx").notNull(),
+  paymentId: varchar("payment_id"),
   date: timestamp("date").defaultNow(),
 });
 
