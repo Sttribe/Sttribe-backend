@@ -308,7 +308,7 @@ export function EnhancedTribeOttSelection({
           };
           // console.log('Order created successfully:', orderData);
 
-          const razorpayKey = "rzp_live_X0DThqji57CiSM";
+          const razorpayKey = "rzp_live_RPrSOy1pADkWRe";
        
           
           // console.log('RAZORPAY DEBUG - Order Response:', orderData);

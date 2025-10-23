@@ -55,6 +55,8 @@ export default function RechargePage() {
   const [costBreakdown, setCostBreakdown] = useState<any>(null);
   const [availablePlans, setAvailablePlans] = useState<any[]>([]);
   const [selectedPlan, setSelectedPlan] = useState<any>(null);
+  const [isProcessing, setIsProcessing] = useState(false);
+  const [processResult, setProcessResult] = useState<{type: 'success' | 'error', message: string} | null>(null);
 
   // Fetch available services
   console.log(rechargeForm,"rechargeForm")
@@ -66,27 +68,21 @@ export default function RechargePage() {
     }
   });
 
-  // Fetch operators for selected service
+  // Fetch operators for mobile services
   const { data: operators } = useQuery({
-    queryKey: ['/api/recharge/operators', selectedTab],
+    queryKey: ['/api/recharge/operators/mobile'],
     queryFn: async () => {
-      const response = await apiRequest('GET', `/api/recharge/operators/${selectedTab}`);
+      const response = await apiRequest('GET', '/api/recharge/operators/mobile');
       return response.json();
     },
-    enabled: !!selectedTab,
-    onSuccess: (data) => {
-      console.log('Operators data:', data);
-    },
-    onError: (error) => {
-      console.error('Error fetching operators:', error);
-    }
+    enabled: selectedTab === 'mobile'
   });
 
   // Fetch circles for mobile services
   const { data: circles } = useQuery({
-    queryKey: ['/api/recharge/circles'],
+    queryKey: ['/api/recharge/circles/mobile'],
     queryFn: async () => {
-      const response = await apiRequest('GET', '/api/recharge/circles');
+      const response = await apiRequest('GET', '/api/recharge/circles/mobile');
       return response.json();
     },
     enabled: selectedTab === 'mobile'
@@ -207,13 +203,14 @@ export default function RechargePage() {
       if (orderData.orderId) {
         // 2. Open Razorpay modal
         const options = {
-          key: "rzp_test_fra3RAroBWpMqJ",
+          key: "rzp_live_RPrSOy1pADkWRe",
           amount: orderData.amount,
           currency: orderData.currency,
           name: "Sttribe - Ebirtts Technologies Pvt Ltd",
           description: `Recharge payment for ${rechargeForm.serviceType}`,
           order_id: orderData.orderId,
           handler: async (response: any) => {
+            setIsProcessing(true);
             try {
               // 3. Verify payment
               const verifyResponse = await apiRequest("POST", "/api/recharge/razorpay/verify-payment", {
@@ -230,22 +227,42 @@ export default function RechargePage() {
               const verifyData = await verifyResponse.json();
               
               // 4. Process recharge after successful payment
-              await apiRequest("POST", "/api/recharge", {
-                userId: user?.uid,
-                amount: rechargeForm.amount,
-                account: rechargeForm.accountNumber || rechargeForm.number,
-                number: rechargeForm.number,
-                othervalue: selectedPlan?.othervalue || rechargeForm.serviceType,
-                operator: rechargeForm.operator,
-                paymentId: verifyData.paymentId
-              });
+              let rechargeResponse;
+              if (rechargeForm.serviceType === 'mobile') {
+                rechargeResponse = await apiRequest("POST", "/api/mobile-recharge", {
+                  userId: user?.uid,
+                  number: rechargeForm.number,
+                  circle: rechargeForm.circle,
+                  operator: rechargeForm.operator,
+                  amount: rechargeForm.amount,
+                  paymentId: verifyData.paymentId
+                });
+              } else {
+                rechargeResponse = await apiRequest("POST", "/api/recharge", {
+                  userId: user?.uid,
+                  amount: rechargeForm.amount,
+                  account: rechargeForm.accountNumber || rechargeForm.number,
+                  number: rechargeForm.number ||rechargeForm.accountNumber,
+                  othervalue: selectedPlan?.othervalue || rechargeForm.serviceType,
+                  operator: rechargeForm.operator,
+                  paymentId: verifyData.paymentId
+                });
+              }
               
-              toast({
-                title: "Payment Successful!",
-                description: "Your recharge has been processed successfully.",
-              });
-              // 4. Call recharge API (if needed, or backend can handle after verification)
-              // rechargeMutation.mutate(rechargeForm);
+              const rechargeData = await rechargeResponse.json();
+              
+              if (rechargeData.success) {
+                setProcessResult({
+                  type: 'success',
+                  message: 'Recharge completed successfully! Your account has been recharged.'
+                });
+              } else {
+                setProcessResult({
+                  type: 'error',
+                  message: rechargeData.message || 'Recharge failed. Please contact support.'
+                });
+              }
+              
               setSelectedService("");
               setRechargeForm({
                 operator: '',
@@ -259,11 +276,12 @@ export default function RechargePage() {
               });
               setSelectedPlan(null);
             } catch (error: any) {
-              toast({
-                title: "Payment verification failed",
-                description: error.message || "Please contact support.",
-                variant: "destructive",
+              setProcessResult({
+                type: 'error',
+                message: error.message || 'Payment verification failed. Please contact support.'
               });
+            } finally {
+              setIsProcessing(false);
             }
           },
           prefill: {
@@ -338,118 +356,293 @@ export default function RechargePage() {
           </div>
         )}
 
-        {/* Tabs for Mobile and OTT Plans */}
+        {/* Tabs for Mobile and OTT */}
         <div className="mt-12">
-          <h2 className="text-2xl font-semibold text-black mb-4">Recharge Plans</h2>
+          <h2 className="text-2xl font-semibold text-black mb-4">Recharge & Bill Payments</h2>
           <div className="mb-6 flex gap-4">
             <button
-              className={`px-4 py-2 rounded font-semibold ${selectedTab === 'mobile' ? 'bg-blue-600 text-white' : 'bg-gray-200 text-black'}`}
-              onClick={() => { setSelectedTab('mobile'); setSelectedService(''); }}
+              className={`px-6 py-3 rounded-lg font-semibold transition-colors ${selectedTab === 'mobile' ? 'bg-blue-600 text-white shadow-lg' : 'bg-white text-gray-700 border border-gray-300 hover:bg-gray-50'}`}
+              onClick={() => { setSelectedTab('mobile'); setSelectedService(''); setSelectedPlan(null); }}
             >
-              Mobile
+              📱 Mobile Recharge
             </button>
             <button
-              className={`px-4 py-2 rounded font-semibold ${selectedTab === 'ott' ? 'bg-blue-600 text-white' : 'bg-gray-200 text-black'}`}
-              onClick={() => { setSelectedTab('ott'); setSelectedService(''); }}
+              className={`px-6 py-3 rounded-lg font-semibold transition-colors ${selectedTab === 'ott' ? 'bg-blue-600 text-white shadow-lg' : 'bg-white text-gray-700 border border-gray-300 hover:bg-gray-50'}`}
+              onClick={() => { setSelectedTab('ott'); setSelectedService(''); setSelectedPlan(null); }}
             >
-              OTT
+              📺 OTT Subscriptions
             </button>
           </div>
-          {isPlansLoading ? (
-            <div className="text-gray-500">Loading plans...</div>
-          ) : rechargePlans?.length > 0 ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-              {rechargePlans
-                .filter((plan: any) => (selectedTab === 'mobile' ? plan.service_plan?.toLowerCase() === 'mobile' : plan.service_plan?.toLowerCase() === 'ott'))
-                .map((plan: any, idx: number) => (
-                  console.log(plan,"plan"),
-                  <Card key={idx} className="hover:shadow-lg transition-shadow cursor-pointer" onClick={() => {
-                    setSelectedService(plan.service_plan);
-                    setSelectedPlan(plan);
-                    setRechargeForm(prev => ({
-                      ...prev,
-                      operator: plan.operator_code,
-                      amount: plan.amount,
-                      serviceType: plan.service_plan?.toLowerCase() || selectedTab,
-                      subscriptionId: plan.id,
-                      othervalue:plan.othervalue
-                    }));
-                  }}>
-                    <CardContent className="p-4 flex flex-col items-center">
-                      <img src={plan.logo} alt={plan.service_plan} className="h-12 mb-2" />
-                      <h3 className="font-semibold text-black text-lg mb-1">{plan.service_plan}</h3>
-                      <div className="text-blue-600 font-bold text-xl mb-1">₹{plan.amount}</div>
-                      <div className="text-xs text-gray-500 mb-2">{plan.duration}</div>
-                      <div className="text-sm text-gray-700 text-center mb-2">{plan.othervalue}</div>
-                    </CardContent>
-                  </Card>
-                ))}
+          
+          {/* Mobile Recharge Form */}
+          {selectedTab === 'mobile' && (
+            <div className="max-w-lg mx-auto bg-white rounded-xl shadow-lg p-8">
+              <div className="text-center mb-6">
+                <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                  <Smartphone className="w-8 h-8 text-blue-600" />
+                </div>
+                <h3 className="text-xl font-bold text-gray-900">Mobile Recharge</h3>
+                <p className="text-gray-600">Recharge your mobile instantly</p>
+              </div>
+              
+              <form onSubmit={handleSubmit} className="space-y-5">
+                <div>
+                  <Label className="text-sm font-medium text-gray-700 mb-2 block">Select Operator</Label>
+                  <Select value={rechargeForm.operator} onValueChange={(value) => handleFormChange('operator', value)}>
+                    <SelectTrigger className="h-12">
+                      <SelectValue placeholder="Choose your operator" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {operators?.operators?.map((op: any) => (
+                        <SelectItem key={op.OperatorCode} value={op.OperatorCode}>
+                          {op.OperatorName}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+                
+                <div>
+                  <Label className="text-sm font-medium text-gray-700 mb-2 block">Select Circle</Label>
+                  <Select value={rechargeForm.circle} onValueChange={(value) => handleFormChange('circle', value)}>
+                    <SelectTrigger className="h-12">
+                      <SelectValue placeholder="Choose your circle" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {circles?.circles?.map((circle: any) => (
+                        <SelectItem key={circle.circlecode} value={circle.circlecode}>
+                          {circle.circlename}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+                
+                <div>
+                  <Label className="text-sm font-medium text-gray-700 mb-2 block">Mobile Number</Label>
+                  <Input
+                    className="h-12"
+                    value={rechargeForm.number}
+                    onChange={e => handleFormChange('number', e.target.value)}
+                    placeholder="Enter 10-digit mobile number"
+                    maxLength={10}
+                    required
+                  />
+                </div>
+                
+                <div>
+                  <Label className="text-sm font-medium text-gray-700 mb-2 block">Recharge Amount</Label>
+                  <Input
+                    className="h-12"
+                    type="number"
+                    value={rechargeForm.amount}
+                    onChange={e => handleFormChange('amount', e.target.value)}
+                    placeholder="Enter amount (₹10 - ₹10000)"
+                    min="10"
+                    max="10000"
+                    required
+                  />
+                </div>
+                
+                <Button
+                  type="submit"
+                  className="w-full h-12 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white font-semibold rounded-lg shadow-lg transition-all"
+                  disabled={!rechargeForm.operator || !rechargeForm.circle || !rechargeForm.number || !rechargeForm.amount}
+                >
+                  💳 Pay ₹{rechargeForm.amount || '0'}
+                </Button>
+              </form>
             </div>
-          ) : (
-            <div className="text-gray-500">No plans found.</div>
+          )}
+          
+          {/* OTT Plans */}
+          {selectedTab === 'ott' && (
+            <div className="space-y-8">
+              <div className="text-center">
+                <div className="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                  <Tv className="w-8 h-8 text-purple-600" />
+                </div>
+                <h3 className="text-xl font-bold text-gray-900 mb-2">OTT Subscriptions</h3>
+                <p className="text-gray-600">Choose your favorite streaming service</p>
+              </div>
+              
+              {isPlansLoading ? (
+                <div className="flex justify-center items-center py-12">
+                  <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
+                  <span className="ml-3 text-gray-600">Loading plans...</span>
+                </div>
+              ) : rechargePlans?.length > 0 ? (
+                <>
+                  {console.log('All plans:', rechargePlans) || null}
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                  {rechargePlans
+                    .filter((plan: any) => {
+                      const servicePlan = plan.service_plan?.toLowerCase() || '';
+                      const operatorCode = plan.operator_code?.toLowerCase() || '';
+                      
+                      // Include OTT/streaming services
+                      const isOTT = servicePlan.includes('hotstar') || servicePlan.includes('amazon') || 
+                                   servicePlan.includes('sony') || servicePlan.includes('netflix') ||
+                                   servicePlan.includes('zee') || servicePlan.includes('prime') ||
+                                   operatorCode.includes('ind'); // Most OTT plans have IND operator codes
+                      
+                      // Exclude mobile recharge plans
+                      const isMobile = servicePlan.includes('gb/day') || servicePlan.includes('28 days') ||
+                                      operatorCode === 'jio' || operatorCode === 'airtel' || 
+                                      operatorCode === 'vi' || operatorCode === 'bsnl';
+                      
+                      console.log(`Plan: ${plan.service_plan}, isOTT: ${isOTT}, isMobile: ${isMobile}`);
+                      return isOTT && !isMobile;
+                    })
+                    .map((plan: any, idx: number) => (
+                      <Card key={idx} className="hover:shadow-xl transition-all cursor-pointer transform hover:-translate-y-1 hover:scale-105" onClick={() => {
+                        setSelectedService(plan.service_plan);
+                        setSelectedPlan(plan);
+                        setRechargeForm(prev => ({
+                          ...prev,
+                          operator: plan.operator_code,
+                          amount: plan.amount,
+                          serviceType: plan.service_plan?.toLowerCase() || selectedTab,
+                          subscriptionId: plan.id,
+                          othervalue: plan.othervalue,
+                          accountNumber: '' // Reset account number
+                        }));
+                      }}>
+                        <CardContent className="p-6 flex flex-col items-center text-center">
+                          <div className="w-16 h-16 bg-gray-100 rounded-lg flex items-center justify-center mb-4">
+                            <img src={plan.logo} alt={plan.service_plan} className="h-12 w-12 object-contain" />
+                          </div>
+                          <h3 className="font-bold text-gray-900 text-lg mb-2">{plan.service_plan}</h3>
+                          <div className="text-blue-600 font-bold text-2xl mb-1">₹{plan.amount}</div>
+                          <div className="text-sm text-gray-500 mb-3">{plan.duration}</div>
+                          <div className="text-sm text-gray-700 leading-relaxed">{plan.othervalue}</div>
+                          {selectedPlan?.id === plan.id && (
+                            <div className="mt-3 px-3 py-1 bg-blue-100 text-blue-700 text-xs font-medium rounded-full">
+                              Selected
+                            </div>
+                          )}
+                        </CardContent>
+                      </Card>
+                    ))}
+                </div>
+                </>
+              ) : (
+                <div className="text-center py-12">
+                  <div className="text-gray-400 text-lg mb-2">📺</div>
+                  <div className="text-gray-500">No OTT plans available</div>
+                </div>
+              )}
+            </div>
           )}
         </div>
 
-        {/* After plan selection, show input for number/email and payment button */}
-        {selectedService && (
-          <div className="mt-8 max-w-md mx-auto bg-white rounded-lg shadow p-6">
-            <h3 className="text-lg font-semibold mb-4">Enter your {selectedTab === 'ott' ? 'Account ID/Email' : 'Mobile Number'}</h3>
-            <form onSubmit={handleSubmit} className="space-y-4">
-              <Input
-                id="number"
-                value={selectedTab === 'ott' ? rechargeForm.accountNumber : rechargeForm.number}
-                onChange={e => handleFormChange(selectedTab === 'ott' ? 'accountNumber' : 'number', e.target.value)}
-                placeholder={selectedTab === 'ott' ? 'Enter account ID or email' : 'Enter mobile number'}
-                required
-              />
-              <Button
-                type="submit"
-                className="w-full bg-blue-600 hover:bg-blue-700"
-                disabled={rechargeMutation.isPending || !(selectedTab === 'ott' ? rechargeForm.accountNumber : rechargeForm.number)}
-              >
-                {rechargeMutation.isPending ? 'Processing...' : `Pay ₹${rechargeForm.amount}`}
-              </Button>
-            </form>
+        {/* OTT Account Details Modal */}
+        {selectedService && selectedTab === 'ott' && selectedPlan && (
+          <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+            <div className="bg-white rounded-2xl shadow-2xl max-w-md w-full max-h-[90vh] overflow-y-auto">
+              {/* Modal Header */}
+              <div className="sticky top-0 bg-white rounded-t-2xl border-b border-gray-200 p-6">
+                <div className="flex items-center justify-between">
+                  <h2 className="text-xl font-bold text-gray-900">Complete Subscription</h2>
+                  <button
+                    onClick={() => {
+                      setSelectedService('');
+                      setSelectedPlan(null);
+                      setRechargeForm(prev => ({ ...prev, accountNumber: '' }));
+                    }}
+                    className="w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center transition-colors"
+                  >
+                    <svg className="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+              
+              {/* Modal Content */}
+              <div className="p-6">
+                <div className="text-center mb-6">
+                  <div className="w-20 h-20 bg-gray-100 rounded-xl flex items-center justify-center mx-auto mb-4">
+                    <img src={selectedPlan.logo} alt={selectedPlan.service_plan} className="h-14 w-14 object-contain" />
+                  </div>
+                  <h3 className="text-2xl font-bold text-gray-900 mb-1">{selectedPlan.service_plan}</h3>
+                  <p className="text-lg text-purple-600 font-semibold">₹{selectedPlan.amount} • {selectedPlan.duration}</p>
+                  <p className="text-sm text-gray-600 mt-2">{selectedPlan.othervalue}</p>
+                </div>
+                
+                <form onSubmit={handleSubmit} className="space-y-6">
+                  <div>
+                    <Label className="text-sm font-semibold text-gray-800 mb-3 block">
+                      {selectedPlan.service_plan?.toLowerCase().includes('netflix') ? '🎥 Netflix Email/Phone' :
+                       selectedPlan.service_plan?.toLowerCase().includes('amazon') ? '📦 Amazon Account Email/Phone' :
+                       selectedPlan.service_plan?.toLowerCase().includes('hotstar') ? '⭐ Hotstar Email/Phone' :
+                       selectedPlan.service_plan?.toLowerCase().includes('jio') ? '📱 JioCinema Phone Number' :
+                       selectedPlan.service_plan?.toLowerCase().includes('zee') ? '🎨 Zee5 Email/Phone' :
+                       selectedPlan.service_plan?.toLowerCase().includes('sony') ? '🎦 SonyLIV Email/Phone' :
+                       '📱 Account Email/Phone Number'}
+                    </Label>
+                    <Input
+                      className="h-14 text-lg border-2 border-gray-200 focus:border-purple-500 rounded-xl"
+                      value={rechargeForm.accountNumber}
+                      onChange={e => handleFormChange('accountNumber', e.target.value)}
+                      placeholder={selectedPlan.service_plan?.toLowerCase().includes('jio') ? 'Enter phone number' : 'Enter email or phone number'}
+                      required
+                      autoFocus
+                    />
+                    <p className="text-xs text-gray-500 mt-2 px-1">
+                      📝 Enter the {selectedPlan.service_plan?.toLowerCase().includes('jio') ? 'phone number' : 'email or phone number'} associated with your {selectedPlan.service_plan} account
+                    </p>
+                  </div>
+                  
+                  <div className="bg-gradient-to-r from-purple-50 to-blue-50 rounded-xl p-5 border border-purple-100">
+                    <h4 className="font-semibold text-gray-900 mb-3 flex items-center">
+                      📊 Order Summary
+                    </h4>
+                    <div className="space-y-2">
+                      <div className="flex justify-between items-center">
+                        <span className="text-gray-700">Service</span>
+                        <span className="font-medium text-gray-900">{selectedPlan.service_plan}</span>
+                      </div>
+                      <div className="flex justify-between items-center">
+                        <span className="text-gray-700">Duration</span>
+                        <span className="font-medium text-gray-900">{selectedPlan.duration}</span>
+                      </div>
+                      <div className="border-t border-purple-200 pt-2 mt-3">
+                        <div className="flex justify-between items-center">
+                          <span className="text-lg font-semibold text-gray-900">Total Amount</span>
+                          <span className="text-2xl font-bold text-purple-600">₹{selectedPlan.amount}</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div className="flex gap-3">
+                    <Button
+                      type="button"
+                      onClick={() => {
+                        setSelectedService('');
+                        setSelectedPlan(null);
+                        setRechargeForm(prev => ({ ...prev, accountNumber: '' }));
+                      }}
+                      className="flex-1 h-14 bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold rounded-xl transition-all"
+                    >
+                      Cancel
+                    </Button>
+                    <Button
+                      type="submit"
+                      className="flex-2 h-14 bg-gradient-to-r from-purple-600 to-purple-700 hover:from-purple-700 hover:to-purple-800 text-white font-bold rounded-xl shadow-lg transition-all transform hover:scale-105"
+                      disabled={!rechargeForm.accountNumber}
+                    >
+                      🎬 Subscribe Now
+                    </Button>
+                  </div>
+                </form>
+              </div>
+            </div>
           </div>
         )}
 
-        {/* Recharge Plans Section (all categories) */}
-        <div className="mt-12">
-          <h2 className="text-2xl font-semibold text-black mb-4">Recharge Plans</h2>
-          {isPlansLoading ? (
-            <div className="text-gray-500">Loading plans...</div>
-          ) : rechargePlans?.length > 0 ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-              {rechargePlans.map((plan: any, idx: number) => (
-                <Card key={idx} className="hover:shadow-lg transition-shadow cursor-pointer" onClick={() => {
-                  setSelectedTab(plan.service_plan?.toLowerCase() || 'ott');
-                  setSelectedService(plan.service_plan);
-                  setSelectedPlan(plan);
-                  setRechargeForm(prev => ({
-                    ...prev,
-                    operator: plan.operator_code,
-                    amount: plan.amount,
-                    serviceType: plan.service_plan?.toLowerCase() || 'ott',
-                    subscriptionId: plan.id,
-                    othervalue: plan.othervalue
-                  }));
-                  // Scroll to form
-                  document.querySelector('form')?.scrollIntoView({ behavior: 'smooth' });
-                }}>
-                  <CardContent className="p-4 flex flex-col items-center">
-                    <img src={plan.logo} alt={plan.service_plan} className="h-12 mb-2" />
-                    <h3 className="font-semibold text-black text-lg mb-1">{plan.service_plan}</h3>
-                    <div className="text-blue-600 font-bold text-xl mb-1">₹{plan.amount}</div>
-                    <div className="text-xs text-gray-500 mb-2">{plan.duration}</div>
-                    <div className="text-sm text-gray-700 text-center mb-2">{plan.othervalue}</div>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-          ) : (
-            <div className="text-gray-500">No plans found.</div>
-          )}
-        </div>
+
 
         {/* Popular OTT Services */}
         {services && (
@@ -472,6 +665,53 @@ export default function RechargePage() {
           </div>
         )}
       </div>
+      
+      {/* Loading Modal */}
+      {isProcessing && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+          <div className="bg-white rounded-lg p-8 max-w-sm mx-4 text-center">
+            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
+            <h3 className="text-lg font-semibold mb-2">Processing Recharge</h3>
+            <p className="text-gray-600">Please wait while we process your recharge...</p>
+          </div>
+        </div>
+      )}
+      
+      {/* Result Modal */}
+      {processResult && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+          <div className="bg-white rounded-lg p-8 max-w-sm mx-4 text-center">
+            <div className={`w-16 h-16 mx-auto mb-4 rounded-full flex items-center justify-center ${
+              processResult.type === 'success' ? 'bg-green-100' : 'bg-red-100'
+            }`}>
+              {processResult.type === 'success' ? (
+                <svg className="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                </svg>
+              ) : (
+                <svg className="w-8 h-8 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              )}
+            </div>
+            <h3 className={`text-lg font-semibold mb-2 ${
+              processResult.type === 'success' ? 'text-green-600' : 'text-red-600'
+            }`}>
+              {processResult.type === 'success' ? 'Success!' : 'Failed!'}
+            </h3>
+            <p className="text-gray-600 mb-6">{processResult.message}</p>
+            <Button
+              onClick={() => setProcessResult(null)}
+              className={`w-full ${
+                processResult.type === 'success' ? 'bg-green-600 hover:bg-green-700' : 'bg-red-600 hover:bg-red-700'
+              }`}
+            >
+              OK
+            </Button>
+          </div>
+        </div>
+      )}
+      
       <Footer />
     </div>
   );

@@ -192,7 +192,7 @@ export function ComprehensiveOttSelection({ tribeId, tribeName, children }: Comp
         }) as any;
 
         const options = {
-          key: "rzp_live_X0DThqji57CiSM",
+          key: "rzp_live_RPrSOy1pADkWRe",
           amount: orderResponse.amount,
           currency: orderResponse.currency,
           name: "STTribe",

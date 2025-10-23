@@ -707,7 +707,7 @@ useEffect(() => {
                                               if (orderData.orderId) {
                                                 // Open Razorpay payment modal
                                                 const options = {
-                                                  key:"rzp_live_X0DThqji57CiSM",
+                                                  key:"rzp_live_RPrSOy1pADkWRe",
                                                   amount: orderData.amount,
                                                   currency: orderData.currency,
                                                   name: "Sttribe - Ebirtts Technologies Pvt Ltd",

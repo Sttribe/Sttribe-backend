@@ -3,8 +3,8 @@ import crypto from 'crypto';
 
 // Razorpay configuration - using live keys for production
 export const razorpayConfig = {
-  key_id: process.env.RAZORPAY_LIVE_KEY_ID || "rzp_test_fra3RAroBWpMqJ",
-  key_secret: process.env.RAZORPAY_LIVE_KEY_SECRET || "7RrxlO3ZtvhBMCZUfdOYCYmc"
+  key_id: process.env.RAZORPAY_LIVE_KEY_ID || "rzp_live_RPrSOy1pADkWRe",
+  key_secret: process.env.RAZORPAY_LIVE_KEY_SECRET || "oinYwVJhGoIbriy4ToOjc6iw"
 
 };
 

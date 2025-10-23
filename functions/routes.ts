@@ -15,6 +15,7 @@ import admin from "firebase-admin";
 import { Request, Response } from "express";
 import { insertSubscriptionSchema, insertTribeSchema } from "./shared/schema";
 import {emailService} from "./emailService";
+import { mobileOperators,circles } from "./operators";
 // import { is } from "drizzle-orm";
 // import { duration } from "drizzle-orm/gel-core";
 // import { 
@@ -52,6 +53,33 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  
+
+  // Get mobile operators
+  app.get('/api/recharge/operators/mobile', async (req: Request, res: Response) => {
+    try {
+      return res.json({ 
+        success: true, 
+        operators: mobileOperators
+      });
+    } catch (error: any) {
+      console.error('Error getting mobile operators:', error);
+      return res.status(500).json({ message: 'Failed to get mobile operators', error: error?.message || String(error) });
+    }
+  });
+
+  app.get('/api/recharge/circles/mobile', async (req: Request, res: Response) => {
+    try {
+      return res.json({ 
+        success: true, 
+        circles: circles
+      });
+    } catch (error: any) {
+      console.error('Error getting mobile operators:', error);
+      return res.status(500).json({ message: 'Failed to get mobile operators', error: error?.message || String(error) });
+    }
+  });
+
   // Get all recharge plans
   app.get('/api/recharge-plans', async (req: Request, res: Response) => {
     try {
@@ -62,6 +90,111 @@ export async function registerRoutes(app: Express): Promise<Server> {
       return res.status(500).json({ message: 'Failed to get recharge plans', error: error?.message || String(error) });
     }
   });
+
+  app.post('/api/mobile-recharge', async (req: Request, res: Response) => {
+  try {
+    const { userId, number, circle, operator, amount, paymentId } = req.body;
+
+    // Validate payload
+    if (!userId || !number || !circle || !operator || !amount) {
+      return res.status(400).json({ message: 'Missing required fields' });
+    }
+
+    // Generate a numeric usertx (unique transaction ID, at least 10 digits)
+    let usertx = Date.now().toString();
+    if (usertx.length < 10) {
+      usertx = usertx.padEnd(
+        10,
+        Math.floor(Math.random() * 10 ** (10 - usertx.length)).toString()
+      );
+    }
+    if (usertx.length < 10) {
+      usertx = usertx.padEnd(10, '0');
+    }
+
+    // Prepare external API params
+    const params = new URLSearchParams({
+      memberid: 'AP450845',
+      pin: 'FC1E05A0F0',
+      number,
+      operator,
+      circle: circle.toString(),
+      amount: amount.toString(),
+      usertx,
+      format: 'json',
+      RechargeMode: '1',
+    });
+
+    // Call Cyrus recharge API
+    const apiUrl = `https://cyrusrecharge.in/services_cyapi/recharge_cyapi.aspx?${params.toString()}`;
+    const apiRes = await fetch(apiUrl);
+    const apiData = (await apiRes.json()) as {
+      Status?: string;
+      status?: string;
+      [key: string]: any;
+    };
+
+    // Check both 'Status' and 'status' fields for success
+    const statusValue = (apiData.Status || apiData.status || '').toString().trim().toLowerCase();
+    const isSuccess = statusValue === 'success';
+    
+    console.log('Mobile Recharge API Response:', JSON.stringify(apiData, null, 2));
+    console.log('Is Success:', isSuccess);
+    console.log('Status field:', apiData.Status);
+    console.log('status field:', apiData.status);
+
+    if (isSuccess) {
+      // Store recharge info in DB only on success
+      await storage.createRecharge({
+        userId,
+        amount,
+        account: number,   // You can map account = number if required
+        number,
+        mode: 'mobile',
+        ApiTransID:apiData.ApiTransID || '',
+         // or any descriptive value
+        operator,
+        usertx,
+        paymentId: paymentId || null,
+        date: new Date(),
+        status:"Success"
+      });
+
+      return res.json({
+        success: true,
+        message: 'Recharge successful',
+        data: apiData,
+      });
+    } else {
+      await storage.createRecharge({
+        userId,
+        amount,
+        account: number,   // You can map account = number if required
+        number,
+        mode: 'mobile',
+        ApiTransID:apiData.ApiTransID || '',
+         // or any descriptive value
+        operator,
+        usertx,
+        paymentId: paymentId || null,
+        date: new Date(),
+        status:"Failed"
+      });
+      return res.status(400).json({
+        success: false,
+        message: 'Recharge failed',
+        error: apiData,
+      });
+    }
+  } catch (error: any) {
+    console.error('Mobile recharge error:', error);
+    return res.status(500).json({
+      message: 'Recharge error',
+      error: error?.message || String(error),
+    });
+  }
+});
+
   // Recharge API route
   app.post('/api/recharge', async (req: Request, res: Response) => {
     try {
@@ -91,7 +224,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         amount: amount.toString(),
         usertx,
         account,
-        othervalue,
+        mode: 'mobile',
         othervalue1: '',
         format: 'json',
         RechargeMode: '1',
@@ -101,9 +234,18 @@ export async function registerRoutes(app: Express): Promise<Server> {
   const fetch = (await import('node-fetch')).default;
   const apiUrl = `https://cyrusrecharge.in/services_cyapi/recharge_cyapi.aspx?${params.toString()}`;
   const apiRes = await fetch(apiUrl);
-  const apiData = await apiRes.json() as { status?: string; [key: string]: any };
+  const apiData = await apiRes.json() as { Status?: string; status?: string; [key: string]: any };
 
-      if (apiData.status && apiData.status.toLowerCase() === 'success') {
+      // Check both 'Status' and 'status' fields for success
+      const statusValue = (apiData.Status || apiData.status || '').toString().trim().toLowerCase();
+      const isSuccess = statusValue === 'success';
+      
+      console.log('OTT Recharge API Response:', JSON.stringify(apiData, null, 2));
+      console.log('Is Success:', isSuccess);
+      console.log('Status field:', apiData.Status);
+      console.log('status field:', apiData.status);
+
+      if (isSuccess) {
         // Store recharge info in DB only on success
         await storage.createRecharge({
           userId,
@@ -113,15 +255,31 @@ export async function registerRoutes(app: Express): Promise<Server> {
           othervalue,
           operator,
           usertx,
+          ApiTransID:apiData.ApiTransID || '', 
           paymentId: paymentId || null,
           date: new Date(),
+          status:"Success"
         });
         return res.json({ success: true, message: 'Recharge successful', data: apiData });
       } else {
+         await storage.createRecharge({
+          userId,
+          amount,
+          account,
+          number,
+          othervalue,
+          operator,
+          usertx,
+          ApiTransID:apiData.ApiTransID || '',     
+          paymentId: paymentId || null,
+          date: new Date(),
+          status:"Failed"
+        });
         return res.status(400).json({ success: false, message: 'Recharge failed', error: apiData });
       }
     } catch (error: any) {
       console.error('Recharge error:', error);
+      
       return res.status(500).json({ message: 'Recharge error', error: error?.message || String(error) });
     }
   });
@@ -336,6 +494,21 @@ export async function registerRoutes(app: Express): Promise<Server> {
   //     console.warn("Failed to seed OTT services, continuing without seeding:", error);
   //   }
   // }
+
+  // Add OTT service to database
+  app.post('/api/ott-services', async (req: Request, res: Response) => {
+    try {
+      const { name, iconClass, color, monthlyPrice, planName, duration } = req.body;
+      if (!name || !monthlyPrice) {
+        return res.status(400).json({ message: 'Name and monthlyPrice are required' });
+      }
+      const service = await storage.createOttService({ name, iconClass, color, monthlyPrice, planName, duration });
+      return res.json({ success: true, service });
+    } catch (error: any) {
+      console.error('Error creating OTT service:', error);
+      return res.status(500).json({ message: 'Failed to create OTT service', error: error?.message || String(error) });
+    }
+  });
 
   // Get comprehensive OTT services with multi-plan data
   app.get('/api/ott-services', async (req: Request, res: Response) => {
@@ -1205,15 +1378,15 @@ Start connecting with your tribe now.
   });
 
   // OTT Services routes
-  app.get('/api/ott-services', verifyFirebaseToken, async (req: Request, res: Response) => {
-    try {
-      const services = await storage.getOttServices();
-      res.json(services);
-    } catch (error) {
-      console.error("Error fetching OTT services:", error);
-      res.status(500).json({ message: "Failed to fetch OTT services" });
-    }
-  });
+  // app.get('/api/ott-services', verifyFirebaseToken, async (req: Request, res: Response) => {
+  //   try {
+  //     const services = await storage.getOttServices();
+  //     res.json(services);
+  //   } catch (error) {
+  //     console.error("Error fetching OTT services:", error);
+  //     res.status(500).json({ message: "Failed to fetch OTT services" });
+  //   }
+  // });
 
   // Subscription routes
   app.get('/api/subscriptions', verifyFirebaseToken, async (req: Request, res: Response) => {
@@ -3017,6 +3190,7 @@ Start connecting with your tribe now.
     try {
       const { amount, currency = 'INR', receipt } = req.body;
       // const userId = (req as AuthenticatedRequest).user.uid;
+      console.log(razorpayConfig.key_id,razorpayConfig.key_secret);
 
       console.log('Creating Razorpay order:', { amount, currency, receipt });
       console.log('Razorpay config:', { key_id: razorpayConfig.key_id ? 'configured' : 'missing' });
