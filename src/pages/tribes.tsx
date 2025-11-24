@@ -405,98 +405,111 @@ useEffect(() => {
     }
   };
 
-  return (
-    <div className="mobile-container bg-gray-50">
+ return (
+    <div className="min-h-screen bg-gradient-to-br from-blue-950 via-indigo-900 to-slate-900">
       <Navigation />
       
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="flex items-center justify-between mb-8">
+        {/* Header */}
+        <div className="flex items-center justify-between mb-12">
           <div>
-            <h1 className="text-3xl font-bold text-readable mb-2">
-              👥 My Tribes
+            <div className="inline-flex items-center gap-2 px-4 py-2 bg-white/10 backdrop-blur-sm rounded-xl border border-white/20 mb-4">
+              <div className="w-2 h-2 bg-cyan-400 rounded-full"></div>
+              <span className="text-sm font-semibold text-white/90">My Tribes</span>
+            </div>
+            <h1 className="text-4xl font-bold text-white mb-3">
+              👥 Manage Your Tribes
             </h1>
-            <p className="text-muted-readable">Manage your subscription sharing groups and chat with family about shows</p>
+            <p className="text-slate-300 text-lg">Manage your subscription sharing groups and chat with family about shows</p>
           </div>
           <div className="flex gap-3">
-            <Button onClick={() => setShowCreateTribe(true)} className="bg-primary hover:bg-primary/90 text-white flex items-center gap-2 shadow-lg">
-              <Plus size={16} />
+            <Button 
+              onClick={() => setShowCreateTribe(true)} 
+              className="bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700 text-white flex items-center gap-2 shadow-lg border-0 px-6 py-3"
+            >
+              <Plus size={18} />
               ✨ Create Tribe
             </Button>
           </div>
         </div>
 
         {!Array.isArray(tribes) || tribes.length === 0 ? (
-          <Card className="text-center py-12">
-            <CardContent>
-              <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
-                <Users className="text-primary text-2xl" size={32} />
-              </div>
-              <h3 className="text-xl font-semibold text-neutral-dark mb-2">No tribes yet</h3>
-              <p className="text-gray-600 mb-6">Create your first tribe to start sharing subscriptions and chatting with friends and family about shows.</p>
-              <Button onClick={() => setShowCreateTribe(true)} className="bg-primary hover:bg-primary/90">
-                Create Your First Tribe
-              </Button>
-            </CardContent>
-          </Card>
+          <div className="bg-slate-800/50 backdrop-blur-sm rounded-2xl border border-cyan-500/30 p-12 text-center shadow-xl">
+            <div className="w-20 h-20 bg-gradient-to-r from-cyan-500 to-blue-600 rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg">
+              <Users className="text-white text-3xl" size={32} />
+            </div>
+            <h3 className="text-2xl font-semibold text-white mb-3">No tribes yet</h3>
+            <p className="text-slate-300 text-lg mb-8 max-w-md mx-auto">Create your first tribe to start sharing subscriptions and chatting with friends and family about shows.</p>
+            <Button 
+              onClick={() => setShowCreateTribe(true)} 
+              className="bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700 text-white px-8 py-3 text-lg border-0 shadow-lg"
+            >
+              Create Your First Tribe
+            </Button>
+          </div>
         ) : (
           <div className="grid grid-cols-1 xl:grid-cols-2 gap-8">
             {Array.isArray(tribes) && tribes.filter((tribe: any, index: number, arr: any[]) => 
               arr.findIndex((t: any) => t.id === tribe.id) === index
             ).map((tribe: any) => {
-              // Define currentUserMember and isAdmin for this tribe
               const currentUserMember = tribe.members?.find((m: any) => m.userId === user?.uid);
               const isAdmin = currentUserMember?.role === 'admin' || currentUserMember?.role === 'owner';
               return (
                 <div key={`tribe-${tribe.id}`} className="space-y-6">
                   {/* Tribe Info Card */}
-                  <Card className="hover:shadow-lg transition-shadow">
-                    <CardHeader>
+                  <div className="bg-slate-800/50 backdrop-blur-sm rounded-2xl border border-cyan-500/30 shadow-xl hover:shadow-2xl transition-all duration-300">
+                    <div className="p-6 border-b border-cyan-500/20 bg-gradient-to-r from-cyan-500/10 to-blue-500/10">
                       <div className="flex items-center justify-between">
-                        <CardTitle className="flex items-center gap-3">
-                          <div className="w-10 h-10 bg-gradient-to-r from-purple-500 to-blue-500 rounded-lg flex items-center justify-center">
-                            <Crown className="text-white" size={20} />
+                        <div className="flex items-center gap-4">
+                          <div className="w-12 h-12 bg-gradient-to-r from-cyan-500 to-blue-600 rounded-xl flex items-center justify-center shadow-lg">
+                            <Crown className="text-white" size={24} />
                           </div>
-                          {tribe.name}
-                        </CardTitle>
-                        <Badge variant="secondary" className="flex items-center gap-1 text-white">
-                          <Users size={14} />
+                          <h3 className="text-2xl font-bold text-white">{tribe.name}</h3>
+                        </div>
+                        <Badge className="bg-cyan-500 text-white border-0 px-4 py-2 flex items-center gap-2">
+                          <Users size={16} />
                           {Array.isArray(tribe.members) ? tribe.members.length : 0} members
                         </Badge>
                       </div>
-                    </CardHeader>
-                    <CardContent className="space-y-4">
-                      <p className="text-gray-600">{tribe.description}</p>
+                    </div>
+                    <div className="p-6 space-y-6">
+                      <p className="text-slate-300 text-lg">{tribe.description}</p>
                       
                       {/* Members List */}
-                      <div className="space-y-3">
-                        <div className="flex items-center gap-2 text-sm font-medium text-gray-700">
-                          <Users size={16} />
+                      <div className="space-y-4">
+                        <div className="flex items-center gap-3 text-lg font-semibold text-white">
+                          <Users size={20} />
                           Members ({Array.isArray(tribe.members) ? tribe.members.length : 0})
                         </div>
-                        <div className="grid grid-cols-1 gap-2">
+                        <div className="grid grid-cols-1 gap-3">
                           {Array.isArray(tribe.members) && tribe.members.map((member: any) => {
                             const canRemoveMember = isAdmin && member.userId !== user?.uid && member.role !== 'owner';
-                            // console.log(member,"memeber")
                             return (
-                              <div key={member.id} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
-                                <div className="flex items-center gap-3">
-                                  <div className="w-8 h-8 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full flex items-center justify-center text-white text-sm font-medium">
+                              <div key={member.id} className="flex items-center justify-between p-4 bg-slate-700/50 rounded-xl border border-slate-600 hover:border-cyan-500/50 transition-colors">
+                                <div className="flex items-center gap-4">
+                                  <div className="w-10 h-10 bg-gradient-to-r from-cyan-500 to-blue-600 rounded-full flex items-center justify-center text-white font-semibold shadow-lg">
                                     {(member.user?.firstName || member.user?.email || 'U')[0].toUpperCase()}
                                   </div>
                                   <div>
-                                    <div className="font-medium text-sm">
+                                    <div className="font-semibold text-white">
                                       {member.user?.firstName ? `${member.user.firstName} ${member.user.lastName || ''}` : member.user?.email?.split('@')[0] || 'Unknown User'}
                                     </div>
-                                    <div className="text-xs text-gray-500">
+                                    <div className="text-sm text-slate-400">
                                       {member.user?.email || member.user?.phoneNumber||'No email'}
                                     </div>
                                   </div>
                                 </div>
-                                <div className="flex items-center gap-2">
-                                  <Badge variant={member.role === 'admin' || member.role === 'owner' ? 'default' : 'secondary'} className="text-xs text-white">
+                                <div className="flex items-center gap-3">
+                                  <Badge variant={member.role === 'admin' || member.role === 'owner' ? 'default' : 'secondary'} 
+                                    className={`text-sm ${
+                                      member.role === 'admin' || member.role === 'owner' 
+                                        ? 'bg-gradient-to-r from-amber-500 to-orange-500 text-white border-0' 
+                                        : 'bg-slate-600 text-slate-300 border-slate-500'
+                                    }`}
+                                  >
                                     {member.role === 'admin' || member.role === 'owner' ? (
                                       <>
-                                        <Crown size={10} className="mr-1 " />
+                                        <Crown size={12} className="mr-1" />
                                         {member.role}
                                       </>
                                     ) : (
@@ -508,14 +521,14 @@ useEffect(() => {
                                       size="sm"
                                       variant="outline"
                                       onClick={() => handleRemoveMember(tribe.id, member.userId, member.user?.firstName || member.user?.email)}
-                                      className="text-xs text-red-600 hover:text-red-700 hover:bg-red-50 border-red-200"
+                                      className="text-red-400 hover:text-red-300 hover:bg-red-500/20 border-red-500/30"
                                     >
-                                      <UserMinus size={10} className="mr-1" />
+                                      <UserMinus size={14} className="mr-1" />
                                       Remove
                                     </Button>
                                   )}
                                   {!isAdmin && member.userId === user?.uid && (
-                                    <div className="text-xs text-gray-500 bg-gray-100 px-2 py-1 rounded">
+                                    <div className="text-sm text-slate-500 bg-slate-600/50 px-3 py-1 rounded-lg">
                                       To leave this tribe, contact Sttribe Support
                                     </div>
                                   )}
@@ -524,70 +537,73 @@ useEffect(() => {
                             );
                           })}
                           {(!Array.isArray(tribe.members) || tribe.members.length === 0) && (
-                            <span className="text-sm text-gray-500 italic p-3">No members yet - invite people to join!</span>
+                            <span className="text-slate-400 italic p-4 text-center bg-slate-700/30 rounded-xl">No members yet - invite people to join!</span>
                           )}
                         </div>
                       </div>
 
                       {/* Subscriptions */}
-                      <div className="space-y-3">
-                        <div className="flex items-center gap-2 text-sm font-medium text-gray-700">
-                          <Tv size={16} />
+                      <div className="space-y-4">
+                        <div className="flex items-center gap-3 text-lg font-semibold text-white">
+                          <Tv size={20} />
                           Active Subscriptions ({tribe.subscriptions?.length || 0})
                         </div>
                         
                         {(tribe.subscriptions || []).map((sub: any) => (
-                          <div key={sub.id} className="p-4 bg-gray-50 rounded-lg border">
-                            <div className="flex items-center space-x-3 mb-3">
+                          <div key={sub.id} className="p-5 bg-slate-700/30 rounded-xl border border-slate-600 hover:border-cyan-500/50 transition-colors">
+                            <div className="flex items-center gap-4 mb-4">
                               <div 
-                                className="w-12 h-12 rounded-lg flex items-center justify-center"
-                                style={{ backgroundColor: sub.ottService?.color || '#666' }}
+                                className="w-14 h-14 rounded-xl flex items-center justify-center shadow-lg"
+                                style={{ backgroundColor: sub.ottService?.color || '#0ea5e9' }}
                               >
-                                <i className={`${sub.ottService?.iconClass || 'fas fa-play'} text-white text-lg`}></i>
+                                <i className={`${sub.ottService?.iconClass || 'fas fa-play'} text-white text-xl`}></i>
                               </div>
                               <div className="flex-1">
-                                <h4 className="font-semibold text-gray-900">{sub.ottService?.name}</h4>
-                                <p className="text-sm text-gray-600">{tribe.name}</p>
-                                <Badge variant="outline" className="mt-1 bg-blue-50 border-blue-200 text-blue-700">
+                                <h4 className="font-bold text-white text-lg">{sub.ottService?.name}</h4>
+                                <p className="text-slate-300">{tribe.name}</p>
+                                <Badge className="mt-2 bg-cyan-500/20 text-cyan-300 border-cyan-500/30">
                                   Shared in Tribe
                                 </Badge>
                               </div>
                             </div>
                             
-                            <div className="grid grid-cols-2 gap-3 mb-3">
-                              <div className="text-center p-2 bg-white rounded border">
+                            <div className="grid grid-cols-2 gap-4 mb-4">
+                              <div className="text-center p-3 bg-slate-800/50 rounded-xl border border-slate-600">
                                 {(() => {
                                   const price = sub.ottService?.monthlyPrice;
                                   const fullAmount = price ? parseFloat(price.toString().replace('₹', '')) : 199;
-                                  return <p className="text-sm font-bold text-gray-900">₹{fullAmount}</p>;
+                                  return <p className="text-lg font-bold text-white">₹{fullAmount}</p>;
                                 })()}
-                                <p className="text-xs text-gray-600">Full Price</p>
+                                <p className="text-sm text-slate-400">Full Price</p>
                               </div>
-                              <div className="text-center p-2 bg-green-50 rounded border border-green-200">
+                              <div className="text-center p-3 bg-emerald-500/20 rounded-xl border border-emerald-500/30">
                                 {(() => {
                                   const price = sub.ottService?.monthlyPrice;
                                   const fullAmount = price ? parseFloat(price.toString().replace('₹', '')) : 199;
                                   const memberAmount = Math.round((fullAmount / (tribe.members?.length || 1)) * 1.09);
-                                  return <p className="text-sm font-bold text-green-700">₹{memberAmount}</p>;
+                                  return <p className="text-lg font-bold text-emerald-400">₹{memberAmount}</p>;
                                 })()}
-                                <p className="text-xs text-gray-600">Per Member (incl. 9% fee)</p>
+                                <p className="text-sm text-emerald-300">Per Member (incl. 9% fee)</p>
                               </div>
                             </div>
                             
-                            {/* Payment Status for Each Member */}
-                            <div className="mb-3">
-                              <div className="text-xs font-medium text-gray-700 mb-2">Payment Status:</div>
-                              <div className="space-y-1">
+                            {/* Payment Status */}
+                            <div className="mb-4">
+                              <div className="text-sm font-medium text-slate-300 mb-3">Payment Status:</div>
+                              <div className="space-y-2">
                                 {(tribe.members || []).map((member: any) => {
                                   const paymentStatus = getPaymentStatus(sub, member.userId);
                                   return (
-                                    <div key={member.id} className="flex justify-between items-center text-xs">
-                                      <span className="text-gray-600">
+                                    <div key={member.id} className="flex justify-between items-center text-sm">
+                                      <span className="text-slate-400">
                                         {member.user?.firstName || member.user?.email?.split('@')[0] || 'Unknown'}
                                       </span>
                                       <Badge 
-                                        variant={paymentStatus === 'paid' ? 'default' : 'destructive'}
-                                        className={`text-xs ${paymentStatus === 'paid' ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'}`}
+                                        className={`text-xs ${
+                                          paymentStatus === 'paid' 
+                                            ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30' 
+                                            : 'bg-red-500/20 text-red-300 border-red-500/30'
+                                        }`}
                                       >
                                         {paymentStatus === 'paid' ? 'Paid' : 'Pending'}
                                       </Badge>
@@ -597,24 +613,20 @@ useEffect(() => {
                               </div>
                             </div>
                             
-                            <div className="flex gap-2 text-xs">
+                            <div className="flex gap-3 text-sm">
                               {(() => {
                                 const userPaymentStatus = getPaymentStatus(sub, user?.uid || '');
-                                // Calculate real member amount with proper platform fee
                                 let fullPrice = 0;
                                 
-                                // Extract price from OTT service data
                                 if (sub.ottService?.monthlyPrice) {
                                   const priceStr = sub.ottService.monthlyPrice.toString();
                                   fullPrice = parseFloat(priceStr.replace(/[₹,]/g, ''));
                                 }
                                 
-                                // Fallback to stored subscription amount if OTT price not available
                                 if (fullPrice === 0 && sub.amount) {
                                   fullPrice = parseFloat(sub.amount);
                                 }
                                 
-                                // Use default pricing based on OTT service name if still zero
                                 if (fullPrice === 0) {
                                   const serviceName = sub.ottService?.name?.toLowerCase() || '';
                                   if (serviceName.includes('netflix')) fullPrice = 649;
@@ -622,19 +634,14 @@ useEffect(() => {
                                   else if (serviceName.includes('disney') || serviceName.includes('hotstar')) fullPrice = 499;
                                   else if (serviceName.includes('jiocinema')) fullPrice = 99;
                                   else if (serviceName.includes('sony')) fullPrice = 299;
-                                  else fullPrice = 299; // Default fallback
+                                  else fullPrice = 299;
                                 }
-                                console.log(fullPrice,"fullPrice")
                                 
                                 const memberCount = tribe.members?.length || 1;
                                 const commision = fullPrice * 0.09;
-                                console.log(commision,"commision")
                                 const total = Math.round(fullPrice + commision);
                                 const splitAmount = total / memberCount;
-                               
                                 const memberAmount = splitAmount.toFixed(2);
-                                
-                                // console.log(`REAL AMOUNT CALC - Tribe: ${tribe.id}, Full: ₹${fullPrice}, Members: ${memberCount}, Split: ₹${splitAmount}, Fee: ₹${platformFee}, Total: ₹${memberAmount}`);
 
                                 if (isAdmin) {
                                   return (
@@ -642,60 +649,57 @@ useEffect(() => {
                                       <Button 
                                         size="sm" 
                                         variant="outline" 
-                                        className="flex-1"
+                                        className="flex-1 border-cyan-500/30 text-cyan-400 hover:bg-cyan-500/20"
                                         onClick={() => handleViewCredentials(sub)}
                                       >
-                                        <Eye size={12} className="mr-1" />
+                                        <Eye size={14} className="mr-1" />
                                         View Credentials
                                       </Button>
                                       <Button 
                                         size="sm" 
                                         variant="outline" 
-                                        className="border-green-500 text-green-600 hover:bg-green-50"
+                                        className="border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/20"
                                         onClick={() => handleSendWhatsAppNotification(tribe)}
                                       >
-                                        <MessageSquare size={12} className="mr-1" />
+                                        <MessageSquare size={14} className="mr-1" />
                                         Notify
                                       </Button>
                                       <Button 
                                         size="sm" 
                                         variant="outline" 
-                                        className="border-red-500 text-red-600 hover:bg-red-50"
+                                        className="border-red-500/30 text-red-400 hover:bg-red-500/20"
                                         onClick={() => handleDeleteSubscription(sub)}
                                       >
-                                        <UserMinus size={12} className="mr-1" />
+                                        <UserMinus size={14} className="mr-1" />
                                         Delete
                                       </Button>
                                     </>
                                   );
                                 } else {
-                                  // Member view
                                   if (userPaymentStatus === 'paid') {
                                     return (
                                       <Button 
                                         size="sm" 
                                         variant="outline" 
-                                        className="flex-1"
+                                        className="flex-1 border-cyan-500/30 text-cyan-400 hover:bg-cyan-500/20"
                                         onClick={() => handleViewCredentials(sub)}
                                       >
-                                        <Eye size={12} className="mr-1" />
+                                        <Eye size={14} className="mr-1" />
                                         View Credentials
                                       </Button>
                                     );
                                   } else {
                                     return (
-                                      <div className="flex-1 space-y-2">
-                                        <div className="bg-amber-50 border border-amber-200 rounded p-2">
-                                          <p className="text-xs text-amber-800 font-medium">Payment Required</p>
-                                          <p className="text-xs text-amber-700">Amount: ₹{memberAmount} (includes 9% platform fee)</p>
+                                      <div className="flex-1 space-y-3">
+                                        <div className="bg-amber-500/20 border border-amber-500/30 rounded-xl p-3">
+                                          <p className="text-sm text-amber-300 font-semibold">Payment Required</p>
+                                          <p className="text-sm text-amber-200">Amount: ₹{memberAmount} (includes 9% platform fee)</p>
                                         </div>
                                         <Button 
                                           size="sm" 
-                                          className="w-full bg-green-600 hover:bg-green-700 text-white"
+                                          className="w-full bg-gradient-to-r from-emerald-500 to-green-600 hover:from-emerald-600 hover:to-green-700 text-white border-0 shadow-lg"
                                           onClick={async () => {
                                             try {
-                                              // Create member payment order with tribe ID
-                                              // console.log(`Creating payment for tribe: ${tribe.id}, subscription: ${sub.id}, member: ${user?.uid}`);
                                               const orderResponse = await apiRequest("POST", "/api/member-payment", {
                                                 subscriptionId: sub.id,
                                                 tribeId: tribe.id,
@@ -705,7 +709,6 @@ useEffect(() => {
 
                                               const orderData = orderResponse && typeof orderResponse.json === 'function' ? await orderResponse.json() : orderResponse;
                                               if (orderData.orderId) {
-                                                // Open Razorpay payment modal
                                                 const options = {
                                                   key:"rzp_live_RPrSOy1pADkWRe",
                                                   amount: orderData.amount,
@@ -715,26 +718,20 @@ useEffect(() => {
                                                   order_id: orderData.orderId,
                                                   handler: async (response: any) => {
                                                     try {
-                                                      // Verify payment and update member status
                                                       await apiRequest("POST", "/api/razorpay/verify-payment", {
                                                         razorpay_order_id: orderData.orderId,
                                                         razorpay_payment_id: response.razorpay_payment_id,
                                                         razorpay_signature: response.razorpay_signature,
-                                                        paymentIds: [/* array of payment IDs, or leave empty if not applicable */],
+                                                        paymentIds: [],
                                                         subscriptionId: sub.id,
                                                         userId: user?.uid,
                                                         amount:(orderData.amount/100).toFixed(2),
                                                       });
 
-
                                                       toast({
                                                         title: "Payment Successful!",
                                                         description: "You can now view the subscription credentials.",
                                                       });
-
-                                                      // Refresh data
-                                                      // queryClient.invalidateQueries({ queryKey: ['/api/tribes'] });
-                                                      // queryClient.invalidateQueries({ queryKey: ['/api/subscriptions'] });
                                                     } catch (error: any) {
                                                       toast({
                                                         title: "Payment verification failed",
@@ -764,7 +761,7 @@ useEffect(() => {
                                             }
                                           }}
                                         >
-                                          <CreditCard size={12} className="mr-1" />
+                                          <CreditCard size={14} className="mr-2" />
                                           Pay ₹{memberAmount}
                                         </Button>
                                       </div>
@@ -777,85 +774,89 @@ useEffect(() => {
                         ))}
                         
                         {(!tribe.subscriptions || tribe.subscriptions.length === 0) && (
-                          <div className="p-4 bg-gray-50 rounded-lg border-2 border-dashed border-gray-300 text-center">
-                            <Tv className="mx-auto mb-2 text-gray-400" size={32} />
-                            {isAdmin?(<p className="text-sm text-gray-500 mb-3">No subscriptions yet - add some to start sharing!</p>):<p className="text-sm text-gray-500 mb-3">No subscriptions yet</p>}
+                          <div className="p-6 bg-slate-700/30 rounded-xl border-2 border-dashed border-slate-600 text-center">
+                            <Tv className="mx-auto mb-3 text-slate-500" size={40} />
+                            {isAdmin ? (
+                              <p className="text-slate-400 text-lg mb-4">No subscriptions yet - add some to start sharing!</p>
+                            ) : (
+                              <p className="text-slate-400 text-lg mb-4">No subscriptions yet</p>
+                            )}
                           </div>
                         )}
                         
                         {/* Add OTT Platforms Button */}
-                        {
-                          isAdmin&&(<div className="pt-2">
-                          <EnhancedTribeOttSelection 
-                            preSelectedTribeId={tribe.id} 
-                            preSelectedTribeName={tribe.name}
-                            source="tribe"
-                          >
-                            <Button 
-                              variant="outline" 
-                              size="sm" 
-                              className="w-full flex items-center gap-2 text-blue-600 hover:text-blue-700 hover:bg-blue-50 border-blue-200"
+                        {isAdmin && (
+                          <div className="pt-4">
+                            <EnhancedTribeOttSelection 
+                              preSelectedTribeId={tribe.id} 
+                              preSelectedTribeName={tribe.name}
+                              source="tribe"
                             >
-                              <Tv size={16} />
-                              Add OTT Platforms to Tribe
-                            </Button>
-                          </EnhancedTribeOttSelection>
-                        </div>)
-                        }
+                              <Button 
+                                variant="outline" 
+                                size="sm" 
+                                className="w-full flex items-center gap-3 text-cyan-400 hover:text-cyan-300 hover:bg-cyan-500/20 border-cyan-500/30 py-3 text-base"
+                              >
+                                <Tv size={18} />
+                                Add OTT Platforms to Tribe
+                              </Button>
+                            </EnhancedTribeOttSelection>
+                          </div>
+                        )}
                       </div>
                       
-                      <div className="flex items-center justify-between pt-4 border-t">
-                        <span className="text-xs text-gray-500">
+                      <div className="flex items-center justify-between pt-6 border-t border-slate-600">
+                        <span className="text-slate-400 text-sm">
                           Active Tribe
                         </span>
-                        <div className="flex gap-2 flex-wrap">
+                        <div className="flex gap-3 flex-wrap">
                           <Button 
                             variant="outline" 
                             size="sm" 
-                            className="flex items-center gap-1"
+                            className="flex items-center gap-2 border-cyan-500/30 text-cyan-400 hover:bg-cyan-500/20"
                             onClick={() => {
                               setSelectedTribe(tribe);
                               setShowAddMember(true);
                             }}
                           >
-                            <UserPlus size={14} />
+                            <UserPlus size={16} />
                             Add Member
                           </Button>
                           {isAdmin && (
                             <Button 
                               variant="outline" 
                               size="sm" 
-                              className="flex items-center gap-1 text-green-600 hover:text-green-700 hover:bg-green-50"
+                              className="flex items-center gap-2 border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/20"
                               onClick={() => handleSendWhatsAppNotification(tribe)}
                             >
-                              <MessageSquare size={14} />
+                              <MessageSquare size={16} />
                               WhatsApp Notify
                             </Button>
                           )}
-                          {
-                            isAdmin&&(<Button 
-                            variant="outline" 
-                            size="sm" 
-                            className="flex items-center gap-1 text-red-600 hover:text-red-700 hover:bg-red-50"
-                            onClick={() => handleLeaveTribe(tribe)}
-                          >
-                            <UserMinus size={14} />
-                            Leave Group
-                          </Button>)
-                          }
+                          {isAdmin && (
+                            <Button 
+                              variant="outline" 
+                              size="sm" 
+                              className="flex items-center gap-2 border-red-500/30 text-red-400 hover:bg-red-500/20"
+                              onClick={() => handleLeaveTribe(tribe)}
+                            >
+                              <UserMinus size={16} />
+                              Leave Group
+                            </Button>
+                          )}
                         </div>
                       </div>
-                    </CardContent>
-                  </Card>
+                    </div>
+                  </div>
 
-                  {/* Chat Section - Your Family Discussion Hub! */}
-                  <div className="bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50 p-4 rounded-xl shadow-sm">
+                  {/* Chat Section */}
+                  <div className="bg-gradient-to-br from-cyan-500/10 via-blue-500/10 to-purple-500/10 p-6 rounded-2xl border border-cyan-500/30 shadow-lg">
                     <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-3">
-                        <MessageCircle className="h-8 w-8 text-blue-600" />
+                      <div className="flex items-center gap-4">
+                        <MessageCircle className="h-10 w-10 text-cyan-400" />
                         <div>
-                          <h3 className="font-semibold text-gray-800">{tribe.name} Chat</h3>
-                          <p className="text-sm text-gray-600">Click to open floating chat window</p>
+                          <h3 className="font-bold text-white text-lg">{tribe.name} Chat</h3>
+                          <p className="text-slate-300">Click to open floating chat window</p>
                         </div>
                       </div>
                       <Button
@@ -864,7 +865,7 @@ useEffect(() => {
                           setChatOpen(true);
                           setChatMinimized(false);
                         }}
-                        className="bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white shadow-lg"
+                        className="bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700 text-white shadow-lg border-0 px-6 py-3"
                       >
                         Open Chat
                       </Button>
@@ -881,19 +882,12 @@ useEffect(() => {
           onOpenChange={setShowCreateTribe}
           onSuccess={async (newTribe) => {
             setIsTribeRefreshing(true);
-
-            // Optimistically add the new tribe if available
             if (newTribe) {
               queryClient.setQueryData(['/api/tribes'], (old: any) =>
                 Array.isArray(old) ? [newTribe, ...old] : [newTribe]
               );
             }
-
-            // Refetch to ensure consistency
-            // if (fetchTribes) await fetchTribes();
             await queryClient.invalidateQueries({ queryKey: ["/api/tribes"] });
-
-            // No need to manually wait — tribes will update naturally via state/store
             setIsTribeRefreshing(false);
           }}
           onOpenAddMember={(tribeId, tribeName) => {
@@ -901,9 +895,8 @@ useEffect(() => {
             setSelectedTribe(tribe);
             setShowAddMember(true);
           }}
-/>
+        />
 
-        
         {selectedTribe && (
           <AddMemberDialog
             open={showAddMember}
@@ -930,27 +923,27 @@ useEffect(() => {
 
         {/* Leave Tribe Dialog */}
         <Dialog open={showLeaveDialog} onOpenChange={setShowLeaveDialog}>
-          <DialogContent className="max-w-md">
+          <DialogContent className="max-w-md bg-slate-900 border-cyan-500/30">
             <DialogHeader>
-              <DialogTitle className="flex items-center gap-2">
-                <UserMinus className="h-5 w-5 text-red-600" />
+              <DialogTitle className="flex items-center gap-3 text-white">
+                <UserMinus className="h-6 w-6 text-red-400" />
                 Leave Tribe
               </DialogTitle>
-              <DialogDescription>
+              <DialogDescription className="text-slate-300">
                 Are you sure you want to leave "{selectedTribe?.name}"? You will lose access to all shared subscriptions in this tribe.
               </DialogDescription>
             </DialogHeader>
             <div className="flex gap-3 mt-6">
               <Button 
                 variant="outline" 
-                className="flex-1"
+                className="flex-1 border-slate-600 text-slate-300 hover:bg-slate-700/50"
                 onClick={() => setShowLeaveDialog(false)}
               >
                 Cancel
               </Button>
               <Button 
                 variant="destructive" 
-                className="flex-1"
+                className="flex-1 bg-gradient-to-r from-red-500 to-red-600 hover:from-red-600 hover:to-red-700 border-0"
                 onClick={handleConfirmLeave}
                 disabled={isLeaving}
               >
@@ -969,82 +962,81 @@ useEffect(() => {
 
         {/* Transfer Admin Dialog */}
         <Dialog open={showTransferDialog} onOpenChange={setShowTransferDialog}>
-          <DialogContent className="max-w-md">
+          <DialogContent className="max-w-md bg-slate-900 border-cyan-500/30">
             <DialogHeader>
-              <DialogTitle className="flex items-center gap-2">
-                <UserCheck className="h-5 w-5 text-blue-600" />
+              <DialogTitle className="flex items-center gap-3 text-white">
+                <UserCheck className="h-6 w-6 text-cyan-400" />
                 Transfer Admin Role
               </DialogTitle>
-              <DialogDescription>
+              <DialogDescription className="text-slate-300">
                 As an admin, you need to transfer your role to another member before leaving the tribe. Select a new admin from the list below.
               </DialogDescription>
             </DialogHeader>
-           <div className="space-y-4 mt-4">
-  <Select value={selectedNewAdmin} onValueChange={setSelectedNewAdmin}>
-    <SelectTrigger className="w-full max-h-60 overflow-y-auto bg-white text-black">
-      <SelectValue placeholder="Select new admin" />
-    </SelectTrigger>
-    <SelectContent className="max-h-60 overflow-y-auto bg-white text-black">
-      {selectedTribe?.members
-        ?.filter(
-          (member: any) =>
-            member.userId !== user?.uid &&
-            member.role !== 'admin' &&
-            member.role !== 'owner'
-        )
-        ?.map((member: any) => (
-          <SelectItem
-            key={member.userId}
-            value={member.userId}
-            className="py-2 px-3 hover:bg-gray-100 cursor-pointer"
-          >
-            {member.user?.firstName || member.user?.email || 'Member'}
-          </SelectItem>
-        ))}
-    </SelectContent>
-  </Select>
+            <div className="space-y-4 mt-4">
+              <Select value={selectedNewAdmin} onValueChange={setSelectedNewAdmin}>
+                <SelectTrigger className="w-full bg-slate-800 border-slate-600 text-white">
+                  <SelectValue placeholder="Select new admin" />
+                </SelectTrigger>
+                <SelectContent className="bg-slate-800 border-slate-600 text-white">
+                  {selectedTribe?.members
+                    ?.filter(
+                      (member: any) =>
+                        member.userId !== user?.uid &&
+                        member.role !== 'admin' &&
+                        member.role !== 'owner'
+                    )
+                    ?.map((member: any) => (
+                      <SelectItem
+                        key={member.userId}
+                        value={member.userId}
+                        className="py-2 px-3 hover:bg-slate-700 cursor-pointer"
+                      >
+                        {member.user?.firstName || member.user?.email || 'Member'}
+                      </SelectItem>
+                    ))}
+                </SelectContent>
+              </Select>
 
-  <div className="flex gap-3 mt-6">
-    <Button
-      variant="outline"
-      className="flex-1"
-      onClick={() => {
-        setShowTransferDialog(false);
-        setSelectedNewAdmin("");
-      }}
-    >
-      Cancel
-    </Button>
-    <Button
-      variant="destructive"
-      className="flex-1"
-      disabled={!selectedNewAdmin}
-      onClick={handleTransferAdminAndLeave}
-    >
-      Transfer & Leave
-    </Button>
-  </div>
-</div>
-
+              <div className="flex gap-3 mt-6">
+                <Button
+                  variant="outline"
+                  className="flex-1 border-slate-600 text-slate-300 hover:bg-slate-700/50"
+                  onClick={() => {
+                    setShowTransferDialog(false);
+                    setSelectedNewAdmin("");
+                  }}
+                >
+                  Cancel
+                </Button>
+                <Button
+                  variant="destructive"
+                  className="flex-1 bg-gradient-to-r from-red-500 to-red-600 hover:from-red-600 hover:to-red-700 border-0"
+                  disabled={!selectedNewAdmin}
+                  onClick={handleTransferAdminAndLeave}
+                >
+                  Transfer & Leave
+                </Button>
+              </div>
+            </div>
           </DialogContent>
         </Dialog>
 
         {/* Remove Member Confirmation Dialog */}
         <Dialog open={showRemoveMemberDialog} onOpenChange={setShowRemoveMemberDialog}>
-          <DialogContent>
+          <DialogContent className="bg-slate-900 border-cyan-500/30">
             <DialogHeader>
-              <DialogTitle className="flex items-center gap-2">
-                <UserMinus className="h-5 w-5 text-red-600" />
+              <DialogTitle className="flex items-center gap-3 text-white">
+                <UserMinus className="h-6 w-6 text-red-400" />
                 Remove Member
               </DialogTitle>
-              <DialogDescription>
+              <DialogDescription className="text-slate-300">
                 Are you sure you want to remove {memberToRemove?.memberName} from the tribe? 
                 This action will automatically recalculate billing amounts for all remaining members starting from the next billing cycle.
               </DialogDescription>
             </DialogHeader>
             <div className="space-y-4 mt-4">
-              <div className="p-4 bg-yellow-50 rounded-lg border border-yellow-200">
-                <p className="text-sm text-yellow-800">
+              <div className="p-4 bg-amber-500/20 rounded-xl border border-amber-500/30">
+                <p className="text-sm text-amber-300">
                   <strong>Note:</strong> Billing amounts will be redistributed among remaining members. 
                   The removed member will lose access to all tribe subscriptions immediately.
                 </p>
@@ -1052,7 +1044,7 @@ useEffect(() => {
               <div className="flex gap-3 mt-6">
                 <Button 
                   variant="outline" 
-                  className="flex-1"
+                  className="flex-1 border-slate-600 text-slate-300 hover:bg-slate-700/50"
                   onClick={() => {
                     setShowRemoveMemberDialog(false);
                     setMemberToRemove(null);
@@ -1063,7 +1055,7 @@ useEffect(() => {
                 </Button>
                 <Button 
                   variant="destructive" 
-                  className="flex-1"
+                  className="flex-1 bg-gradient-to-r from-red-500 to-red-600 hover:from-red-600 hover:to-red-700 border-0"
                   onClick={handleConfirmRemoveMember}
                   disabled={isRemovingMember}
                 >
@@ -1083,42 +1075,42 @@ useEffect(() => {
 
         {/* Credentials Dialog */}
         <Dialog open={showCredentialsDialog} onOpenChange={setShowCredentialsDialog}>
-          <DialogContent>
+          <DialogContent className="bg-slate-900 border-cyan-500/30">
             <DialogHeader>
-              <DialogTitle className="flex items-center gap-2">
-                <Eye className="h-5 w-5 text-blue-600" />
+              <DialogTitle className="flex items-center gap-3 text-white">
+                <Eye className="h-6 w-6 text-cyan-400" />
                 {selectedSubscription?.ottService?.name} Credentials
               </DialogTitle>
-              <DialogDescription>
+              <DialogDescription className="text-slate-300">
                 Use these credentials to access your shared subscription.
               </DialogDescription>
             </DialogHeader>
             {credentials ? (
               <div className="space-y-4 mt-4">
-                <div className="p-4 bg-blue-50 rounded-lg border border-blue-200">
+                <div className="p-4 bg-cyan-500/20 rounded-xl border border-cyan-500/30">
                   <div className="space-y-3">
                     <div>
-                      <label className="text-sm font-medium text-gray-700">Email/Username:</label>
-                      <div className="mt-1 p-2 bg-white rounded border text-sm font-mono">
+                      <label className="text-sm font-medium text-cyan-300">Email/Username:</label>
+                      <div className="mt-1 p-3 bg-slate-800 rounded-xl border border-slate-600 text-sm font-mono text-white">
                         {credentials.email}
                       </div>
                     </div>
                     <div>
-                      <label className="text-sm font-medium text-gray-700">Password:</label>
-                      <div className="mt-1 p-2 bg-white rounded border text-sm font-mono">
+                      <label className="text-sm font-medium text-cyan-300">Password:</label>
+                      <div className="mt-1 p-3 bg-slate-800 rounded-xl border border-slate-600 text-sm font-mono text-white">
                         {credentials.password}
                       </div>
                     </div>
                   </div>
                 </div>
-                <div className="p-3 bg-amber-50 rounded-lg border border-amber-200">
-                  <p className="text-sm text-amber-800">
+                <div className="p-4 bg-amber-500/20 rounded-xl border border-amber-500/30">
+                  <p className="text-sm text-amber-300">
                     <strong>Important:</strong> Please don't change the password or profile settings. 
                     This is shared with other tribe members.
                   </p>
                 </div>
                 <Button 
-                  className="w-full"
+                  className="w-full bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700 text-white border-0"
                   onClick={() => setShowCredentialsDialog(false)}
                 >
                   Got it
@@ -1127,8 +1119,8 @@ useEffect(() => {
             ) : (
               <div className="flex justify-center p-8">
                 <div className="text-center">
-                  <div className="h-8 w-8 animate-spin mx-auto mb-2 border-4 border-blue-200 border-t-blue-600 rounded-full"></div>
-                  <p className="text-sm text-gray-600">Loading credentials...</p>
+                  <div className="h-8 w-8 animate-spin mx-auto mb-2 border-4 border-cyan-500/30 border-t-cyan-500 rounded-full"></div>
+                  <p className="text-sm text-slate-400">Loading credentials...</p>
                 </div>
               </div>
             )}
@@ -1137,24 +1129,24 @@ useEffect(() => {
 
         {/* Delete Subscription Confirmation Dialog */}
         <Dialog open={showDeleteSubscriptionDialog} onOpenChange={setShowDeleteSubscriptionDialog}>
-          <DialogContent className="max-w-md">
+          <DialogContent className="max-w-md bg-slate-900 border-cyan-500/30">
             <DialogHeader>
-              <DialogTitle className="flex items-center gap-2 text-red-600">
-                <UserMinus className="h-5 w-5" />
+              <DialogTitle className="flex items-center gap-3 text-red-400">
+                <UserMinus className="h-6 w-6" />
                 Delete Subscription
               </DialogTitle>
-              <DialogDescription className="space-y-3 pt-2">
+              <DialogDescription className="text-slate-300 space-y-3 pt-2">
                 <p>Are you sure you want to delete the <strong>{subscriptionToDelete?.ottService?.name}</strong> subscription from this tribe?</p>
                 
-                <div className="p-3 bg-red-50 border border-red-200 rounded-lg">
-                  <p className="text-sm text-red-800 font-medium">⚠️ Important Warning:</p>
-                  <p className="text-sm text-red-700 mt-1">
+                <div className="p-4 bg-red-500/20 border border-red-500/30 rounded-xl">
+                  <p className="text-sm text-red-300 font-semibold">⚠️ Important Warning:</p>
+                  <p className="text-sm text-red-300 mt-1">
                     Any payments already made by tribe members for this subscription are <strong>non-refundable</strong>. 
                     This action cannot be undone.
                   </p>
                 </div>
                 
-                <p className="text-sm text-gray-600">
+                <p className="text-sm text-slate-400">
                   This will remove the subscription from the tribe and revoke access for all members.
                 </p>
               </DialogDescription>
@@ -1162,7 +1154,7 @@ useEffect(() => {
             <div className="flex gap-3 mt-6">
               <Button 
                 variant="outline" 
-                className="flex-1"
+                className="flex-1 border-slate-600 text-slate-300 hover:bg-slate-700/50"
                 onClick={() => {
                   setShowDeleteSubscriptionDialog(false);
                   setSubscriptionToDelete(null);
@@ -1173,7 +1165,7 @@ useEffect(() => {
               </Button>
               <Button 
                 variant="destructive" 
-                className="flex-1"
+                className="flex-1 bg-gradient-to-r from-red-500 to-red-600 hover:from-red-600 hover:to-red-700 border-0"
                 onClick={handleConfirmDeleteSubscription}
                 disabled={isDeleting}
               >
