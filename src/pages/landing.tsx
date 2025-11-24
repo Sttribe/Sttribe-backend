@@ -50,12 +50,12 @@ export default function Landing() {
         <div className="min-h-screen bg-gradient-to-br from-blue-900 via-purple-900 to-blue-900 text-white overflow-hidden">
 
             {/* Navbar */}
-            <nav className="bg-white/95 backdrop-blur-md fixed top-0 w-full z-50">
+            <nav className="bg-gradient-to-r from-blue-950 via-indigo-900 to-slate-900 shadow-2xl border-b border-cyan-500/20 fixed top-0 w-full z-50 backdrop-blur-lg">
                 <div className="max-w-7xl mx-auto flex justify-between items-center px-6">
                     <img src={sttribeLogo} alt="Sttribe Logo" className="h-24" />
                     <Button
                         onClick={handleSignIn}
-                        className="bg-gradient-to-r from-blue-600 to-purple-600 text-white px-6 py-2 rounded-xl shadow-lg"
+                        className="bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700 text-white px-8 py-3 rounded-xl shadow-lg border-0 font-semibold transition-all duration-300"
                     >
                         Sign In
                     </Button>
