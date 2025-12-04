@@ -8,14 +8,14 @@ import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { verifyFirebaseToken, optionalFirebaseAuth } from "./firebaseAuth";
 import { OTTServiceManager } from "./ottServices";
-import { createRazorpayOrder, verifyRazorpayPayment,  razorpayConfig, razorpay} from "./razorpay";
+import { createRazorpayOrder, verifyRazorpayPayment, razorpayConfig, razorpay } from "./razorpay";
 import { comprehensiveIndianOttData } from "./comprehensiveOttData";
 import { whatsappService } from "./whatsappService";
 import admin from "firebase-admin";
 import { Request, Response } from "express";
 import { insertSubscriptionSchema, insertTribeSchema } from "./shared/schema";
-import {emailService} from "./emailService";
-import { mobileOperators,circles } from "./operators";
+import { emailService } from "./emailService";
+import { mobileOperators, circles } from "./operators";
 // import { is } from "drizzle-orm";
 // import { duration } from "drizzle-orm/gel-core";
 // import { 
@@ -24,7 +24,7 @@ import { mobileOperators,circles } from "./operators";
 //   insertOttServiceSchema,
 //   insertPaymentSchema,
 //   insertActivitySchema,
- 
+
 // } from "@shared/schema";
 
 // Razorpay configuration is now imported from razorpay.ts
@@ -53,13 +53,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  
+
 
   // Get mobile operators
   app.get('/api/recharge/operators/mobile', async (req: Request, res: Response) => {
     try {
-      return res.json({ 
-        success: true, 
+      return res.json({
+        success: true,
         operators: mobileOperators
       });
     } catch (error: any) {
@@ -70,8 +70,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.get('/api/recharge/circles/mobile', async (req: Request, res: Response) => {
     try {
-      return res.json({ 
-        success: true, 
+      return res.json({
+        success: true,
         circles: circles
       });
     } catch (error: any) {
@@ -92,108 +92,108 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   app.post('/api/mobile-recharge', async (req: Request, res: Response) => {
-  try {
-    const { userId, number, circle, operator, amount, paymentId } = req.body;
+    try {
+      const { userId, number, circle, operator, amount, paymentId } = req.body;
 
-    // Validate payload
-    if (!userId || !number || !circle || !operator || !amount) {
-      return res.status(400).json({ message: 'Missing required fields' });
-    }
+      // Validate payload
+      if (!userId || !number || !circle || !operator || !amount) {
+        return res.status(400).json({ message: 'Missing required fields' });
+      }
 
-    // Generate a numeric usertx (unique transaction ID, at least 10 digits)
-    let usertx = Date.now().toString();
-    if (usertx.length < 10) {
-      usertx = usertx.padEnd(
-        10,
-        Math.floor(Math.random() * 10 ** (10 - usertx.length)).toString()
-      );
-    }
-    if (usertx.length < 10) {
-      usertx = usertx.padEnd(10, '0');
-    }
+      // Generate a numeric usertx (unique transaction ID, at least 10 digits)
+      let usertx = Date.now().toString();
+      if (usertx.length < 10) {
+        usertx = usertx.padEnd(
+          10,
+          Math.floor(Math.random() * 10 ** (10 - usertx.length)).toString()
+        );
+      }
+      if (usertx.length < 10) {
+        usertx = usertx.padEnd(10, '0');
+      }
 
-    // Prepare external API params
-    const params = new URLSearchParams({
-      memberid: 'AP450845',
-      pin: 'FC1E05A0F0',
-      number,
-      operator,
-      circle: circle.toString(),
-      amount: amount.toString(),
-      usertx,
-      format: 'json',
-      RechargeMode: '1',
-    });
-
-    // Call Cyrus recharge API
-    const apiUrl = `https://cyrusrecharge.in/services_cyapi/recharge_cyapi.aspx?${params.toString()}`;
-    const apiRes = await fetch(apiUrl);
-    const apiData = (await apiRes.json()) as {
-      Status?: string;
-      status?: string;
-      [key: string]: any;
-    };
-
-    // Check both 'Status' and 'status' fields for success
-    const statusValue = (apiData.Status || apiData.status || '').toString().trim().toLowerCase();
-    const isSuccess = statusValue === 'success';
-    
-    console.log('Mobile Recharge API Response:', JSON.stringify(apiData, null, 2));
-    console.log('Is Success:', isSuccess);
-    console.log('Status field:', apiData.Status);
-    console.log('status field:', apiData.status);
-
-    if (isSuccess) {
-      // Store recharge info in DB only on success
-      await storage.createRecharge({
-        userId,
-        amount,
-        account: number,   // You can map account = number if required
+      // Prepare external API params
+      const params = new URLSearchParams({
+        memberid: 'AP450845',
+        pin: 'FC1E05A0F0',
         number,
-        mode: 'mobile',
-        ApiTransID:apiData.ApiTransID || '',
-         // or any descriptive value
         operator,
+        circle: circle.toString(),
+        amount: amount.toString(),
         usertx,
-        paymentId: paymentId || null,
-        date: new Date(),
-        status:"Success"
+        format: 'json',
+        RechargeMode: '1',
       });
 
-      return res.json({
-        success: true,
-        message: 'Recharge successful',
-        data: apiData,
-      });
-    } else {
-      await storage.createRecharge({
-        userId,
-        amount,
-        account: number,   // You can map account = number if required
-        number,
-        mode: 'mobile',
-        ApiTransID:apiData.ApiTransID || '',
-         // or any descriptive value
-        operator,
-        usertx,
-        paymentId: paymentId || null,
-        date: new Date(),
-        status:"Failed"
-      });
-      return res.status(400).json({
-        success: false,
-        message: 'Recharge failed',
-        error: apiData,
+      // Call Cyrus recharge API
+      const apiUrl = `https://cyrusrecharge.in/services_cyapi/recharge_cyapi.aspx?${params.toString()}`;
+      const apiRes = await fetch(apiUrl);
+      const apiData = (await apiRes.json()) as {
+        Status?: string;
+        status?: string;
+        [key: string]: any;
+      };
+
+      // Check both 'Status' and 'status' fields for success
+      const statusValue = (apiData.Status || apiData.status || '').toString().trim().toLowerCase();
+      const isSuccess = statusValue === 'success';
+
+      console.log('Mobile Recharge API Response:', JSON.stringify(apiData, null, 2));
+      console.log('Is Success:', isSuccess);
+      console.log('Status field:', apiData.Status);
+      console.log('status field:', apiData.status);
+
+      if (isSuccess) {
+        // Store recharge info in DB only on success
+        await storage.createRecharge({
+          userId,
+          amount,
+          account: number,   // You can map account = number if required
+          number,
+          mode: 'mobile',
+          ApiTransID: apiData.ApiTransID || '',
+          // or any descriptive value
+          operator,
+          usertx,
+          paymentId: paymentId || null,
+          date: new Date(),
+          status: "Success"
+        });
+
+        return res.json({
+          success: true,
+          message: 'Recharge successful',
+          data: apiData,
+        });
+      } else {
+        await storage.createRecharge({
+          userId,
+          amount,
+          account: number,   // You can map account = number if required
+          number,
+          mode: 'mobile',
+          ApiTransID: apiData.ApiTransID || '',
+          // or any descriptive value
+          operator,
+          usertx,
+          paymentId: paymentId || null,
+          date: new Date(),
+          status: "Failed"
+        });
+        return res.status(400).json({
+          success: false,
+          message: 'Recharge failed',
+          error: apiData,
+        });
+      }
+    } catch (error: any) {
+      console.error('Mobile recharge error:', error);
+      return res.status(500).json({
+        message: 'Recharge error',
+        error: error?.message || String(error),
       });
     }
-  } catch (error: any) {
-    console.error('Mobile recharge error:', error);
-    return res.status(500).json({
-      message: 'Recharge error',
-      error: error?.message || String(error),
-    });
-  }
-});
+  });
 
   // Recharge API route
   app.post('/api/recharge', async (req: Request, res: Response) => {
@@ -230,16 +230,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
         RechargeMode: '1',
       });
 
-  // Call the external recharge API using dynamic import for node-fetch (ESM compatible)
-  const fetch = (await import('node-fetch')).default;
-  const apiUrl = `https://cyrusrecharge.in/services_cyapi/recharge_cyapi.aspx?${params.toString()}`;
-  const apiRes = await fetch(apiUrl);
-  const apiData = await apiRes.json() as { Status?: string; status?: string; [key: string]: any };
+      // Call the external recharge API using dynamic import for node-fetch (ESM compatible)
+      const fetch = (await import('node-fetch')).default;
+      const apiUrl = `https://cyrusrecharge.in/services_cyapi/recharge_cyapi.aspx?${params.toString()}`;
+      const apiRes = await fetch(apiUrl);
+      const apiData = await apiRes.json() as { Status?: string; status?: string;[key: string]: any };
 
       // Check both 'Status' and 'status' fields for success
       const statusValue = (apiData.Status || apiData.status || '').toString().trim().toLowerCase();
       const isSuccess = statusValue === 'success';
-      
+
       console.log('OTT Recharge API Response:', JSON.stringify(apiData, null, 2));
       console.log('Is Success:', isSuccess);
       console.log('Status field:', apiData.Status);
@@ -255,14 +255,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
           othervalue,
           operator,
           usertx,
-          ApiTransID:apiData.ApiTransID || '', 
+          ApiTransID: apiData.ApiTransID || '',
           paymentId: paymentId || null,
           date: new Date(),
-          status:"Success"
+          status: "Success"
         });
         return res.json({ success: true, message: 'Recharge successful', data: apiData });
       } else {
-         await storage.createRecharge({
+        await storage.createRecharge({
           userId,
           amount,
           account,
@@ -270,16 +270,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
           othervalue,
           operator,
           usertx,
-          ApiTransID:apiData.ApiTransID || '',     
+          ApiTransID: apiData.ApiTransID || '',
           paymentId: paymentId || null,
           date: new Date(),
-          status:"Failed"
+          status: "Failed"
         });
         return res.status(400).json({ success: false, message: 'Recharge failed', error: apiData });
       }
     } catch (error: any) {
       console.error('Recharge error:', error);
-      
+
       return res.status(500).json({ message: 'Recharge error', error: error?.message || String(error) });
     }
   });
@@ -316,28 +316,28 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.post('/api/auth/sync', async (req: Request, res: Response) => {
     try {
       const { uid, email, displayName, photoURL } = req.body;
-      
+
       console.log(`Auth sync for user: ${uid} (${email})`);
-      
+
       // Check if there's a placeholder user with this email
       const existingUserByEmail = await storage.getUserByEmail(email);
       console.log(`Existing user by email:`, existingUserByEmail ? existingUserByEmail.id : 'None');
-      
+
       // Also check for placeholder user with encoded email format
       const encodedEmail = Buffer.from(email).toString('base64');
       const placeholderUserId = `email_${encodedEmail}`;
       const placeholderUser = await storage.getUser(placeholderUserId);
       console.log(`Checking for placeholder user: ${placeholderUserId}`);
       console.log(`Found placeholder user:`, placeholderUser ? 'Yes' : 'No');
-      
+
       const userToMigrate = existingUserByEmail && existingUserByEmail.id.startsWith('email_') ? existingUserByEmail : placeholderUser;
-      
+
       if (userToMigrate && userToMigrate.id !== uid && userToMigrate.id.startsWith('email_')) {
         console.log(`Found placeholder user ${userToMigrate.id}, migrating to ${uid}`);
-        
+
         // This is a placeholder user created during invitation
         // We need to migrate tribe memberships to the real Firebase UID
-        
+
         // First, create/update the user with real Firebase UID
         await storage.upsertUser({
           id: uid,
@@ -346,23 +346,23 @@ export async function registerRoutes(app: Express): Promise<Server> {
           lastName: displayName?.split(' ').slice(1).join(' ') || userToMigrate.lastName,
           profileImageUrl: photoURL || userToMigrate.profileImageUrl,
         });
-        
+
         // Migrate tribe memberships from placeholder to real user
         const userTribes = await storage.getUserTribes(userToMigrate.id);
         console.log(`Found ${userTribes.length} tribes for placeholder user`);
-        
+
         for (const tribe of userTribes) {
           const memberToMigrate = tribe.members.find((m: { userId: string; role: string }) => m.userId === userToMigrate.id);
           if (memberToMigrate) {
             console.log(`Migrating membership for tribe ${tribe.id} with role ${memberToMigrate.role}`);
-            
+
             // Add the real user to the tribe
             await storage.addTribeMember({
               tribeId: tribe.id,
               userId: uid,
               role: memberToMigrate.role,
             });
-            
+
             // Remove the placeholder user from the tribe
             await storage.removeTribeMember(tribe.id, userToMigrate.id);
             console.log(`Successfully migrated tribe ${tribe.id}`);
@@ -379,7 +379,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
           profileImageUrl: photoURL || null,
         });
       }
-      
+
       res.json({ success: true });
     } catch (error) {
       console.error("Error syncing user:", error);
@@ -391,17 +391,17 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.get('/api/auth/profile', optionalFirebaseAuth, async (req: Request, res: Response) => {
     try {
       const userId = (req as AuthenticatedRequest).user?.uid;
-      
+
       if (!userId) {
         return res.status(401).json({ message: "User not authenticated" });
       }
-      
+
       const user = await storage.getUser(userId);
-      
+
       if (!user) {
         return res.status(404).json({ message: "User not found" });
       }
-      
+
       return res.json(user);
     } catch (error) {
       console.error("Error getting user profile:", error);
@@ -414,13 +414,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const userId = (req as AuthenticatedRequest).user.uid;
       const { phoneNumber } = req.body;
-      
+
       // Update user with phone number
       await storage.upsertUser({
         id: userId,
         phoneNumber: phoneNumber || null,
       });
-      
+
       res.json({ success: true, message: "Phone number updated successfully" });
     } catch (error) {
       console.error("Error updating phone number:", error);
@@ -443,15 +443,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // const seedOttServices = async () => {
   //   try {
   //     const existingServices = await storage.getOttServices();
-      
+
   //     // Clear existing services to replace with comprehensive data
   //     if (existingServices.length > 0) {
   //       console.log("Clearing existing OTT services to update with comprehensive data...");
   //       await storage.clearOttServices();
   //     }
-      
+
   //     console.log("Adding comprehensive Indian OTT platforms with multiple plans...");
-      
+
   //     for (const platformData of comprehensiveIndianOttData) {
   //       const service = platformData.service;
   //       const plans= platformData.plans || [];
@@ -474,10 +474,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
   //       }
 
   //       })
-         
-        
+
+
   //     }
-      
+
   //     console.log(`Successfully processed ${comprehensiveIndianOttData.length} comprehensive Indian OTT platforms with multiple plans`);
   //   } catch (error) {
   //     console.error("Error seeding OTT services:", error);
@@ -534,7 +534,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
           isPopular: plan.isPopular || false
         }))
       }));
-      
+
       res.json(comprehensivePlatforms);
     } catch (error) {
       console.error("Error fetching OTT services:", error);
@@ -571,7 +571,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const userId = (req as AuthenticatedRequest).user.uid;
       const { firstName, lastName, phoneNumber, upiId, address, pincode } = req.body;
-      
+
       const updatedUser = await storage.upsertUser({
         id: userId,
         email: (req as AuthenticatedRequest).user.email,
@@ -583,7 +583,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         pincode,
         updatedAt: new Date()
       });
-      
+
       res.json(updatedUser);
     } catch (error) {
       console.error("Error updating user profile:", error);
@@ -596,13 +596,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const userId = (req as AuthenticatedRequest).user.uid;
       const userEmail = (req as AuthenticatedRequest).user.email;
-      
+
       const placeholderUserId = userEmail ? `email_${Buffer.from(userEmail).toString('base64').replace(/[^a-zA-Z0-9]/g, '')}` : null;
-      
+
       const realUserTribes = await storage.getUserTribes(userId);
       const placeholderTribes = placeholderUserId ? await storage.getUserTribes(placeholderUserId) : [];
       const userByEmail = userEmail ? await storage.getUserByEmail(userEmail) : null;
-      
+
       res.json({
         currentUserId: userId,
         userEmail: userEmail,
@@ -638,23 +638,23 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const userId = (req as AuthenticatedRequest).user.uid;
       const userEmail = (req as AuthenticatedRequest).user.email;
-      
+
       console.log(`Fetching tribes for user: ${userId} (${userEmail})`);
-      
+
       // Get tribes for the current user
       const tribes = await storage.getUserTribes(userId);
-      
+
       console.log(`Found ${tribes.length} tribes for user ${userId}`);
-      
+
       // Also check if there are any tribes where this user's email was invited
       // but the membership wasn't properly migrated
       if (userEmail) {
         const placeholderUserId = `email_${Buffer.from(userEmail).toString('base64').replace(/[^a-zA-Z0-9]/g, '')}`;
         console.log(`Checking for placeholder user: ${placeholderUserId}`);
-        
+
         const placeholderTribes = await storage.getUserTribes(placeholderUserId);
         console.log(`Found ${placeholderTribes.length} tribes for placeholder user`);
-        
+
         // Migrate any placeholder memberships
         for (const tribe of placeholderTribes) {
           const memberToMigrate = tribe.members.find((m: { userId: string; role: string }) => m.userId === placeholderUserId);
@@ -667,20 +667,20 @@ export async function registerRoutes(app: Express): Promise<Server> {
                 userId: userId,
                 role: memberToMigrate.role,
               });
-              
+
               // Remove the placeholder user from the tribe
               await storage.removeTribeMember(tribe.id, placeholderUserId);
-              
+
               console.log(`Successfully migrated membership for tribe ${tribe.id}`);
             } catch (migrationError) {
               console.error(`Error migrating tribe membership:`, migrationError);
             }
           }
         }
-        
+
         // Fetch tribes again after migration
         const updatedTribes = await storage.getUserTribes(userId);
-        
+
         // Deduplicate tribes by ID to prevent frontend display issues
         const uniqueTribes = updatedTribes.reduce((acc: any[], tribe: any) => {
           if (!acc.find(existing => existing.id === tribe.id)) {
@@ -688,7 +688,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
           }
           return acc;
         }, []);
-        
+
         console.log(`Returning ${uniqueTribes.length} unique tribes after migration and deduplication`);
         res.json(uniqueTribes);
       } else {
@@ -699,7 +699,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
           }
           return acc;
         }, []);
-        
+
         console.log(`Returning ${uniqueTribes.length} unique tribes without migration`);
         res.json(uniqueTribes);
       }
@@ -713,22 +713,22 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const userId = (req as AuthenticatedRequest).user.uid;
       const { inviteEmails, ...tribeData } = req.body;
-      
+
       // Check if tribe with this name already exists for this user
       const existingTribes = await storage.getUserTribes(userId);
       const existingTribe = existingTribes.find(t => t.name.toLowerCase() === tribeData.name.toLowerCase());
-      
+
       if (existingTribe) {
-        return res.status(400).json({ 
-          message: `Tribe "${tribeData.name}" already exists. You can add members to the existing tribe instead.` 
+        return res.status(400).json({
+          message: `Tribe "${tribeData.name}" already exists. You can add members to the existing tribe instead.`
         });
       }
-      
+
       const validatedData = insertTribeSchema.parse({
         ...tribeData,
         createdBy: userId,
       });
-      
+
       const tribe = await storage.createTribe(validatedData);
 
       // Get current user info for invitation messages
@@ -737,12 +737,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const sentInvitations = [];
       if (inviteEmails) {
         const emails = inviteEmails.split(',').map((email: string) => email.trim()).filter(Boolean);
-        
+
         for (const email of emails) {
           try {
             // Check if user already exists
             let invitedUser = await storage.getUserByEmail(email);
-            
+
             if (!invitedUser) {
               // Create placeholder user with email_ prefix for proper migration
               const encodedEmail = Buffer.from(email).toString('base64');
@@ -773,7 +773,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
           }
         }
       }
-      
+
       // Create activity
       await storage.createActivity({
         tribeId: tribe.id,
@@ -784,9 +784,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       // Get the tribe with proper member details for response
       const tribeWithMembers = await storage.getTribe(tribe.id);
-      
-      return res.json({ 
-        tribe: tribeWithMembers, 
+
+      return res.json({
+        tribe: tribeWithMembers,
         sentInvitations,
         message: `Tribe created successfully! ${sentInvitations.length > 0 ? `Invitations sent to ${sentInvitations.length} people.` : ''}`
       });
@@ -817,13 +817,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(400).json({ message: "User email is required to fetch pending invitations" });
       }
       const pendingInvitations = await storage.getPendingInvitations(userEmail);
-      
+
       // Get additional details for each invitation
       const invitationsWithDetails = await Promise.all(
         pendingInvitations.map(async (invitation: Record<string, unknown>) => {
           const tribe = await storage.getTribe(invitation.tribeId as string);
           const inviter = await storage.getUser(invitation.invitedBy as string);
-          
+
           return {
             ...invitation,
             tribe: tribe ? { id: tribe.id, name: tribe.name, description: tribe.description } : null,
@@ -831,7 +831,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
           };
         })
       );
-      
+
       res.json(invitationsWithDetails);
     } catch (error) {
       console.error("Error fetching pending invitations:", error);
@@ -841,52 +841,72 @@ export async function registerRoutes(app: Express): Promise<Server> {
     return;
   });
 
+  app.post("/api/email/send", async (req, res) => {
+    try {
+      const { to, subject, text } = req.body;
+      console.log("EMAIL DATA:", req.body);
+
+      await emailService.sendEmail({ to, subject, text });
+
+      res.json({ success: true });
+    } catch (error) {
+      console.error("EMAIL SEND ERROR:", error);
+      res.status(500).json({
+        success: false,
+        error: error.message || "Email failed"
+      });
+    }
+  });
+
+
   // Accept invitation directly (for logged-in users)
   app.post('/api/invitations/:invitationId/accept', verifyFirebaseToken, async (req: Request, res: Response) => {
     try {
       const { invitationId } = req.params;
       const userId = (req as AuthenticatedRequest).user.uid;
       const userEmail = (req as AuthenticatedRequest).user.email;
-      
+
       // Get invitation by ID instead of token
       const db = admin.firestore();
       const invitationSnapshot = await db.collection("tribeInvitations").doc(invitationId).get();
       if (!invitationSnapshot.exists) {
         return res.status(404).json({ message: "Invitation not found" });
       }
-      
+
       // Add type assertion to include expiresAt and other expected fields
-      const invitation = { id: invitationSnapshot.id, ...(invitationSnapshot.data() as { 
-        status: string; 
-        expiresAt: string | Date; 
-        invitedEmail?: string; 
-        tribeId?: string; 
-        invitedBy?: string; 
-      }) };
-      
+      const invitation = {
+        id: invitationSnapshot.id, ...(invitationSnapshot.data() as {
+          status: string;
+          expiresAt: string | Date;
+          invitedEmail?: string;
+          tribeId?: string;
+          invitedBy?: string;
+        })
+      };
+
       if (invitation.status !== "pending") {
         return res.status(400).json({ message: "Invitation has already been processed" });
       }
-      
+
       if (new Date() > new Date(invitation.expiresAt)) {
         return res.status(400).json({ message: "Invitation has expired" });
       }
-      
+
       // Verify the accepting user's email matches the invitation
       if (invitation.invitedEmail !== userEmail) {
         return res.status(403).json({ message: "This invitation was not sent to your email address" });
       }
-      
+
       // Add user to tribe
       await storage.addTribeMember({
         tribeId: invitation.tribeId,
         userId: userId,
         role: "member",
       });
-      
+
       // Update invitation status
       await storage.updateInvitationStatus(invitation.id, "accepted", userId);
-      
+
       // Create activity
       await storage.createActivity({
         tribeId: invitation.tribeId,
@@ -894,7 +914,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         type: "member_joined",
         description: `${userEmail} joined the tribe via invitation`,
       });
-      
+
       return res.json({ message: "Invitation accepted successfully" });
     } catch (error) {
       console.error("Error accepting invitation:", error);
@@ -907,23 +927,23 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const { token } = req.params;
       const invitation = await storage.getTribeInvitation(token);
-      
+
       if (!invitation) {
         return res.status(404).json({ message: "Invitation not found" });
       }
-      
+
       if (invitation.status !== "pending") {
         return res.status(400).json({ message: "Invitation has already been processed" });
       }
-      
+
       if (new Date() > new Date(invitation.expiresAt)) {
         return res.status(400).json({ message: "Invitation has expired" });
       }
-      
+
       // Get tribe details for the invitation
       const tribe = await storage.getTribe(invitation.tribeId);
       const inviter = await storage.getUser(invitation.invitedBy);
-      
+
       return res.json({
         invitation,
         tribe,
@@ -940,36 +960,36 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const { token } = req.params;
       const userId = (req as AuthenticatedRequest).user.uid;
       const userEmail = (req as AuthenticatedRequest).user.email;
-      
+
       const invitation = await storage.getTribeInvitation(token);
-      
+
       if (!invitation) {
         return res.status(404).json({ message: "Invitation not found" });
       }
-      
+
       if (invitation.status !== "pending") {
         return res.status(400).json({ message: "Invitation has already been processed" });
       }
-      
+
       if (new Date() > new Date(invitation.expiresAt)) {
         return res.status(400).json({ message: "Invitation has expired" });
       }
-      
+
       // Verify the accepting user's email matches the invitation
       if (invitation.invitedEmail !== userEmail) {
         return res.status(403).json({ message: "This invitation was not sent to your email address" });
       }
-      
+
       // Add user to tribe
       await storage.addTribeMember({
         tribeId: invitation.tribeId,
         userId: userId,
         role: "member",
       });
-      
+
       // Update invitation status
       await storage.updateInvitationStatus(invitation.id, "accepted", userId);
-      
+
       // Create activity
       await storage.createActivity({
         tribeId: invitation.tribeId,
@@ -977,13 +997,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
         type: "member_joined",
         description: `${userEmail} joined the tribe via invitation`,
       });
-      
+
       // Get tribe details for response
       const tribe = await storage.getTribe(invitation.tribeId);
-      
-      return res.json({ 
+
+      return res.json({
         message: "Successfully joined the tribe!",
-        tribe 
+        tribe
       });
     } catch (error) {
       console.error("Error accepting invitation:", error);
@@ -994,20 +1014,20 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.post('/api/invitations/:token/decline', async (req: Request, res: Response) => {
     try {
       const { token } = req.params;
-      
+
       const invitation = await storage.getTribeInvitation(token);
-      
+
       if (!invitation) {
         return res.status(404).json({ message: "Invitation not found" });
       }
-      
+
       if (invitation.status !== "pending") {
         return res.status(400).json({ message: "Invitation has already been processed" });
       }
-      
+
       // Update invitation status
       await storage.updateInvitationStatus(invitation.id, "declined");
-      
+
       return res.json({ message: "Invitation declined" });
     } catch (error) {
       console.error("Error declining invitation:", error);
@@ -1018,11 +1038,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
 
   // Add members to existing tribe
-app.post('/api/tribes/:id/members', async (req: Request, res: Response) => {
+  app.post('/api/tribes/:id/members', async (req: Request, res: Response) => {
     try {
       // Get user ID from session or authentication
       const userId = (req as AuthenticatedRequest).user?.uid || (req as AuthenticatedRequest).user?.id;
-      
+
       const tribeId = req.params.id;
       const { inviteEmails, phoneNumbers } = req.body;
 
@@ -1031,8 +1051,8 @@ app.post('/api/tribes/:id/members', async (req: Request, res: Response) => {
       if (!tribe) {
         return res.status(404).json({ message: "Tribe not found" });
       }
-      
-      const isAdmin = tribe.members.some((member: { userId: any; role: string; }) => 
+
+      const isAdmin = tribe.members.some((member: { userId: any; role: string; }) =>
         member.userId === userId && member.role === 'admin'
       );
 
@@ -1078,8 +1098,8 @@ Explore shared OTT subscriptions, split costs, and enjoy smarter streaming toget
               });
             }
 
-            const isAlreadyMember = tribe.members.some((member: any) => 
-              member.userId === user.id || 
+            const isAlreadyMember = tribe.members.some((member: any) =>
+              member.userId === user.id ||
               member.user?.email === email ||
               (user.phoneNumber && member.user?.phoneNumber === user.phoneNumber)
             );
@@ -1171,7 +1191,7 @@ Start connecting with your tribe now.
         }
         processed = true;
       }
-      
+
 
       // If neither inviteEmails nor phoneNumbers was provided, return an error
       if (!processed) {
@@ -1263,10 +1283,10 @@ Start connecting with your tribe now.
       // Check if user trying to leave is admin and there are other members
       const leavingUserMember = tribe.members.find((member: any) => member.userId === userId);
       const isLeavingUserAdmin = leavingUserMember && (leavingUserMember.role === 'admin' || leavingUserMember.role === 'owner');
-      
+
       if (isLeavingUserAdmin && tribe.members.length > 1) {
-        return res.status(400).json({ 
-          message: "Admin cannot leave the tribe without transferring admin role first." 
+        return res.status(400).json({
+          message: "Admin cannot leave the tribe without transferring admin role first."
         });
       }
 
@@ -1284,48 +1304,48 @@ Start connecting with your tribe now.
     try {
       const { tribeId } = req.params;
       const { userId, adminUserId } = req.body;
-      
+
       const tribe = await storage.getTribe(tribeId);
       if (!tribe) {
         return res.status(404).json({ message: "Tribe not found" });
       }
-      
+
       // Verify admin permissions
       const adminMember = tribe.members?.find((member: any) => member.userId === adminUserId);
       if (!adminMember || (adminMember.role !== 'admin' && adminMember.role !== 'owner')) {
         return res.status(403).json({ message: "Only tribe admins can remove members" });
       }
-      
+
       // Prevent removing the owner
       const memberToRemove = tribe.members?.find((member: any) => member.userId === userId);
       if (memberToRemove?.role === 'owner') {
         return res.status(403).json({ message: "Cannot remove the tribe owner" });
       }
-      
+
       // Get all tribe subscriptions before removing member
       const subscriptions = await storage.getUserSubscriptions(adminUserId);
       const tribeSubscriptions = subscriptions.filter((sub: any) => sub.tribeId === tribeId);
-      
+
       // Remove the member from tribe
       await storage.removeTribeMember(tribeId, userId);
-      
+
       // Get updated tribe details after member removal
       const updatedTribe = await storage.getTribe(tribeId);
       const remainingMemberCount = updatedTribe?.members?.length || 1;
-      
+
       // Recalculate billing for all tribe subscriptions
       for (const subscription of tribeSubscriptions) {
         const ottServices = await storage.getOttServices();
         const ottService = ottServices.find(s => s.id === subscription.ottServiceId);
         if (!ottService) continue;
-        
+
         const servicePrice = parseFloat(ottService.monthlyPrice);
         const newSplitAmount = Math.round((servicePrice * 1.09) / remainingMemberCount); // Include 9% platform fee
-        
+
         // Create new payment records for next billing cycle with updated amounts
         const nextDueDate = new Date();
         nextDueDate.setDate(nextDueDate.getDate() + 7); // Due in 7 days
-        
+
         // Generate payments for remaining members only
         for (const member of updatedTribe?.members || []) {
           await storage.createPayment({
@@ -1336,7 +1356,7 @@ Start connecting with your tribe now.
             dueDate: nextDueDate,
           });
         }
-        
+
         // Create activity for billing recalculation
         await storage.createActivity({
           userId: adminUserId,
@@ -1352,7 +1372,7 @@ Start connecting with your tribe now.
           tribeId: tribeId
         });
       }
-      
+
       // Log activity for member removal
       await storage.createActivity({
         tribeId,
@@ -1365,8 +1385,8 @@ Start connecting with your tribe now.
           affectedSubscriptions: tribeSubscriptions.length
         }
       });
-      
-      return res.json({ 
+
+      return res.json({
         message: "Member removed successfully and billing recalculated",
         remainingMembers: remainingMemberCount,
         affectedSubscriptions: tribeSubscriptions.length
@@ -1404,11 +1424,11 @@ Start connecting with your tribe now.
     try {
       const userId = (req as AuthenticatedRequest).user.uid;
       const subscriptionId = req.params.id;
-      
+
       console.log(`GET /api/subscriptions/${subscriptionId} for user ${userId}`);
-      
+
       const subscription = await storage.getSubscription(subscriptionId);
-      
+
       if (!subscription) {
         console.log(`Subscription ${subscriptionId} not found`);
         return res.status(404).json({ message: "Subscription not found" });
@@ -1430,8 +1450,8 @@ Start connecting with your tribe now.
         return res.status(404).json({ message: "Tribe not found" });
       }
 
-      const userHasAccess = tribe.createdBy === userId || 
-                           (Array.isArray(tribe.members) && tribe.members.some((member: any) => member.userId === userId));
+      const userHasAccess = tribe.createdBy === userId ||
+        (Array.isArray(tribe.members) && tribe.members.some((member: any) => member.userId === userId));
 
       if (!userHasAccess) {
         console.log(`User ${userId} has no access to tribe ${subscription.tribeId}`);
@@ -1472,11 +1492,11 @@ Start connecting with your tribe now.
   app.post('/api/subscriptions', verifyFirebaseToken, async (req: Request, res: Response) => {
     try {
       const userId = (req as AuthenticatedRequest).user.uid;
-      
+
       // Handle bulk subscription creation from multi-platform dialog
       if (req.body.subscriptions && Array.isArray(req.body.subscriptions)) {
         const createdSubscriptions = [];
-        
+
         for (const subData of req.body.subscriptions) {
           // Find or create OTT service
           const ottServices = await storage.getOttServices();
@@ -1493,7 +1513,7 @@ Start connecting with your tribe now.
 
           const defaultRenewalDate = new Date();
           defaultRenewalDate.setDate(defaultRenewalDate.getDate() + 30);
-          
+
           const validatedData = insertSubscriptionSchema.parse({
             tribeId: req.body.tribeId,
             ottServiceId: ottService.id,
@@ -1507,10 +1527,10 @@ Start connecting with your tribe now.
             autoRenew: true,
             renewalAttempts: 0,
           });
-          
+
           const subscription = await storage.createSubscription(validatedData);
           createdSubscriptions.push(subscription);
-          
+
           // Create payments for tribe members
           const tribe = await storage.getTribe(req.body.tribeId);
           if (tribe) {
@@ -1518,11 +1538,11 @@ Start connecting with your tribe now.
             const members = tribe.members || [];
             const splitMethod = req.body.splitMethod || 'equal';
             const splitConfiguration = req.body.splitConfiguration || {};
-            
+
             for (const member of members) {
               const dueDate = new Date();
               dueDate.setDate(dueDate.getDate() + 7);
-              
+
               let amount = 0;
               switch (splitMethod) {
                 case 'equal':
@@ -1539,7 +1559,7 @@ Start connecting with your tribe now.
                 default:
                   amount = servicePrice / members.length;
               }
-              
+
               await storage.createPayment({
                 subscriptionId: subscription.id,
                 userId: member.userId,
@@ -1550,15 +1570,15 @@ Start connecting with your tribe now.
             }
           }
         }
-        
+
         res.json({ subscriptions: createdSubscriptions });
         return;
       }
-      
+
       // Handle single subscription creation (existing logic)
       const defaultRenewalDate = new Date();
       defaultRenewalDate.setDate(defaultRenewalDate.getDate() + 30);
-      
+
       const validatedData = insertSubscriptionSchema.parse({
         ...req.body,
         addedBy: userId,
@@ -1566,26 +1586,26 @@ Start connecting with your tribe now.
         splitMethod: req.body.splitMethod || 'equal',
         splitConfiguration: req.body.splitConfiguration || null,
       });
-      
+
       const subscription = await storage.createSubscription(validatedData);
-      
+
       // Get tribe details for payment calculation
       const tribe = await storage.getTribe(validatedData.tribeId);
       const ottService = (await storage.getOttServices()).find(s => s.id === validatedData.ottServiceId);
-      
+
       if (tribe && ottService) {
         const servicePrice = parseFloat(ottService.monthlyPrice);
         const members = tribe.members || [];
         const splitMethod = req.body.splitMethod || 'equal';
         const splitConfiguration = req.body.splitConfiguration || {};
-        
+
         // Calculate amounts based on split method
         for (const member of members) {
           const dueDate = new Date();
           dueDate.setDate(dueDate.getDate() + 7); // Due in 7 days
-          
+
           let amount = 0;
-          
+
           switch (splitMethod) {
             case 'equal':
               amount = servicePrice / members.length;
@@ -1601,7 +1621,7 @@ Start connecting with your tribe now.
             default:
               amount = servicePrice / members.length;
           }
-          
+
           await storage.createPayment({
             subscriptionId: subscription.id,
             userId: member.userId,
@@ -1610,7 +1630,7 @@ Start connecting with your tribe now.
             dueDate,
           });
         }
-        
+
         // Create activity
         await storage.createActivity({
           tribeId: validatedData.tribeId,
@@ -1619,7 +1639,7 @@ Start connecting with your tribe now.
           description: `Added ${ottService.name} subscription`,
         });
       }
-      
+
       res.json(subscription);
     } catch (error) {
       console.error("Error creating subscription:", error);
@@ -1633,35 +1653,35 @@ Start connecting with your tribe now.
       const { id } = req.params;
       const { splitMethod, splitConfiguration } = req.body;
       const userId = (req as AuthenticatedRequest).user.uid;
-      
+
       const subscription = await storage.getSubscription(id);
       if (!subscription) {
         return res.status(404).json({ message: "Subscription not found" });
       }
-      
+
       // Verify user has permission to update splitting
       const tribe = await storage.getTribe(subscription.tribeId);
       if (!tribe) {
         return res.status(404).json({ message: "Tribe not found" });
       }
-      
+
       const userMember = tribe.members.find((member: any) => member.userId === userId);
       if (!userMember || (userMember.role !== 'admin' && userMember.role !== 'owner')) {
         return res.status(403).json({ message: "Only tribe admins can update payment splitting" });
       }
-      
+
       // Update subscription split configuration
       await storage.updateSubscriptionSplit(id, splitMethod, splitConfiguration);
-      
+
       // Recalculate and update payment amounts
       const ottService = (await storage.getOttServices()).find(s => s.id === subscription.ottServiceId);
       if (ottService) {
         const servicePrice = parseFloat(ottService.monthlyPrice);
         const members = tribe.members || [];
-        
+
         for (const member of members) {
           let amount = 0;
-          
+
           switch (splitMethod) {
             case 'equal':
               amount = servicePrice / members.length;
@@ -1676,11 +1696,11 @@ Start connecting with your tribe now.
             default:
               amount = servicePrice / members.length;
           }
-          
+
           // Update existing payment amounts for this subscription
           await storage.updatePaymentAmount(id, member.userId, amount.toString());
         }
-        
+
         // Create activity
         await storage.createActivity({
           tribeId: subscription.tribeId,
@@ -1703,23 +1723,23 @@ Start connecting with your tribe now.
     try {
       const userId = (req as AuthenticatedRequest).user.uid;
       const subscription = await storage.getSubscription(req.params.id);
-      
+
       if (!subscription) {
         return res.status(404).json({ message: "Subscription not found" });
       }
-      
+
       // Check if user has paid for this subscription or is the subscription creator
-      const userPayment = subscription.payments?.find((p: { userId: string; status: string; }) => 
+      const userPayment = subscription.payments?.find((p: { userId: string; status: string; }) =>
         p.userId === userId && p.status === "paid"
       );
-      
+
       const isSubscriptionCreator = subscription.addedBy === userId;
-      
+
       // Allow access if user paid or created the subscription
       if (!userPayment && !isSubscriptionCreator) {
         return res.status(403).json({ message: "Payment required to view credentials" });
       }
-      
+
       return res.json({
         email: subscription.email,
         password: subscription.password, // In production, this should be decrypted
@@ -1734,20 +1754,20 @@ Start connecting with your tribe now.
   app.get('/api/payments/upcoming', verifyFirebaseToken, async (req: Request, res: Response) => {
     try {
       const userId = (req as AuthenticatedRequest).user.uid;
-      
+
       // Get subscriptions to check for custom split configurations and generate new payments
       const subscriptions = await storage.getUserSubscriptions(userId);
-      
+
       // Clean up duplicate pending payments first
       for (const subscription of subscriptions) {
         const currentPayments = subscription.payments || [];
         const members = subscription.tribe?.members || [];
-        
+
         for (const member of members) {
-          const memberPendingPayments = currentPayments.filter((p: { userId: any; status: string; }) => 
+          const memberPendingPayments = currentPayments.filter((p: { userId: any; status: string; }) =>
             p.userId === member.userId && p.status === 'pending'
           ).sort((a: { createdAt: any; }, b: { createdAt: any; }) => new Date(b.createdAt || 0).getTime() - new Date(a.createdAt || 0).getTime());
-          
+
           // If there are multiple pending payments, delete all but the most recent
           if (memberPendingPayments.length > 1) {
             for (let i = 1; i < memberPendingPayments.length; i++) {
@@ -1756,37 +1776,37 @@ Start connecting with your tribe now.
           }
         }
       }
-      
+
       // Re-fetch subscriptions after cleanup
       const cleanedSubscriptions = await storage.getUserSubscriptions(userId);
-      
+
       // Check each active subscription for missing next billing cycle payments
       for (const subscription of cleanedSubscriptions) {
         // Skip inactive subscriptions (but treat missing isActive field as active for backward compatibility)
         if (subscription.isActive === false) continue;
-        
+
         const members = subscription.tribe?.members || [];
         const currentPayments = subscription.payments || [];
-        
+
         // Check if all members have at least one paid payment
         const membersWithPaidPayments = members.filter((member: { userId: any; }) => {
           return currentPayments.some((p: { userId: any; status: string; }) => p.userId === member.userId && p.status === 'paid');
         });
-        
+
         // Check if all members have pending payments for next cycle
         const membersWithPendingPayments = members.filter((member: { userId: any; }) => {
           return currentPayments.some((p: { userId: any; status: string; }) => p.userId === member.userId && p.status === 'pending');
         });
-        
+
         // Only generate payments if all members have paid at least once and not all have pending payments
-        const shouldGeneratePayments = membersWithPaidPayments.length === members.length && 
-                                     membersWithPendingPayments.length < members.length;
-        
+        const shouldGeneratePayments = membersWithPaidPayments.length === members.length &&
+          membersWithPendingPayments.length < members.length;
+
         if (shouldGeneratePayments) {
           // Calculate next due date (30 days from now or based on renewal date)
           const nextDueDate = new Date();
           const renewalDate = new Date(subscription.renewalDate);
-          
+
           // If renewal date is in the future and within 45 days, use it
           if (renewalDate > new Date() && renewalDate <= new Date(Date.now() + 45 * 24 * 60 * 60 * 1000)) {
             nextDueDate.setTime(renewalDate.getTime());
@@ -1794,20 +1814,20 @@ Start connecting with your tribe now.
             // Otherwise, set due date to 7 days from now
             nextDueDate.setDate(nextDueDate.getDate() + 7);
           }
-          
+
           const servicePrice = parseFloat(subscription.ottService?.monthlyPrice || '0');
           const splitMethod = subscription.splitMethod || 'equal';
           const splitConfiguration = subscription.splitConfiguration || {};
-          
+
           // Generate payments only for members who don't have pending payments
           for (const member of members) {
-            const hasPendingPayment = currentPayments.some((p: { userId: any; status: string; }) => 
+            const hasPendingPayment = currentPayments.some((p: { userId: any; status: string; }) =>
               p.userId === member.userId && p.status === 'pending'
             );
-            
+
             if (!hasPendingPayment) {
               let amount = 0;
-              
+
               switch (splitMethod) {
                 case 'equal':
                   amount = servicePrice / members.length;
@@ -1822,7 +1842,7 @@ Start connecting with your tribe now.
                 default:
                   amount = servicePrice / members.length;
               }
-              
+
               // Create the new payment
               await storage.createPayment({
                 subscriptionId: subscription.id,
@@ -1834,15 +1854,15 @@ Start connecting with your tribe now.
             }
           }
         }
-        
+
         // Auto-fix payment amounts for custom splits
-        if (subscription.splitMethod === 'custom' && subscription.splitConfiguration && 
-            subscription.payments && subscription.payments.length > 0) {
-          
+        if (subscription.splitMethod === 'custom' && subscription.splitConfiguration &&
+          subscription.payments && subscription.payments.length > 0) {
+
           for (const member of members) {
             const expectedAmount = subscription.splitConfiguration[member.userId];
             const existingPayment = subscription.payments.find((p: any) => p.userId === member.userId && p.status === 'pending');
-            
+
             if (existingPayment && expectedAmount !== undefined) {
               const currentAmount = parseFloat(existingPayment.amount || '0');
               if (Math.abs(currentAmount - expectedAmount) > 0.01) {
@@ -1853,7 +1873,7 @@ Start connecting with your tribe now.
           }
         }
       }
-      
+
       const payments = await storage.getUpcomingPayments(userId);
       res.set('Cache-Control', 'no-cache, no-store, must-revalidate');
       res.set('Pragma', 'no-cache');
@@ -1918,23 +1938,23 @@ Start connecting with your tribe now.
       const subscriptionId = req.params.id;
       const userId = (req as AuthenticatedRequest).user.uid;
       const { amounts } = req.body;
-      
+
       const subscription = await storage.getSubscription(subscriptionId);
       if (!subscription) {
         return res.status(404).json({ message: "Subscription not found" });
       }
-      
+
       // Check if user is the subscription owner
       if (subscription.addedBy !== userId) {
         return res.status(403).json({ message: "Only subscription owner can modify split" });
       }
-      
+
       // Get tribe members
       const tribe = await storage.getTribe(subscription.tribeId);
       if (!tribe) {
         return res.status(404).json({ message: "Tribe not found" });
       }
-      
+
       // Update payment records for each member
       for (const [memberId, amount] of Object.entries(amounts as Record<string, number>)) {
         // Create new payment records for next billing cycle
@@ -1946,7 +1966,7 @@ Start connecting with your tribe now.
           dueDate: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000), // Due in 30 days
         });
       }
-      
+
       return res.json({ success: true, message: "Payment split updated successfully" });
     } catch (error) {
       console.error("Error updating subscription split:", error);
@@ -1960,23 +1980,23 @@ Start connecting with your tribe now.
       const subscriptionId = req.params.id;
       const userId = (req as AuthenticatedRequest).user.uid;
       const { preferredAmount, splitMethod } = req.body;
-      
+
       const subscription = await storage.getSubscription(subscriptionId);
       if (!subscription) {
         return res.status(404).json({ message: "Subscription not found" });
       }
-      
+
       // Check if user is a member of this subscription's tribe
       const tribe = await storage.getTribe(subscription.tribeId);
       if (!tribe) {
         return res.status(404).json({ message: "Tribe not found" });
       }
-      
+
       const isMember = tribe.members?.some((m: { userId: string; }) => m.userId === userId);
       if (!isMember) {
         return res.status(403).json({ message: "Access denied" });
       }
-      
+
       // Create activity record for the preference update
       await storage.createActivity({
         userId: userId,
@@ -1989,7 +2009,7 @@ Start connecting with your tribe now.
           tribeId: subscription.tribeId
         })
       });
-      
+
       return res.json({ success: true, message: "Payment preference updated" });
     } catch (error) {
       console.error("Error updating member preference:", error);
@@ -2002,7 +2022,7 @@ Start connecting with your tribe now.
     try {
       const userId = (req as AuthenticatedRequest).user.uid;
       const user = await storage.getUser(userId);
-      res.json({ 
+      res.json({
         enabled: user?.autoPayEnabled || false,
         nextPayment: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString()
       });
@@ -2076,8 +2096,8 @@ Start connecting with your tribe now.
         isActive: true
       });
 
-      return res.json({ 
-        success: true, 
+      return res.json({
+        success: true,
         autoPaySubscription: autoPaySub,
         monthlyAmount: splitAmount,
         razorpayOrderId: razorpaySubscription.id,
@@ -2112,17 +2132,17 @@ Start connecting with your tribe now.
       let successCount = 0;
       let failedCount = 0;
       let noPhoneCount = 0;
-      
+
       console.log(`WhatsApp notification: Checking ${tribe.members?.length || 0} members for phone numbers`);
-      
+
       for (const member of tribe.members || []) {
         if (member.userId !== userId) { // Don't notify the sender
           // Get full user details to check for phone number
           const memberUser = await storage.getUser(member.userId);
           const phoneNumber = memberUser?.phoneNumber;
-          
+
           console.log(`Member ${member.userId}: phone = ${phoneNumber ? phoneNumber : 'NOT FOUND'}`);
-          
+
           if (phoneNumber) {
             try {
               const success = await whatsappService.sendGeneralNotification(
@@ -2130,7 +2150,7 @@ Start connecting with your tribe now.
                 tribe.name,
                 message || 'Check STTribe app for new updates in your tribe!'
               );
-              
+
               if (success) {
                 successCount++;
                 notifications.push({
@@ -2179,8 +2199,8 @@ Start connecting with your tribe now.
         }),
       });
 
-      return res.json({ 
-        success: true, 
+      return res.json({
+        success: true,
         message: `WhatsApp notifications: ${successCount} sent, ${failedCount} failed, ${noPhoneCount} members have no phone number`,
         notificationsSent: successCount,
         notificationsFailed: failedCount,
@@ -2197,7 +2217,7 @@ Start connecting with your tribe now.
   app.post('/api/whatsapp/tribe-invitation', verifyFirebaseToken, async (req: Request, res: Response) => {
     try {
       const { phoneNumber, tribeName, inviterName, joinLink } = req.body;
-      
+
       if (!phoneNumber || !tribeName || !inviterName) {
         res.status(400).json({ message: "Missing required fields" });
         return;
@@ -2224,7 +2244,7 @@ Start connecting with your tribe now.
   app.post('/api/whatsapp/payment-reminder', verifyFirebaseToken, async (req: Request, res: Response) => {
     try {
       const { phoneNumber, tribeName, subscriptionName, amount, dueDate } = req.body;
-      
+
       if (!phoneNumber || !tribeName || !subscriptionName || !amount) {
         return res.status(400).json({ message: "Missing required fields" });
       }
@@ -2251,7 +2271,7 @@ Start connecting with your tribe now.
   app.post('/api/whatsapp/subscription-update', verifyFirebaseToken, async (req: Request, res: Response) => {
     try {
       const { phoneNumber, tribeName, subscriptionName, action, details } = req.body;
-      
+
       if (!phoneNumber || !tribeName || !subscriptionName || !action) {
         return res.status(400).json({ message: "Missing required fields" });
       }
@@ -2278,7 +2298,7 @@ Start connecting with your tribe now.
   app.post('/api/whatsapp/welcome', verifyFirebaseToken, async (req: Request, res: Response) => {
     try {
       const { phoneNumber, userName } = req.body;
-      
+
       if (!phoneNumber || !userName) {
         return res.status(400).json({ message: "Missing required fields" });
       }
@@ -2300,7 +2320,7 @@ Start connecting with your tribe now.
   app.post('/api/whatsapp/payment-confirmation', verifyFirebaseToken, async (req: Request, res: Response) => {
     try {
       const { phoneNumber, tribeName, subscriptionName, amount } = req.body;
-      
+
       if (!phoneNumber || !tribeName || !subscriptionName || !amount) {
         return res.status(400).json({ message: "Missing required fields" });
       }
@@ -2327,15 +2347,15 @@ Start connecting with your tribe now.
   app.post('/api/whatsapp/bulk-message', verifyFirebaseToken, async (req: Request, res: Response) => {
     try {
       const { phoneNumbers, message } = req.body;
-      
+
       if (!phoneNumbers || !Array.isArray(phoneNumbers) || !message) {
         return res.status(400).json({ message: "Missing required fields" });
       }
 
       const result = await whatsappService.sendBulkMessage(phoneNumbers, message);
 
-      return res.json({ 
-        success: true, 
+      return res.json({
+        success: true,
         message: `Bulk messages processed: ${result.success} sent, ${result.failed} failed`,
         successCount: result.success,
         failedCount: result.failed
@@ -2353,18 +2373,18 @@ Start connecting with your tribe now.
     try {
       const tribeId = req.params.id;
       const userId = (req as AuthenticatedRequest).user.uid;
-      
+
       // Verify user is member of this tribe
       const tribe = await storage.getTribe(tribeId);
       if (!tribe) {
         return res.status(404).json({ message: "Tribe not found" });
       }
-      
+
       const isMember = tribe.members?.some((m: any) => m.userId === userId);
       if (!isMember) {
         return res.status(403).json({ message: "Access denied" });
       }
-      
+
       // Get tribe messages (implementing basic chat functionality)
       const messages = await storage.getTribeMessages(tribeId);
       return res.json(messages);
@@ -2380,22 +2400,22 @@ Start connecting with your tribe now.
       const tribeId = req.params.id;
       const userId = (req as AuthenticatedRequest).user.uid;
       const { message, messageType = 'text', replyToId } = req.body;
-      
+
       if (!message) {
         return res.status(400).json({ message: "Message content is required" });
       }
-      
+
       // Verify user is member of this tribe
       const tribe = await storage.getTribe(tribeId);
       if (!tribe) {
         return res.status(404).json({ message: "Tribe not found" });
       }
-      
+
       const isMember = tribe.members?.some((m: any) => m.userId === userId);
       if (!isMember) {
         return res.status(403).json({ message: "Access denied" });
       }
-      
+
       // Create chat message
       const chatMessage = await storage.createTribeMessage({
         tribeId,
@@ -2404,7 +2424,7 @@ Start connecting with your tribe now.
         messageType,
         replyToId
       });
-      
+
       // Create activity log
       await storage.createActivity({
         userId,
@@ -2416,7 +2436,7 @@ Start connecting with your tribe now.
           messagePreview: message.substring(0, 50)
         })
       });
-      
+
       return res.json({ success: true, message: chatMessage });
     } catch (error) {
       console.error("Error sending tribe message:", error);
@@ -2429,23 +2449,23 @@ Start connecting with your tribe now.
     try {
       const userId = (req as AuthenticatedRequest).user.uid;
       const { email } = req.body;
-      
+
       if (!email) {
         return res.status(400).json({ message: "Email is required" });
       }
-      
+
       // Check if email is already in use
       const existingUser = await storage.getUserByEmail(email);
       if (existingUser && existingUser.id !== userId) {
         return res.status(400).json({ message: "Email is already in use by another account" });
       }
-      
+
       // Get current user
       const user = await storage.getUser(userId);
       if (!user) {
         return res.status(404).json({ message: "User not found" });
       }
-      
+
       // Update user with email (in real implementation, this would require email verification)
       const updatedUser = await storage.upsertUser({
         id: userId,
@@ -2455,7 +2475,7 @@ Start connecting with your tribe now.
         phoneNumber: user.phoneNumber,
         profileImageUrl: user.profileImageUrl
       });
-      
+
       // Create activity log
       await storage.createActivity({
         userId,
@@ -2463,11 +2483,11 @@ Start connecting with your tribe now.
         description: `Added email address: ${email}`,
         metadata: JSON.stringify({ email })
       });
-      
-      return res.json({ 
-        success: true, 
+
+      return res.json({
+        success: true,
         message: "Email added successfully",
-        user: updatedUser 
+        user: updatedUser
       });
     } catch (error) {
       console.error("Error adding email:", error);
@@ -2480,19 +2500,19 @@ Start connecting with your tribe now.
     try {
       const userId = (req as AuthenticatedRequest).user.uid;
       const { firstName, lastName, phoneNumber } = req.body;
-      
+
       // Get current user
       const user = await storage.getUser(userId);
       if (!user) {
         return res.status(404).json({ message: "User not found" });
       }
-      
+
       // Check if phone number is already in use
       if (phoneNumber && phoneNumber !== user.phoneNumber) {
         // In a real implementation, check for existing phone numbers
         // For now, we'll allow the update
       }
-      
+
       // Update user profile
       const updatedUser = await storage.upsertUser({
         id: userId,
@@ -2502,21 +2522,21 @@ Start connecting with your tribe now.
         phoneNumber: phoneNumber || user.phoneNumber,
         profileImageUrl: user.profileImageUrl
       });
-      
+
       // Create activity log
       await storage.createActivity({
         userId,
         type: "profile_updated",
         description: "Updated profile information",
-        metadata: JSON.stringify({ 
+        metadata: JSON.stringify({
           changes: { firstName, lastName, phoneNumber }
         })
       });
-      
-      return res.json({ 
-        success: true, 
+
+      return res.json({
+        success: true,
         message: "Profile updated successfully",
-        user: updatedUser 
+        user: updatedUser
       });
     } catch (error) {
       console.error("Error updating profile:", error);
@@ -2570,11 +2590,11 @@ Start connecting with your tribe now.
       for (const planData of selectedPlans) {
         try {
           console.log('Processing plan:', planData);
-          
+
           // Get OTT service by name
           const ottServices = await storage.getOttServices();
-          const ottService = ottServices.find(service => 
-            service.name.toLowerCase() === planData.platformName.toLowerCase()&&service.planName.toLowerCase() === planData.planName.toLowerCase()
+          const ottService = ottServices.find(service =>
+            service.name.toLowerCase() === planData.platformName.toLowerCase() && service.planName.toLowerCase() === planData.planName.toLowerCase()
           );
 
           if (!ottService) {
@@ -2587,7 +2607,7 @@ Start connecting with your tribe now.
           // Create subscription with credentials
           const renewalDate = new Date();
           renewalDate.setMonth(renewalDate.getMonth() + 1);
-          
+
           const subscription = await storage.createSubscription({
             tribeId,
             ottServiceId: ottService.id,
@@ -2658,7 +2678,7 @@ Start connecting with your tribe now.
   app.post("/api/purchase-with-credentials", verifyFirebaseToken, async (req: Request, res: Response) => {
     try {
       const userId = (req as AuthenticatedRequest).user.uid;
-      const { tribeId, selectedPlans, paymentDetails ,splitAmount} = req.body;
+      const { tribeId, selectedPlans, paymentDetails, splitAmount } = req.body;
       // , totalAmount, splitAmount it was in used
 
       if (!tribeId || !selectedPlans || selectedPlans.length === 0) {
@@ -2697,12 +2717,12 @@ Start connecting with your tribe now.
       for (const planData of selectedPlans) {
         try {
           console.log('Processing plan:', planData);
-          
+
           // Get OTT service by name
           const ottServices = await storage.getOttServices();
           console.log('Available OTT services:', ottServices.map(s => s.name));
-          
-          const ottService = ottServices.find(service => 
+
+          const ottService = ottServices.find(service =>
             service.name.toLowerCase() === planData.platformName.toLowerCase()
           );
 
@@ -2717,7 +2737,7 @@ Start connecting with your tribe now.
           // Create subscription with credentials
           const renewalDate = new Date();
           renewalDate.setMonth(renewalDate.getMonth() + 1); // Set renewal to next month
-          
+
           console.log('Creating subscription with data:', {
             tribeId,
             ottServiceId: ottService.id,
@@ -2727,7 +2747,7 @@ Start connecting with your tribe now.
             renewalDate: renewalDate,
             isActive: true
           });
-          
+
           const subscription = await storage.createSubscription({
             tribeId,
             ottServiceId: ottService.id,
@@ -2783,9 +2803,9 @@ Start connecting with your tribe now.
     } catch (error) {
       console.error('Purchase error:', error);
       console.error('Error stack:', (error as Error).stack);
-      return res.status(500).json({ 
+      return res.status(500).json({
         message: "Failed to process purchase",
-        error: (error as Error).message 
+        error: (error as Error).message
       });
     }
   });
@@ -2813,7 +2833,7 @@ Start connecting with your tribe now.
 
   //     // For demo purposes, we'll simulate successful payment processing
   //     // In production, integrate with actual payment providers
-      
+
   //     const subscriptions = [];
   //     const payments = [];
 
@@ -2849,7 +2869,7 @@ Start connecting with your tribe now.
 
   //         // Create payment for each tribe member
   //         const memberSplitAmount = Math.round(platform.price / (tribe.members?.length || 1));
-          
+
   //         for (const member of tribe.members || []) {
   //           const payment = await storage.createPayment({
   //             userId: member.userId,
@@ -2942,7 +2962,7 @@ Start connecting with your tribe now.
           description: "Razorpay Payment Gateway"
         }
       ];
-      
+
       res.json(paymentMethods);
     } catch (error) {
       console.error("Error fetching payment methods:", error);
@@ -2961,7 +2981,7 @@ Start connecting with your tribe now.
 
       // Verify payment with Razorpay
       const isValid = verifyRazorpayPayment(razorpay_order_id, razorpay_payment_id, razorpay_signature);
-      
+
       if (isValid) {
         return res.json({ success: true, message: "Payment verified successfully" });
       } else {
@@ -3031,7 +3051,7 @@ Start connecting with your tribe now.
       const { tribeId } = req.params;
       const userId = (req as AuthenticatedRequest).user.uid;
       const messageData = { ...req.body, tribeId, userId };
-      
+
       const message = await storage.createTribeMessage(messageData);
       res.json(message);
     } catch (error) {
@@ -3080,7 +3100,7 @@ Start connecting with your tribe now.
       const { tribeId } = req.params;
       const { userId: memberToRemove } = req.body;
       const currentUserId = (req as AuthenticatedRequest).user.uid;
-      
+
       // Check if current user is tribe owner
       const tribe = await storage.getTribe(tribeId);
       if (!tribe) {
@@ -3089,11 +3109,11 @@ Start connecting with your tribe now.
       if (tribe?.createdBy !== currentUserId) {
         return res.status(403).json({ message: "Only tribe owner can remove members" });
       }
-      
+
       // Remove from tribe and revoke access to all subscriptions
       await storage.removeTribeMember(tribeId, memberToRemove);
       await storage.revokeSubscriptionAccess(tribeId, memberToRemove);
-      
+
       return res.json({ success: true });
     } catch (error) {
       console.error("Error removing tribe member:", error);
@@ -3104,9 +3124,9 @@ Start connecting with your tribe now.
 
   app.post('/api/razorpay/verify', async (req: Request, res: Response) => {
     try {
-      const { 
-        razorpay_order_id, 
-        razorpay_payment_id, 
+      const {
+        razorpay_order_id,
+        razorpay_payment_id,
         razorpay_signature,
         tribeId,
         memberId,
@@ -3133,7 +3153,7 @@ Start connecting with your tribe now.
 
       // Update member payment status in tribe document with comprehensive linking
       console.log(`Payment verified successfully. Updating tribe ${tribeId} member ${memberId} status to PAID`);
-      
+
       await admin.firestore().collection('tribes').doc(tribeId).update({
         [`memberPayments.${memberId}`]: {
           status: 'paid',
@@ -3160,7 +3180,7 @@ Start connecting with your tribe now.
       }
 
       // Create payment record in payments collection
-       await storage.createPayment({
+      await storage.createPayment({
         userId: memberId,
         subscriptionId: subscriptionId,
         amount: paymentAmount.toString(),
@@ -3171,12 +3191,12 @@ Start connecting with your tribe now.
 
       console.log(`Payment processing complete: Member ${memberId} paid ₹${paymentAmount} for tribe ${tribeId}`);
 
-      return res.json({ 
-        success: true, 
+      return res.json({
+        success: true,
         message: 'Payment verified and processed successfully',
         paymentAmount,
         tribeId,
-        subscriptionId 
+        subscriptionId
       });
 
     } catch (error) {
@@ -3190,7 +3210,7 @@ Start connecting with your tribe now.
     try {
       const { amount, currency = 'INR', receipt } = req.body;
       // const userId = (req as AuthenticatedRequest).user.uid;
-      console.log(razorpayConfig.key_id,razorpayConfig.key_secret);
+      console.log(razorpayConfig.key_id, razorpayConfig.key_secret);
 
       console.log('Creating Razorpay order:', { amount, currency, receipt });
       console.log('Razorpay config:', { key_id: razorpayConfig.key_id ? 'configured' : 'missing' });
@@ -3198,13 +3218,13 @@ Start connecting with your tribe now.
       // Create Razorpay order
       const order = await createRazorpayOrder(
         amount, // Amount should already be in paise
-        currency, 
+        currency,
         receipt
       );
 
       console.log('Razorpay order created:', order);
 
-      res.json({ 
+      res.json({
         id: order.id,
         amount: order.amount,
         currency: order.currency,
@@ -3213,20 +3233,20 @@ Start connecting with your tribe now.
     } catch (error: any) {
       console.error("Error creating Razorpay order:", error);
       console.error("Error details:", error.message, error.statusCode);
-      res.status(500).json({ 
+      res.status(500).json({
         message: "Failed to create Razorpay order",
-        error: error.message 
+        error: error.message
       });
     }
   });
 
   app.post("/api/subscriptions/complete-purchase", verifyFirebaseToken, async (req: Request, res: Response) => {
     try {
-      const { 
-        razorpay_order_id, 
-        razorpay_payment_id, 
+      const {
+        razorpay_order_id,
+        razorpay_payment_id,
         razorpay_signature,
-        metadata 
+        metadata
       } = req.body;
       const userId = (req as AuthenticatedRequest).user.uid;
 
@@ -3236,7 +3256,7 @@ Start connecting with your tribe now.
         razorpay_payment_id,
         razorpay_signature
       );
-      
+
       if (!isValidPayment) {
         return res.status(400).json({ message: "Payment verification failed" });
       }
@@ -3263,7 +3283,7 @@ Start connecting with your tribe now.
         // Create subscription record with renewal date (30 days from now)
         const renewalDate = new Date();
         renewalDate.setMonth(renewalDate.getMonth() + 1);
-        
+
         const subscription = await storage.createSubscription({
           tribeId: tribeId,
           ottServiceId: platform.id,
@@ -3338,7 +3358,7 @@ Start connecting with your tribe now.
   //       { name: "Paramount+", monthlyPrice: 9.99, color: "#0064FF" },
   //       { name: "Peacock", monthlyPrice: 4.99, color: "#FA6400" }
   //     ];
-      
+
   //     const platform = OTT_SERVICES.find(p => p.name === platformId);
   //     if (!platform) {
   //       return res.status(404).json({ message: "Platform not found" });
@@ -3357,7 +3377,7 @@ Start connecting with your tribe now.
   //     let ottService = await storage.getOttServices().then(services => 
   //       services.find(s => s.name === platform.name)
   //     );
-      
+
   //     if (!ottService) {
   //       ottService = await storage.createOttService({
   //         name: platform.name,
@@ -3417,7 +3437,7 @@ Start connecting with your tribe now.
   //   try {
   //     const { subscriptions, notes, tribeId } = req.body;
   //     const userId = (req as AuthenticatedRequest).user.uid;
-      
+
   //     if (!subscriptions || !Array.isArray(subscriptions) || subscriptions.length === 0) {
   //       return res.status(400).json({ message: "At least one subscription is required" });
   //     }
@@ -3455,9 +3475,9 @@ Start connecting with your tribe now.
   // Razorpay payment verification endpoint
   app.post("/api/razorpay/verify-payment", verifyFirebaseToken, async (req: Request, res: Response) => {
     try {
-      const { 
-        razorpay_order_id, 
-        razorpay_payment_id, 
+      const {
+        razorpay_order_id,
+        razorpay_payment_id,
         razorpay_signature,
         paymentIds,
         subscriptionId,
@@ -3474,21 +3494,21 @@ Start connecting with your tribe now.
         razorpay_payment_id,
         razorpay_signature
       );
-      
+
       if (!isValidPayment) {
         console.log('Payment signature verification failed');
         return res.status(400).json({ message: "Payment verification failed" });
       }
-      if(isValidPayment){
+      if (isValidPayment) {
         await storage.createPayment({
-            userId: userId,
-            subscriptionId: subscriptionId,
-            amount: amount.toString(),
-            status: "paid",
-            dueDate: new Date(),
-            stripePaymentIntentId: razorpay_payment_id
-          });
-        
+          userId: userId,
+          subscriptionId: subscriptionId,
+          amount: amount.toString(),
+          status: "paid",
+          dueDate: new Date(),
+          stripePaymentIntentId: razorpay_payment_id
+        });
+
       }
       // below code is not woeking as we are not sending pendindg payment ids from frontend, It was there so I have not touched this
 
@@ -3500,18 +3520,18 @@ Start connecting with your tribe now.
           if (typeof paymentId === 'string') {
             cleanPaymentId = paymentId.replace(/^"|"$/g, '').replace(/\["|"\]/g, '');
           }
-          
+
           if (cleanPaymentId && cleanPaymentId.length > 0) {
             try {
               // await storage.updatePaymentStatus(cleanPaymentId, "paid", razorpay_payment_id);
-             await storage.createPayment({
-            userId: userId,
-            subscriptionId: subscriptionId,
-            amount: amount.toString(),
-            status: "paid",
-            dueDate: new Date(),
-            stripePaymentIntentId: razorpay_payment_id
-          });
+              await storage.createPayment({
+                userId: userId,
+                subscriptionId: subscriptionId,
+                amount: amount.toString(),
+                status: "paid",
+                dueDate: new Date(),
+                stripePaymentIntentId: razorpay_payment_id
+              });
 
               console.log('Updated payment status for:', cleanPaymentId);
             } catch (error) {
@@ -3521,10 +3541,10 @@ Start connecting with your tribe now.
         }
       }
 
-      return res.json({ 
-        success: true, 
+      return res.json({
+        success: true,
         message: "Payment verified successfully",
-        paymentId: razorpay_payment_id 
+        paymentId: razorpay_payment_id
       });
     } catch (error: any) {
       console.error("Error verifying Razorpay payment:", error);
@@ -3533,11 +3553,11 @@ Start connecting with your tribe now.
   });
 
 
-   app.post("/api/recharge/razorpay/verify-payment", verifyFirebaseToken, async (req: Request, res: Response) => {
+  app.post("/api/recharge/razorpay/verify-payment", verifyFirebaseToken, async (req: Request, res: Response) => {
     try {
-      const { 
-        razorpay_order_id, 
-        razorpay_payment_id, 
+      const {
+        razorpay_order_id,
+        razorpay_payment_id,
         razorpay_signature,
         userId,
         Mobilenumber,
@@ -3561,22 +3581,22 @@ Start connecting with your tribe now.
         console.log('Payment signature verification failed');
         return res.status(400).json({ message: "Payment verification failed" });
       }
-      if(isValidPayment){
+      if (isValidPayment) {
         paymentResult = await storage.createPayment({
-            userId: userId,
-            amount: amount.toString(),
-            status: "paid",
-            dueDate: new Date(),
-            stripePaymentIntentId: razorpay_payment_id,
-            Mobilenumber: Mobilenumber||null,
-            email: email||null,
-            serviceType: serviceType||null,
-            subscriptionId: subscriptionId||null
-          });
+          userId: userId,
+          amount: amount.toString(),
+          status: "paid",
+          dueDate: new Date(),
+          stripePaymentIntentId: razorpay_payment_id,
+          Mobilenumber: Mobilenumber || null,
+          email: email || null,
+          serviceType: serviceType || null,
+          subscriptionId: subscriptionId || null
+        });
       }
 
-      return res.json({ 
-        success: true, 
+      return res.json({
+        success: true,
         message: "Payment verified successfully",
         paymentId: paymentResult?.id || null
       });
@@ -3603,7 +3623,7 @@ Start connecting with your tribe now.
   //     }
 
   //     const createdSubscriptions = [];
-      
+
   //     // Create subscriptions after successful payment
   //     for (const sub of subscriptions) {
   //       try {
@@ -3673,7 +3693,7 @@ Start connecting with your tribe now.
   //   try {
   //     const { subscriptions, notes } = req.body;
   //     const userId = (req as AuthenticatedRequest).user.uid;
-      
+
   //     if (!subscriptions || !Array.isArray(subscriptions) || subscriptions.length === 0) {
   //       return res.status(400).json({ message: "At least one subscription is required" });
   //     }
@@ -3760,10 +3780,10 @@ Start connecting with your tribe now.
   //     console.log('=== SHARE MULTIPLE SUBSCRIPTIONS REQUEST START ===');
   //     console.log('Request body:', req.body);
   //     console.log('User:', (req as AuthenticatedRequest).user);
-      
+
   //     const userId = (req as AuthenticatedRequest).user?.uid || (req as AuthenticatedRequest).user?.claims?.sub;
   //     const { subscriptions, tribeId, sendPaymentNotifications, splitMethod, splitConfiguration } = req.body;
-      
+
   //     console.log('Extracted values:', { userId, tribeId, subscriptionsCount: subscriptions?.length });
 
   //     if (!subscriptions || subscriptions.length === 0) {
@@ -3786,7 +3806,7 @@ Start connecting with your tribe now.
   //       tribeMembers: tribe.members.map((m: { userId: any; id: any; }) => ({ userId: m.userId, id: m.id })),
   //       reqUser: (req as AuthenticatedRequest).user
   //     });
-      
+
   //     // Try multiple ID formats for membership check
   //     const isMember = tribe.members.some((member: { userId: string; id: string; }) => 
   //       member.userId === userId || 
@@ -3794,7 +3814,7 @@ Start connecting with your tribe now.
   //       member.id === userId ||
   //       member.id === (req as AuthenticatedRequest).user?.uid
   //     );
-      
+
   //     if (!isMember) {
   //       return res.status(403).json({ 
   //         message: "You are not a member of this tribe",
@@ -3850,13 +3870,13 @@ Start connecting with your tribe now.
   //         // Create payment records for each tribe member
   //         const baseServicePrice = parseFloat(ottService.monthlyPrice);
   //         const members = tribe.members || [];
-          
+
   //         for (const member of members) {
   //           const dueDate = new Date();
   //           dueDate.setDate(dueDate.getDate() + 7); // Payment due in 7 days
-            
+
   //           let amount = 0;
-            
+
   //           // Calculate amount based on split method
   //           switch (splitMethod || 'equal') {
   //             case 'equal': {
@@ -3881,7 +3901,7 @@ Start connecting with your tribe now.
   //                 amount = totalWithFeeDefault / members.length;
   //             }
   //           }
-            
+
   //           // Create payment record
   //           await storage.createPayment({
   //             subscriptionId: newSubscription.id,
@@ -3978,24 +3998,24 @@ Start connecting with your tribe now.
     try {
       const userId = (req as AuthenticatedRequest).user.uid;
       const subscriptions = await storage.getUserSubscriptions(userId);
-      
+
       // Force update payment amounts for custom splits
       for (const subscription of subscriptions) {
-        if (subscription.splitMethod === 'custom' && subscription.splitConfiguration && 
-            subscription.payments && subscription.payments.length > 0) {
-          
+        if (subscription.splitMethod === 'custom' && subscription.splitConfiguration &&
+          subscription.payments && subscription.payments.length > 0) {
+
           console.log(`Force-fixing payments for subscription ${subscription.id} with custom split`);
           console.log('Split configuration:', subscription.splitConfiguration);
-          
+
           const members = subscription.tribe?.members || [];
           for (const member of members) {
             const expectedAmount = subscription.splitConfiguration[member.userId];
             const existingPayment = subscription.payments.find((p: any) => p.userId === member.userId);
-            
+
             if (existingPayment && expectedAmount !== undefined) {
               const currentAmount = parseFloat(existingPayment.amount || '0');
               console.log(`Payment for ${member.userId}: current=${currentAmount}, expected=${expectedAmount}`);
-              
+
               // Always update if amounts don't match exactly
               if (currentAmount !== expectedAmount) {
                 console.log(`Force-updating payment amount for ${member.userId}: ${currentAmount} -> ${expectedAmount}`);
@@ -4005,7 +4025,7 @@ Start connecting with your tribe now.
           }
         }
       }
-      
+
       // Fetch updated subscriptions after fixes
       const updatedSubscriptions = await storage.getUserSubscriptions(userId);
       res.json(updatedSubscriptions);
@@ -4022,29 +4042,29 @@ Start connecting with your tribe now.
   //   try {
   //     const userId = (req as AuthenticatedRequest).user.uid;
   //     const subscriptionId = req.params.id;
-      
+
   //     // Get subscription to check ownership
   //     const subscription = await storage.getSubscription(subscriptionId);
-      
+
   //     if (!subscription) {
   //       return res.status(404).json({ message: "Subscription not found" });
   //     }
-      
+
   //     // Only the subscription creator can delete it
   //     if (subscription.addedBy !== userId) {
   //       return res.status(403).json({ message: "Only the subscription creator can delete it" });
   //     }
-      
+
   //     // Delete all related payment records first
   //     if (subscription.payments) {
   //       for (const payment of subscription.payments) {
   //         await storage.deletePayment(payment.id);
   //       }
   //     }
-      
+
   //     // Delete the subscription
   //     await storage.deleteSubscription(subscriptionId);
-      
+
   //     // Log activity
   //     await storage.createActivity({
   //       type: "subscription_deleted",
@@ -4052,7 +4072,7 @@ Start connecting with your tribe now.
   //       description: `Deleted ${subscription.ottService?.name} subscription`,
   //       tribeId: subscription.tribeId
   //     });
-      
+
   //     res.json({ message: "Subscription deleted successfully" });
   //   } catch (error) {
   //     console.error("Error deleting subscription:", error);
@@ -4087,7 +4107,7 @@ Start connecting with your tribe now.
       // Check if user is admin/owner of the tribe
       const userMember = tribe.members?.find((member: { userId: string; }) => member.userId === userId);
       const isAdmin = userMember?.role === 'admin' || userMember?.role === 'owner';
-      
+
       if (!isAdmin) {
         return res.status(403).json({ message: "Only tribe admins can delete subscriptions" });
       }
@@ -4121,9 +4141,9 @@ Start connecting with your tribe now.
         tribeId: subscription.tribeId
       });
 
-      return res.json({ 
+      return res.json({
         message: "Subscription deleted successfully",
-        subscriptionName: subscription.ottService?.name 
+        subscriptionName: subscription.ottService?.name
       });
     } catch (error) {
       console.error("Error deleting subscription:", error);
@@ -4136,30 +4156,30 @@ Start connecting with your tribe now.
   //   try {
   //     const subscriptionId = req.params.id;
   //     const userId = (req as AuthenticatedRequest).user.uid;
-      
+
   //     // Get subscription details
   //     const subscription = await storage.getSubscription(subscriptionId);
   //     if (!subscription) {
   //       return res.status(404).json({ message: "Subscription not found" });
   //     }
-      
+
   //     // Check if user is member of the tribe
   //     const tribe = await storage.getTribe(subscription.tribeId);
   //     if (!tribe) {
   //       return res.status(404).json({ message: "Tribe not found" });
   //     }
-      
+
   //     const isMember = tribe.members?.some((member: { userId: string; }) => member.userId === userId);
   //     if (!isMember) {
   //       return res.status(403).json({ message: "You are not a member of this tribe" });
   //     }
-      
+
   //     // Check if user has paid their share
   //     const userPayment = subscription.payments?.find((payment: { userId: string; }) => payment.userId === userId);
   //     if (!userPayment || userPayment.status !== 'paid') {
   //       return res.status(402).json({ message: "Payment required to view credentials" });
   //     }
-      
+
   //     // Return credentials
   //     res.json({
   //       email: subscription.email,
@@ -4167,7 +4187,7 @@ Start connecting with your tribe now.
   //       platformName: subscription.ottService?.name,
   //       subscriptionId: subscription.id
   //     });
-      
+
   //   } catch (error) {
   //     console.error("Error fetching credentials:", error);
   //     res.status(500).json({ message: "Failed to fetch credentials" });
@@ -4312,7 +4332,7 @@ Start connecting with your tribe now.
     try {
       const { paymentId, amount } = req.body;
       const userId = (req as AuthenticatedRequest).user?.uid;
-      
+
       // Mark payment as completed for testing
       if (typeof (storage as any).updatePaymentStatus === 'function') {
         await (storage as any).updatePaymentStatus(paymentId, "paid", `test_payment_${Date.now()}`);
@@ -4321,7 +4341,7 @@ Start connecting with your tribe now.
       } else {
         throw new Error("No method available to update payment status on storage");
       }
-      
+
       // Create activity for payment completion
       await storage.createActivity({
         userId: userId,
@@ -4333,11 +4353,11 @@ Start connecting with your tribe now.
           testMode: true
         }
       });
-      
-      res.json({ 
+
+      res.json({
         message: "Test payment completed successfully",
         paymentId,
-        amount 
+        amount
       });
     } catch (error) {
       console.error("Test payment completion error:", error);
@@ -4375,7 +4395,7 @@ Start connecting with your tribe now.
         // Create subscription record
         const renewalDate = new Date();
         renewalDate.setMonth(renewalDate.getMonth() + 1);
-        
+
         const subscription = await storage.createSubscription({
           tribeId: tribeId,
           ottServiceId: platform.id,
@@ -4451,9 +4471,9 @@ Start connecting with your tribe now.
       res.json(content);
     } catch (error: any) {
       console.error("Platform content error:", error);
-      res.status(500).json({ 
-        message: "Failed to fetch platform content", 
-        error: error.message 
+      res.status(500).json({
+        message: "Failed to fetch platform content",
+        error: error.message
       });
     }
   });
@@ -4465,9 +4485,9 @@ Start connecting with your tribe now.
       res.json(content);
     } catch (error: any) {
       console.error("Category content error:", error);
-      res.status(500).json({ 
-        message: "Failed to fetch category content", 
-        error: error.message 
+      res.status(500).json({
+        message: "Failed to fetch category content",
+        error: error.message
       });
     }
   });
@@ -4476,10 +4496,10 @@ Start connecting with your tribe now.
   app.get('/api/ott/plans/:platform', verifyFirebaseToken, async (req: Request, res: Response) => {
     try {
       const { platform } = req.params;
-      
+
       // Get plans from external APIs (PaySprint/RC Soft)
       const externalPlans = await ottManager.getAvailablePlans(platform);
-      
+
       // Fallback to our static plans if external APIs aren't available
       const staticPlans = await storage.getOttServices().then(services => {
         const service = services.find(s => s.name.toLowerCase().includes(platform.toLowerCase()));
@@ -4498,9 +4518,9 @@ Start connecting with your tribe now.
       res.json(allPlans);
     } catch (error: any) {
       console.error("Plans fetch error:", error);
-      res.status(500).json({ 
-        message: "Failed to fetch subscription plans", 
-        error: error.message 
+      res.status(500).json({
+        message: "Failed to fetch subscription plans",
+        error: error.message
       });
     }
   });
@@ -4543,8 +4563,8 @@ Start connecting with your tribe now.
       });
     } catch (error: any) {
       console.error("Subscription activation error:", error);
-      return res.status(500).json({ 
-        message: "Failed to activate subscription", 
+      return res.status(500).json({
+        message: "Failed to activate subscription",
         error: error.message,
         suggestion: "Please check if PaySprint or RC Soft API keys are configured"
       });
@@ -4559,13 +4579,13 @@ Start connecting with your tribe now.
 
       // Get all tribes
       const allTribes = await storage.getUserTribes(userId);
-      
+
       // Filter tribes based on shared platform interests
       const matchingTribes = allTribes.filter(tribe => {
         if (platforms && typeof platforms === 'string') {
           const requestedPlatforms = platforms.split(',');
-          const tribeHasPlatforms = tribe.subscriptions.some((sub: { ottService: { name: string; }; }) => 
-            requestedPlatforms.some(platform => 
+          const tribeHasPlatforms = tribe.subscriptions.some((sub: { ottService: { name: string; }; }) =>
+            requestedPlatforms.some(platform =>
               sub.ottService.name.toLowerCase().includes(platform.toLowerCase())
             )
           );
@@ -4576,8 +4596,8 @@ Start connecting with your tribe now.
 
       res.json({
         matches: matchingTribes,
-        suggestion: matchingTribes.length > 0 ? 
-          "Found tribes with similar platform interests" : 
+        suggestion: matchingTribes.length > 0 ?
+          "Found tribes with similar platform interests" :
           "No matching tribes found - consider creating a new tribe"
       });
     } catch (error: any) {
@@ -4593,18 +4613,18 @@ Start connecting with your tribe now.
       const { oldUserId, newUserId } = req.body;
 
       console.log(`Fixing tribe member ID: ${oldUserId} -> ${newUserId} for tribe ${tribeId}`);
-      
+
       // Use the storage instance to fix the member ID
       const storageInstance = storage as any;
       await storageInstance.fixTribeMemberUserId(tribeId, oldUserId, newUserId);
-      
-      res.json({ 
-        success: true, 
+
+      res.json({
+        success: true,
         message: 'Member ID updated successfully',
         oldUserId,
         newUserId
       });
-      
+
     } catch (error) {
       console.error('Error fixing tribe member ID:', error);
       res.status(500).json({ message: 'Failed to fix member ID' });
@@ -4616,10 +4636,10 @@ Start connecting with your tribe now.
     try {
       // Check which platforms are available through our providers
       const availablePlatforms = [];
-      
+
       // This would be expanded with real API calls to check platform availability
       const staticPlatforms = await storage.getOttServices();
-      
+
       for (const platform of staticPlatforms) {
         try {
           const plans = await ottManager.getAvailablePlans(platform.name);
@@ -4653,17 +4673,17 @@ Start connecting with your tribe now.
   app.post('/api/admin/fix-ott-pricing', async (req: Request, res: Response) => {
     try {
       const { serviceId, monthlyPrice } = req.body;
-      
+
       if (!serviceId || !monthlyPrice) {
         return res.status(400).json({ message: "Service ID and monthly price are required" });
       }
-      
+
       // Update the OTT service with pricing data
       await (storage as any).db.collection("ottServices").doc(serviceId).update({
         monthlyPrice: monthlyPrice.toString(),
         updatedAt: admin.firestore.FieldValue.serverTimestamp()
       });
-      
+
       console.log(`Updated OTT service ${serviceId} with price ${monthlyPrice}`);
       return res.json({ success: true, message: "OTT service pricing updated" });
     } catch (error) {
@@ -4676,7 +4696,7 @@ Start connecting with your tribe now.
   app.post('/api/admin/fix-payment-amounts', async (req: Request, res: Response) => {
     try {
       const { subscriptionId } = req.body;
-      
+
       if (!subscriptionId) {
         return res.status(400).json({ message: "Subscription ID is required" });
       }
@@ -4689,7 +4709,7 @@ Start connecting with your tribe now.
 
       const subscriptionData = subscriptionDoc.data();
       const ottServiceDoc = await (storage as any).db.collection("ottServices").doc(subscriptionData.ottServiceId).get();
-      
+
       if (!ottServiceDoc.exists) {
         return res.status(404).json({ message: "OTT service not found" });
       }
@@ -4709,7 +4729,7 @@ Start connecting with your tribe now.
 
       const tribeData = tribeDoc.data();
       const memberCount = tribeData.memberIds ? tribeData.memberIds.length : 1;
-      
+
       // Calculate split amount with 9% platform fee
       const baseAmount = monthlyPrice / memberCount;
       const finalAmount = Math.round((baseAmount * 1.09) * 100) / 100; // 9% fee + rounding
@@ -4729,8 +4749,8 @@ Start connecting with your tribe now.
       await Promise.all(updatePromises);
 
       console.log(`Updated ${paymentsSnapshot.docs.length} payments for subscription ${subscriptionId} with amount ₹${finalAmount}`);
-      return res.json({ 
-        success: true, 
+      return res.json({
+        success: true,
         message: "Payment amounts updated successfully",
         updatedPayments: paymentsSnapshot.docs.length,
         newAmount: finalAmount
@@ -4746,7 +4766,7 @@ Start connecting with your tribe now.
     try {
       const userId = (req as AuthenticatedRequest).user.uid;
       const user = await storage.getUser(userId);
-      
+
       // Only allow specific admin users to clean test data
       if (!user || !['patil.sangamesh29@gmail.com', 'admin@sttribe.com'].includes(user.email || '')) {
         return res.status(403).json({ message: "Unauthorized: Admin access required" });
@@ -4754,7 +4774,7 @@ Start connecting with your tribe now.
 
       const testUsers = [
         'patil.sangamesh29@gmail.com',
-        'sangaa.patil@gmail.com', 
+        'sangaa.patil@gmail.com',
         '9538888024',
         '9019344426'
       ];
@@ -4764,14 +4784,14 @@ Start connecting with your tribe now.
 
       // Get all subscriptions
       const subscriptionsSnapshot = await admin.firestore().collection('subscriptions').get();
-      
+
       for (const subDoc of subscriptionsSnapshot.docs) {
         const subData = subDoc.data();
         const addedBy = subData.addedBy || '';
-        
+
         // Check if subscription belongs to test users
-        const isTestUserSubscription = testUsers.some(testUser => 
-          addedBy === testUser || 
+        const isTestUserSubscription = testUsers.some(testUser =>
+          addedBy === testUser ||
           addedBy.includes(testUser) ||
           (subData.email && subData.email === testUser) ||
           (subData.phoneNumber && subData.phoneNumber === testUser)
@@ -4814,7 +4834,7 @@ Start connecting with your tribe now.
   //   try {
   //     const userId = (req as AuthenticatedRequest).user.uid;
   //     const user = await storage.getUser(userId);
-      
+
   //     // Only allow specific admin users to clean test data
   //     if (!user || !['patil.sangamesh29@gmail.com', 'admin@sttribe.com'].includes(user.email || '')) {
   //       return res.status(403).json({ message: "Unauthorized: Admin access required" });
@@ -4823,18 +4843,18 @@ Start connecting with your tribe now.
   //     // Clean up duplicates and test subscriptions
   //     const batch = admin.firestore().batch();
   //     let deletedCount = 0;
-      
+
   //     // Get all subscriptions and remove duplicates
   //     const subscriptionsSnapshot = await admin.firestore().collection('subscriptions').get();
   //     const seenSubscriptions = new Set();
-      
+
   //     for (const doc of subscriptionsSnapshot.docs) {
   //       const data = doc.data();
   //       const subscriptionKey = `${data.tribeId}-${data.ottServiceId}-${data.addedBy}`;
   //       const cost = parseFloat(data.cost || '0');
   //       const email = data.email || '';
   //       const password = data.password || '';
-        
+
   //       // Delete if duplicate or has ₹0 amount or test data
   //       if (seenSubscriptions.has(subscriptionKey) || 
   //           cost === 0 || 
@@ -4888,18 +4908,18 @@ Start connecting with your tribe now.
   //   try {
   //     const batch = db.batch();
   //     let deletedCount = 0;
-      
+
   //     // Remove duplicate subscriptions based on tribe-service-user combination
   //     const subscriptionsSnapshot = await db.collection('subscriptions').get();
   //     const seenSubscriptions = new Set();
-      
+
   //     for (const doc of subscriptionsSnapshot.docs) {
   //       const data = doc.data();
   //       const subscriptionKey = `${data.tribeId}-${data.ottServiceId}-${data.addedBy}`;
   //       const cost = parseFloat(data.cost || '0');
   //       const email = data.email || '';
   //       const password = data.password || '';
-        
+
   //       // Remove if duplicate or has ₹0 amount or test data
   //       if (seenSubscriptions.has(subscriptionKey) || 
   //           cost === 0 || 
@@ -4914,15 +4934,15 @@ Start connecting with your tribe now.
   //         seenSubscriptions.add(subscriptionKey);
   //       }
   //     }
-      
+
   //     // Remove duplicate payments
   //     const paymentsSnapshot = await db.collection('payments').get();
   //     const seenPayments = new Set();
-      
+
   //     for (const doc of paymentsSnapshot.docs) {
   //       const data = doc.data();
   //       const paymentKey = `${data.subscriptionId}-${data.userId}`;
-        
+
   //       if (seenPayments.has(paymentKey)) {
   //         batch.delete(doc.ref);
   //         deletedCount++;
@@ -4931,9 +4951,9 @@ Start connecting with your tribe now.
   //         seenPayments.add(paymentKey);
   //       }
   //     }
-      
+
   //     await batch.commit();
-      
+
   //     res.json({ 
   //       success: true, 
   //       message: "Duplicates removed successfully",
@@ -4998,9 +5018,9 @@ Start connecting with your tribe now.
   app.post('/api/recharge-payment', verifyFirebaseToken, async (req: Request, res: Response) => {
     try {
       const userId = (req as AuthenticatedRequest).user.uid;
-      const {  memberId, amount } = req.body;
+      const { memberId, amount } = req.body;
 
-      
+
 
       // Create Razorpay order for member payment with tribe linking
       const razorpayOrder = await razorpay.orders.create({
@@ -5034,7 +5054,7 @@ Start connecting with your tribe now.
   //   try {
   //     const userId = (req as AuthenticatedRequest).user.uid;
   //     const user = await storage.getUser(userId);
-      
+
   //     if (!user) {
   //       return res.status(404).json({ message: "User not found" });
   //     }
@@ -5059,9 +5079,9 @@ Start connecting with your tribe now.
     try {
       const userId = (req as AuthenticatedRequest).user.uid;
       const { settings } = req.body;
-      
+
       await storage.updateUserSettings(userId, settings);
-      
+
       res.json({ message: "Settings updated successfully" });
     } catch (error) {
       console.error("Error updating settings:", error);
@@ -5072,7 +5092,7 @@ Start connecting with your tribe now.
   app.get('/api/export-data', verifyFirebaseToken, async (req: Request, res: Response) => {
     try {
       const userId = (req as AuthenticatedRequest).user.uid;
-      
+
       // Get all user data
       const [user, tribes, subscriptions, payments, activities] = await Promise.all([
         storage.getUser(userId),
@@ -5115,7 +5135,7 @@ Start connecting with your tribe now.
   app.post('/api/reset-preferences', verifyFirebaseToken, async (req: Request, res: Response) => {
     try {
       const userId = (req as AuthenticatedRequest).user.uid;
-      
+
       const defaultSettings = {
         paymentReminders: true,
         tribeInvitations: true,
@@ -5123,9 +5143,9 @@ Start connecting with your tribe now.
         profileVisibility: 'tribe-members',
         activitySharing: true,
       };
-      
+
       await storage.updateUserSettings(userId, defaultSettings);
-      
+
       res.json({ message: "Preferences reset to defaults" });
     } catch (error) {
       console.error("Error resetting preferences:", error);
@@ -5136,10 +5156,10 @@ Start connecting with your tribe now.
   app.delete('/api/account', verifyFirebaseToken, async (req: Request, res: Response) => {
     try {
       const userId = (req as AuthenticatedRequest).user.uid;
-      
+
       // Delete user account and all associated data
       await storage.deleteUserAccount(userId);
-      
+
       res.json({ message: "Account deleted successfully" });
     } catch (error) {
       console.error("Error deleting account:", error);
@@ -5151,17 +5171,17 @@ Start connecting with your tribe now.
   // app.get('/api/users/:userId/settings', verifyFirebaseToken, async (req: Request, res: Response) => {
   //   try {
   //     const { userId } = req.params;
-      
+
   //     // Verify user can access their own settings
   //     if (req.user.uid !== userId) {
   //       return res.status(403).json({ message: "Access denied" });
   //     }
-      
+
   //     const user = await storage.getUser(userId);
   //     if (!user) {
   //       return res.status(404).json({ message: "User not found" });
   //     }
-      
+
   //     res.json({ user });
   //   } catch (error) {
   //     console.error("Error fetching user settings:", error);
@@ -5172,14 +5192,14 @@ Start connecting with your tribe now.
   // app.put('/api/users/:userId/settings', verifyFirebaseToken, async (req: Request, res: Response) => {
   //   try {
   //     const { userId } = req.params;
-      
+
   //     // Verify user can update their own settings
   //     if (req.user.uid !== userId) {
   //       return res.status(403).json({ message: "Access denied" });
   //     }
-      
+
   //     await storage.updateUserSettings(userId, req.body);
-      
+
   //     res.json({ message: "Settings updated successfully" });
   //   } catch (error) {
   //     console.error("Error updating user settings:", error);
@@ -5190,14 +5210,14 @@ Start connecting with your tribe now.
   // app.delete('/api/users/:userId', verifyFirebaseToken, async (req: Request, res: Response) => {
   //   try {
   //     const { userId } = req.params;
-      
+
   //     // Verify user can delete their own account
   //     if (req.user.uid !== userId) {
   //       return res.status(403).json({ message: "Access denied" });
   //     }
-      
+
   //     await storage.deleteUserAccount(userId);
-      
+
   //     res.json({ message: "Account deleted successfully" });
   //   } catch (error) {
   //     console.error("Error deleting account:", error);
@@ -5209,36 +5229,36 @@ Start connecting with your tribe now.
   app.post('/api/admin/fix-subscription-amounts', verifyFirebaseToken, async (req: Request, res: Response) => {
     try {
       console.log('🔧 Fixing subscription amounts with real OTT pricing...');
-      
+
       // Use the existing storage instance that's already initialized
       // eslint-disable-next-line @typescript-eslint/no-require-imports
       const admin = require('firebase-admin');
       const db = admin.firestore();
-      
+
       // Get all subscriptions directly from Firestore
       const subscriptionsSnapshot = await db.collection('subscriptions').get();
       console.log(`Found ${subscriptionsSnapshot.docs.length} subscriptions to check`);
-      
+
       let updatedCount = 0;
-      
+
       for (const subDoc of subscriptionsSnapshot.docs) {
         const subData = subDoc.data();
-        
+
         // Get the OTT service data
         if (subData.ottServiceId) {
           const ottServiceDoc = await db.collection('ottServices').doc(subData.ottServiceId).get();
-          
+
           if (ottServiceDoc.exists) {
             const ottServiceData = ottServiceDoc.data();
             const monthlyPrice = ottServiceData.monthlyPrice;
-            
+
             // Extract numeric value from price
             let priceValue = 299; // Default Netflix price
             if (monthlyPrice && typeof monthlyPrice === 'string') {
               const extracted = parseFloat(monthlyPrice.replace(/[₹,]/g, ''));
               if (extracted > 0) priceValue = extracted;
             }
-            
+
             // Only update if amount is 0 or missing
             const currentAmount = parseFloat(subData.amount || '0');
             if (currentAmount === 0 || !subData.amount) {
@@ -5247,22 +5267,22 @@ Start connecting with your tribe now.
                 monthlyPrice: `₹${priceValue}`,
                 updatedAt: admin.firestore.FieldValue.serverTimestamp()
               });
-              
+
               console.log(`✅ Updated subscription ${subDoc.id} with ₹${priceValue} for ${ottServiceData.name}`);
               updatedCount++;
             }
           }
         }
       }
-      
+
       console.log(`🎉 Successfully updated ${updatedCount} subscriptions with real pricing`);
-      
-      res.json({ 
-        success: true, 
+
+      res.json({
+        success: true,
         updated: updatedCount,
-        message: `Fixed ${updatedCount} subscriptions with real pricing data. Refresh the page to see updated amounts.` 
+        message: `Fixed ${updatedCount} subscriptions with real pricing data. Refresh the page to see updated amounts.`
       });
-      
+
     } catch (error: any) {
       console.error('❌ Error fixing subscription amounts:', error);
       res.status(500).json({ success: false, message: "Fix failed: " + error.message });
