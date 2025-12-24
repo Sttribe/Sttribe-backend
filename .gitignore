@@ -23,3 +23,8 @@ dist-ssr
 *.sln
 *.sw?
 .env
+.env.*
+*.env
+**/.env*
+**/attached_assets/*service-account*.txt
+**/attached_assets/*Pasted*.txt
