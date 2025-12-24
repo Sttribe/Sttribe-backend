@@ -18,7 +18,7 @@ app.get("/", (req, res) => {
 });
 
 app.get("/health", (req, res) => {
-  res.send("Heal`th check OK!");
+  res.send("Health check OK!");
 });
 
 setGlobalOptions({ maxInstances: 10 });

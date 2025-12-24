@@ -1,37 +1,76 @@
-# FullStack Firebase Project
+# STTribe - Subscription Sharing Platform
 
-A beautiful fullstack application with React frontend and Express TypeScript backend, ready for Firebase deployment.
+A full-stack platform that enables users to share OTT (Over-The-Top) subscriptions, mobile recharges, and bill payments with friends and family through "Tribes" - cost-sharing groups.
 
 ## 🚀 Features
 
-- **Frontend**: React 18 + TypeScript + Tailwind CSS
-- **Backend**: Express.js + TypeScript + Firebase Functions
-- **Real-time API**: RESTful API with user management
-- **Beautiful UI**: Modern design with responsive layout
-- **Firebase Ready**: Configured for Hosting and Functions
+- **Tribe Management**: Create and manage groups to share subscriptions
+- **OTT Subscriptions**: Share Netflix, Amazon Prime, Disney+ Hotstar, and 50+ Indian OTT platforms
+- **Mobile Recharge**: Recharge mobile, DTH, and other services
+- **Bill Payments**: Pay electricity, gas, water, broadband, and other utility bills
+- **Cost Splitting**: Automatically split costs among tribe members
+- **Payment Integration**: Secure payments via Razorpay
+- **Real-time Notifications**: WhatsApp and email notifications for payments and updates
+- **Content Discovery**: Browse and discover content across platforms
+- **Auto-Pay**: Set up automatic payments for recurring subscriptions
+
+## 🏗️ Architecture
+
+### Frontend
+- **React 18** with TypeScript
+- **Tailwind CSS** for styling
+- **TanStack Query** for data fetching
+- **Zustand** for state management
+- **Firebase SDK** for authentication
+
+### Backend
+- **Express.js** with TypeScript
+- **Firebase Functions** for serverless deployment
+- **Firestore** for database
+- **Firebase Admin SDK** for server-side operations
+- **Razorpay** for payment processing
+- **Cyrus API** for recharge and bill payment services
+- **SendGrid** for email notifications
+- **Twilio/WhatsApp** for messaging
 
 ## 📁 Project Structure
 
 ```
-├── src/                 # React frontend source
-├── functions/           # Express backend (Firebase Functions)
+sttribe/
+├── src/                    # React frontend source
+│   ├── components/         # React components
+│   ├── pages/              # Page components
+│   ├── hooks/              # Custom React hooks
+│   ├── lib/                # Utilities and configurations
+│   └── store/              # State management
+├── functions/              # Backend (Firebase Functions)
 │   ├── src/
-│   │   └── index.ts    # Express API routes
-│   ├── package.json    # Backend dependencies
-│   └── tsconfig.json   # Backend TypeScript config
-├── firebase.json        # Firebase configuration
-├── .firebaserc         # Firebase project settings
-└── package.json        # Frontend dependencies
+│   │   └── index.ts        # Main entry point
+│   ├── routes.ts           # API routes (main file)
+│   ├── routes/             # Modular route files
+│   ├── storage.ts          # Storage interface
+│   ├── simpleFirestoreStorage.ts  # Firestore implementation
+│   ├── firebaseAuth.ts     # Authentication middleware
+│   ├── razorpay.ts         # Payment integration
+│   ├── ottServices.ts      # OTT service management
+│   ├── cyrusApiService.ts  # Recharge API integration
+│   ├── emailService.ts     # Email notifications
+│   ├── whatsappService.ts # WhatsApp notifications
+│   └── shared/
+│       └── schema.ts       # TypeScript types and schemas
+├── firebase.json           # Firebase configuration
+└── package.json            # Frontend dependencies
 ```
 
 ## 🛠️ Setup Instructions
 
-### 1. Install Firebase CLI
-```bash
-npm install -g firebase-tools
-```
+### Prerequisites
+- Node.js 22+
+- Firebase CLI
+- Firebase project with Firestore enabled
 
-### 2. Install Dependencies
+### 1. Install Dependencies
+
 ```bash
 # Install frontend dependencies
 npm install
@@ -42,87 +81,106 @@ npm install
 cd ..
 ```
 
-### 3. Configure Firebase
+### 2. Configure Firebase
+
 ```bash
 # Login to Firebase
 firebase login
 
-# Initialize Firebase project
+# Initialize Firebase project (if not already done)
 firebase init
-
-# Select:
-# - Functions (for the backend)
-# - Hosting (for the frontend)
-# - Use TypeScript for Functions
-# - Use existing functions folder
-# - Set public directory to 'dist'
-# - Configure as SPA (single-page app)
 ```
 
-### 4. Update Firebase Project ID
-Edit `.firebaserc` and replace `your-project-id` with your actual Firebase project ID.
+### 3. Set Environment Variables
 
-## 🚀 Development
+Create a `.env` file in the `functions/` directory:
 
-### Start Frontend Development Server
+```env
+# Razorpay Configuration
+RAZORPAY_LIVE_KEY_ID=your_razorpay_key_id
+RAZORPAY_LIVE_KEY_SECRET=your_razorpay_key_secret
+
+# Cyrus API (for recharge services)
+CYRUS_API_KEY=your_cyrus_api_key
+
+# SendGrid (for emails)
+SENDGRID_API_KEY=your_sendgrid_api_key
+
+# Twilio (for WhatsApp)
+TWILIO_ACCOUNT_SID=your_twilio_account_sid
+TWILIO_AUTH_TOKEN=your_twilio_auth_token
+TWILIO_PHONE_NUMBER=your_twilio_phone_number
+
+# TMDB API (for content discovery)
+TMDB_API_KEY=your_tmdb_api_key
+```
+
+### 4. Development
+
 ```bash
+# Start frontend development server
 npm run dev
-```
 
-### Start Backend Development Server
-```bash
+# Start backend emulator (in separate terminal)
 cd functions
 npm run serve
 ```
 
-### Build and Deploy
+### 5. Build and Deploy
+
 ```bash
-# Build frontend and deploy everything
-npm run firebase:deploy
+# Build frontend
+npm run build
+
+# Deploy to Firebase
+firebase deploy
 
 # Or deploy individually
 firebase deploy --only hosting
 firebase deploy --only functions
 ```
 
-## 🔧 API Endpoints
+## 🔌 API Documentation
 
-- `GET /api/health` - API health check
-- `GET /api/users` - Get all users
-- `POST /api/users` - Create new user
-- `GET /api/stats` - Get dashboard statistics
+See [API_REFERENCE.md](./API_REFERENCE.md) for complete API documentation.
 
-## 🎨 Design Features
+## 🐛 Known Issues
 
-- **Responsive Design**: Mobile-first approach
-- **Modern UI**: Clean, professional interface
-- **Interactive Elements**: Hover states and smooth transitions
-- **Real-time Updates**: Live API status indicator
-- **Form Handling**: Add new users with validation
-
-## 📦 Technologies Used
-
-- React 18 with TypeScript
-- Tailwind CSS for styling
-- Lucide React for icons
-- Express.js with TypeScript
-- Firebase Functions
-- Firebase Hosting
-- Vite for build tooling
+See [BUGS_AND_ISSUES.md](./BUGS_AND_ISSUES.md) for a list of known bugs and issues.
 
 ## 🔐 Security
 
-- CORS enabled for cross-origin requests
-- Input validation on API endpoints
-- TypeScript for type safety
-- Firebase security rules (configure as needed)
+- Firebase Authentication for user management
+- Token-based API authentication
+- Environment variables for sensitive credentials
+- Input validation on all endpoints
+- CORS configuration for cross-origin requests
 
-## 🚀 Deployment
+## 📦 Key Technologies
 
-The project is configured for Firebase deployment:
+- **Frontend**: React, TypeScript, Tailwind CSS, Vite
+- **Backend**: Express.js, TypeScript, Firebase Functions
+- **Database**: Firestore
+- **Payments**: Razorpay
+- **Notifications**: SendGrid, Twilio
+- **External APIs**: Cyrus API, TMDB API
 
-1. **Frontend**: Built with Vite and deployed to Firebase Hosting
-2. **Backend**: TypeScript Express API deployed as Firebase Functions
-3. **Routing**: Configured to proxy `/api/*` requests to the backend function
+## 🤝 Contributing
 
-Enjoy building your fullstack application! 🎉
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Test thoroughly
+5. Submit a pull request
+
+## 📄 License
+
+This project is proprietary and confidential.
+
+## 🆘 Support
+
+For issues and questions, please refer to the bugs and issues document or contact the development team.
+
+---
+
+**Note**: This is an active development project. Some features may be in progress or have known issues. Please refer to the bugs document before reporting issues.
